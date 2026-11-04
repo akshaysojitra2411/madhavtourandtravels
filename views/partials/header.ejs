@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="description" content="<%= metaDescription %>">
+  <meta name="theme-color" content="#0A0F1D">
+
+  <!-- OpenGraph / Social Sharing -->
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= metaDescription %>">
+  <meta property="og:type" content="website">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/css/main.css">
+
+  <!-- Client Official Logo Favicon (Transparent PNG) -->
+  <link rel="icon" type="image/png" href="/images/madhav-logo.png">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <!-- Main Glassmorphism Navigation Bar -->
+    <nav class="main-navbar" aria-label="Main Navigation">
+      <div class="container-wide navbar-inner">
+        <!-- Client Official Brand Identity Logo -->
+        <a href="/" class="brand-identity" aria-label="Madhav Tour & Travels Homepage">
+          <img src="/images/madhav-logo.png" alt="Madhav Tour and Travel Logo" class="brand-logo-img">
+        </a>
+
+        <!-- Desktop Navigation Links (Multi-Page Architecture) -->
+        <ul class="nav-menu">
+          <li>
+            <a href="/" class="nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/') ? 'active' : '' %>">
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="/fleet" class="nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/fleet') ? 'active' : '' %>">
+              Our Fleet
+            </a>
+          </li>
+          <li>
+            <a href="/services" class="nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/services') ? 'active' : '' %>">
+              Cab Services <span class="badge-hot">POPULAR</span>
+            </a>
+          </li>
+          <li>
+            <a href="/rates" class="nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/rates') ? 'active' : '' %>">
+              Tariff Rates
+            </a>
+          </li>
+          <li>
+            <a href="/about" class="nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/about') ? 'active' : '' %>">
+              About Us
+            </a>
+          </li>
+          <li>
+            <a href="/contact" class="nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/contact') ? 'active' : '' %>">
+              Contact
+            </a>
+          </li>
+        </ul>
+
+        <!-- Direct Action Buttons -->
+        <div class="nav-actions">
+          <a href="/#book-taxi" class="btn-nayak-outline" aria-label="Book Taxi Online">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2.1 11.1 2 11.5 2 12v4c0 .6.4 1 1 1h2"></path>
+              <circle cx="7" cy="17" r="2"></circle>
+              <path d="M9 17h6"></path>
+              <circle cx="17" cy="17" r="2"></circle>
+            </svg>
+            <span>Book Taxi</span>
+          </a>
+
+          <a href="tel:<%= company.phoneRaw %>" class="btn-nayak-yellow" aria-label="Call Dispatch Desk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span><%= company.phone %></span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button class="menu-toggle-btn" aria-label="Open mobile menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Slide-Over Drawer Menu -->
+  <aside class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <img src="/images/madhav-logo.png" alt="Madhav Tour & Travels" style="height: 48px; width: auto;">
+        <button class="drawer-close-btn" aria-label="Close navigation" style="background: rgba(255,255,255,0.1); border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #FFFFFF; transition: background 0.2s;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <ul class="mobile-nav-links" style="list-style: none; display: flex; flex-direction: column; gap: 8px;">
+        <li>
+          <a href="/" class="mobile-nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/') ? 'active' : '' %>">
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="/fleet" class="mobile-nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/fleet') ? 'active' : '' %>">
+            <span>Our Fleet (ગાડીઓ)</span>
+          </a>
+        </li>
+        <li>
+          <a href="/services" class="mobile-nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/services') ? 'active' : '' %>">
+            <span>Cab Services (કાર સેવાઓ)</span>
+            <span class="badge-hot">POPULAR</span>
+          </a>
+        </li>
+        <li>
+          <a href="/rates" class="mobile-nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/rates') ? 'active' : '' %>">
+            <span>Tariff &amp; Rates (દર પત્રક)</span>
+          </a>
+        </li>
+        <li>
+          <a href="/about" class="mobile-nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/about') ? 'active' : '' %>">
+            <span>Why Choose Us / About</span>
+          </a>
+        </li>
+        <li>
+          <a href="/contact" class="mobile-nav-link <%= (typeof currentPath !== 'undefined' && currentPath === '/contact') ? 'active' : '' %>">
+            <span>Contact Hub (સંપર્ક)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="mobile-drawer-bottom" style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+      <a href="tel:<%= company.phoneRaw %>" class="btn btn-primary" style="width: 100%; background: #DC2626;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        Call <%= company.phone %>
+      </a>
+      <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20would%20like%20to%20book%20a%20cab." target="_blank" class="btn btn-whatsapp" style="width: 100%;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
+        WhatsApp Booking
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Backdrop Overlay -->
+  <div class="drawer-overlay" aria-hidden="true"></div>

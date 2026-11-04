@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="dzirePaintRed" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F8FAFC"/>
+      <stop offset="85%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="glassDzire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="300" cy="275" rx="250" ry="20" fill="#000000" opacity="0.3"/>
+  <path d="M 65 240 L 95 240 Q 140 185 185 240 L 415 240 Q 460 185 505 240 L 545 235 Q 560 215 540 190 L 490 160 L 390 110 L 220 112 L 130 165 L 70 190 Q 50 210 65 240 Z" fill="url(#dzirePaintRed)"/>
+  <!-- Red Racing Stripe -->
+  <path d="M 120 215 Q 300 205 480 215" stroke="#E63946" stroke-width="4" fill="none"/>
+  <polygon points="510,185 545,190 535,205 498,198" fill="#38BDF8"/>
+  <polygon points="65,195 85,192 88,212 60,210" fill="#EF4444"/>
+  <path d="M 225 120 L 380 118 L 470 162 L 310 162 Z" fill="url(#glassDzire)"/>
+  <path d="M 148 162 L 220 120 L 300 162 Z" fill="url(#glassDzire)"/>
+  <line x1="305" y1="120" x2="305" y2="162" stroke="#1E293B" stroke-width="6"/>
+  <circle cx="140" cy="240" r="44" fill="#0F172A"/>
+  <circle cx="140" cy="240" r="32" fill="#334155"/>
+  <circle cx="140" cy="240" r="10" fill="#E63946"/>
+  <circle cx="460" cy="240" r="44" fill="#0F172A"/>
+  <circle cx="460" cy="240" r="32" fill="#334155"/>
+  <circle cx="460" cy="240" r="10" fill="#E63946"/>
+  <rect x="280" y="98" width="50" height="12" rx="4" fill="#E63946"/>
+  <text x="305" y="107" font-family="sans-serif" font-size="8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">TAXI</text>
+</svg>
+

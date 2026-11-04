@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="icon" type="image/png" href="/images/madhav-logo.png">
+</head>
+<body class="admin-body">
+
+<div class="login-screen-wrap">
+  <div class="login-card">
+    <img src="/images/madhav-logo.png" alt="Madhav Tour and Travel" class="login-logo" style="height: 60px; width: auto; object-fit: contain;">
+    
+    <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; color: #FFFFFF;">
+      Client Admin Portal
+    </h2>
+    <p style="font-size: 0.88rem; color: var(--admin-text-muted); margin-bottom: 24px;">
+      મેનેજમેન્ટ એડમિન પેનલ લોગિન
+    </p>
+
+    <% if (error) { %>
+      <div class="login-alert error">
+        <strong>Error:</strong> <%= error %>
+      </div>
+    <% } %>
+
+    <% if (success) { %>
+      <div class="login-alert success">
+        <strong>Success:</strong> <%= success %>
+      </div>
+    <% } %>
+
+    <form action="/admin/login" method="POST" style="text-align: left;">
+      <div class="admin-form-group">
+        <label class="admin-label" for="username">Username (વપરાશકર્તા નામ)</label>
+        <input type="text" id="username" name="username" class="admin-input" placeholder="e.g. admin" required autofocus value="admin">
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label" for="password">Password (પાસવર્ડ)</label>
+        <input type="password" id="password" name="password" class="admin-input" placeholder="Enter password" required value="madhav@2026">
+      </div>
+
+      <div style="background: rgba(255, 183, 3, 0.1); border: 1px solid rgba(255, 183, 3, 0.25); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.78rem; color: #FFB703; margin-bottom: 20px;">
+        🔑 <strong>Default Login Details:</strong><br>
+        Username: <code>admin</code> &bull; Password: <code>madhav@2026</code>
+      </div>
+
+      <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%; padding: 13px; font-size: 0.95rem;">
+        Sign In to Admin Panel (લોગિન કરો)
+      </button>
+
+      <div style="text-align: center; margin-top: 20px;">
+        <a href="/" style="color: var(--admin-text-muted); font-size: 0.82rem; text-decoration: none;">
+          &larr; Back to Public Website
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
+

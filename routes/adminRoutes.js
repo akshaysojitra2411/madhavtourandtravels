@@ -1,0 +1,41 @@
+const express = require("express");
+const router = express.Router();
+const adminController = require("../controllers/adminController");
+const { requireAdmin } = require("../middleware/authMiddleware");
+
+// Authentication Routes (Unprotected)
+router.get("/login", adminController.renderLogin);
+router.post("/login", adminController.handleLogin);
+router.get("/logout", adminController.handleLogout);
+
+// Protected Admin Routes
+router.use(requireAdmin);
+
+// Dashboard
+router.get("/", (req, res) => res.redirect("/admin/dashboard"));
+router.get("/dashboard", adminController.renderDashboard);
+
+// Inquiries / Bookings Management
+router.get("/inquiries", adminController.renderInquiries);
+router.post("/inquiries/:id/status", adminController.updateInquiryStatus);
+router.post("/inquiries/:id/delete", adminController.deleteInquiry);
+
+// Fleet CRUD Management
+router.get("/fleet", adminController.renderFleet);
+router.post("/fleet/new", adminController.createCar);
+router.post("/fleet/:id/edit", adminController.updateCar);
+router.post("/fleet/:id/delete", adminController.deleteCar);
+
+// Tour Packages CRUD Management
+router.get("/packages", adminController.renderPackages);
+router.post("/packages/new", adminController.createPackage);
+router.post("/packages/:id/edit", adminController.updatePackage);
+router.post("/packages/:id/delete", adminController.deletePackage);
+
+// System Settings & Password
+router.get("/settings", adminController.renderSettings);
+router.post("/settings", adminController.updateSettings);
+router.post("/change-password", adminController.changePassword);
+
+module.exports = router;
+

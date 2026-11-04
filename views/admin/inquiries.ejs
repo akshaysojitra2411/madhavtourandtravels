@@ -1,0 +1,139 @@
+<%- include('partials/header') %>
+
+<div class="admin-card">
+  <!-- Search & Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-tabs">
+      <a href="/admin/inquiries?status=all" class="filter-tab <%= filterStatus === 'all' ? 'active' : '' %>">
+        All Bookings (બધા)
+      </a>
+      <a href="/admin/inquiries?status=Pending" class="filter-tab <%= filterStatus === 'Pending' ? 'active' : '' %>">
+        Pending (પેન્ડિંગ)
+      </a>
+      <a href="/admin/inquiries?status=Confirmed" class="filter-tab <%= filterStatus === 'Confirmed' ? 'active' : '' %>">
+        Confirmed (કન્ફર્મ)
+      </a>
+      <a href="/admin/inquiries?status=Completed" class="filter-tab <%= filterStatus === 'Completed' ? 'active' : '' %>">
+        Completed (પૂર્ણ)
+      </a>
+      <a href="/admin/inquiries?status=Cancelled" class="filter-tab <%= filterStatus === 'Cancelled' ? 'active' : '' %>">
+        Cancelled (રદ)
+      </a>
+    </div>
+
+    <!-- Search Form -->
+    <form action="/admin/inquiries" method="GET" style="display: flex; gap: 8px;">
+      <input type="hidden" name="status" value="<%= filterStatus %>">
+      <input type="text" name="search" class="admin-input" placeholder="Search by Name / Phone / Ref..." value="<%= searchQuery %>" style="width: 260px;">
+      <button type="submit" class="admin-btn admin-btn-primary admin-btn-sm">
+        Search
+      </button>
+      <% if (searchQuery) { %>
+        <a href="/admin/inquiries?status=<%= filterStatus %>" class="admin-btn admin-btn-outline admin-btn-sm">
+          Clear
+        </a>
+      <% } %>
+    </form>
+  </div>
+
+  <!-- Inquiries Table -->
+  <% if (inquiries && inquiries.length > 0) { %>
+    <div class="data-table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Ref #</th>
+            <th>Customer &amp; Contact</th>
+            <th>Pickup &rarr; Destination</th>
+            <th>Date &amp; Vehicle</th>
+            <th>Trip Details &amp; Notes</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% inquiries.forEach(inq => { %>
+            <tr>
+              <td>
+                <strong style="color: var(--admin-primary); font-family: monospace; font-size: 0.95rem;">
+                  <%= inq.reference %>
+                </strong>
+                <div style="font-size: 0.72rem; color: var(--admin-text-muted); margin-top: 2px;">
+                  <%= new Date(inq.created_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) %>
+                </div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #FFFFFF; font-size: 0.95rem;"><%= inq.name %></div>
+                <div style="font-size: 0.85rem; color: var(--admin-text-muted);">
+                  <a href="tel:<%= inq.phone %>" style="color: inherit; text-decoration: none;">📞 <%= inq.phone %></a>
+                </div>
+                <% if (inq.email) { %>
+                  <div style="font-size: 0.75rem; color: var(--admin-text-muted);"><%= inq.email %></div>
+                <% } %>
+              </td>
+              <td>
+                <div style="font-weight: 600;"><%= inq.pickup %></div>
+                <div style="color: var(--admin-accent-gold); font-size: 0.82rem;">&darr; to</div>
+                <div style="font-weight: 600;"><%= inq.drop_location %></div>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #FFFFFF;">📅 <%= inq.travel_date %></div>
+                <div style="font-size: 0.82rem; color: var(--admin-text-muted);">🚗 <%= inq.car_type %></div>
+                <div style="font-size: 0.75rem; color: var(--admin-text-muted);">🛣️ <%= inq.trip_type %></div>
+              </td>
+              <td style="max-width: 220px;">
+                <% if (inq.message) { %>
+                  <div style="font-size: 0.82rem; color: var(--admin-text-muted); font-style: italic; background: rgba(255,255,255,0.03); padding: 6px 8px; border-radius: 4px;">
+                    &ldquo;<%= inq.message %>&rdquo;
+                  </div>
+                <% } else { %>
+                  <span style="font-size: 0.78rem; color: var(--admin-text-muted);">-</span>
+                <% } %>
+              </td>
+              <td>
+                <select class="admin-select status-pill <%= inq.status.toLowerCase() %>" 
+                        style="width: auto; padding: 5px 10px; font-size: 0.78rem;" 
+                        onchange="updateInquiryStatus(this, '<%= inq._id %>')">
+                  <option value="Pending" <%= inq.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                  <option value="Confirmed" <%= inq.status === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+                  <option value="Completed" <%= inq.status === 'Completed' ? 'selected' : '' %>>Completed</option>
+                  <option value="Cancelled" <%= inq.status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                </select>
+              </td>
+              <td>
+                <div style="display: flex; gap: 6px; align-items: center;">
+                  <!-- WhatsApp Customer Action -->
+                  <a href="https://wa.me/91<%= inq.phone.replace(/\D/g, '') %>?text=<%= encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + '] for ' + inq.pickup + ' to ' + inq.drop_location + ' on ' + inq.travel_date + ' with ' + inq.car_type + '. We are pleased to confirm car availability. Please let us know if you have any questions!') %>" 
+                     target="_blank" 
+                     class="admin-btn admin-btn-wa admin-btn-sm" 
+                     title="Chat with Customer on WhatsApp">
+                    WhatsApp
+                  </a>
+
+                  <!-- Call Action -->
+                  <a href="tel:<%= inq.phone %>" class="admin-btn admin-btn-outline admin-btn-sm" title="Call">
+                    Call
+                  </a>
+
+                  <!-- Delete Action -->
+                  <form action="/admin/inquiries/<%= inq._id %>/delete" method="POST" onsubmit="return confirm('Are you sure you want to delete inquiry <%= inq.reference %>?');" style="margin: 0;">
+                    <button type="submit" class="admin-btn admin-btn-danger admin-btn-sm" title="Delete">
+                      &times;
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div style="text-align: center; padding: 50px 20px; color: var(--admin-text-muted);">
+      No bookings found for the selected filter.
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
+

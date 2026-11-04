@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="urbaniaPaint" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="35%" stop-color="#475569"/>
+      <stop offset="70%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="urbaniaGlass" x1="0%" y1="100%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="300" cy="280" rx="280" ry="20" fill="#000000" opacity="0.4"/>
+  <path d="M 30 240 L 85 240 Q 130 175 175 240 L 425 240 Q 470 175 515 240 L 570 236 Q 585 210 575 175 L 538 108 L 485 75 L 45 78 L 22 145 L 20 205 Q 18 225 30 240 Z" fill="url(#urbaniaPaint)"/>
+  <polygon points="530,148 580,158 570,182 522,175" fill="#38BDF8"/>
+  <path d="M 40 85 L 478 82 L 530 135 L 40 135 Z" fill="url(#urbaniaGlass)"/>
+  <path d="M 30 148 L 525 148 L 555 162 L 30 162 Z" fill="#E63946"/>
+  <circle cx="130" cy="240" r="47" fill="#020617"/>
+  <circle cx="130" cy="240" r="34" fill="#1E293B"/>
+  <circle cx="130" cy="240" r="11" fill="#E63946"/>
+  <circle cx="470" cy="240" r="47" fill="#020617"/>
+  <circle cx="470" cy="240" r="34" fill="#1E293B"/>
+  <circle cx="470" cy="240" r="11" fill="#E63946"/>
+  <rect x="225" y="48" width="150" height="14" rx="4" fill="#E63946"/>
+  <text x="300" y="58" font-family="sans-serif" font-size="8" font-weight="900" fill="#FFFFFF" text-anchor="middle">URBANIA LUXURY 26-SEATER</text>
+</svg>
+

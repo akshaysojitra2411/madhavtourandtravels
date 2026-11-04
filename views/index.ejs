@@ -1,0 +1,692 @@
+<%- include('partials/header') %>
+
+<main id="main-content">
+
+  <!-- ============================================================
+       SECTION 1: HERO SECTION
+       Executive Luxury Aesthetic & High-Converting CTAs
+       ============================================================ -->
+  <section class="nayak-hero-section" id="home">
+    <div class="container-wide">
+      <div class="nayak-hero-content">
+        <!-- Distinct Luxury Headline for Madhav Tour & Travels -->
+        <h1 class="nayak-hero-headline">
+          Travel in Comfort,<br>
+          Arrive in Style,<br>
+          <span class="text-brand-yellow">Enjoy Every Mile</span>
+        </h1>
+
+        <!-- Crisp, Professional Subtitle -->
+        <p class="nayak-hero-sub">
+          Reliable chauffeur-driven car rentals for outstation journeys, airport transfers, and customized family holiday tours with 100% transparent billing.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="nayak-hero-ctas">
+          <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20would%20like%20to%20book%20a%20cab." target="_blank" class="btn-nayak-blue-pill">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
+            </svg>
+            <span>Book on WhatsApp</span>
+          </a>
+          <a href="tel:<%= company.phoneRaw %>" class="btn-nayak-yellow-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Call Now</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION: 3 KEY SERVICE CARDS
+       ============================================================ -->
+  <div class="nayak-features-bar">
+    <div class="container-wide">
+      <div class="nayak-features-grid">
+        <!-- Card 1: Local Sightseeing -->
+        <a href="#book-taxi" class="nayak-feature-card trigger-local-tab">
+          <div class="nayak-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="nayak-feature-title">Local Sightseeing</div>
+            <div class="nayak-feature-sub">8h/80km &bull; City &amp; Temple Tours</div>
+          </div>
+        </a>
+
+        <!-- Card 2: Outstation Trips -->
+        <a href="#book-taxi" class="nayak-feature-card trigger-outstation-tab">
+          <div class="nayak-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="nayak-feature-title">Outstation Trips</div>
+            <div class="nayak-feature-sub">One-Way &bull; Round Trip All-India</div>
+          </div>
+        </a>
+
+        <!-- Card 3: Airport Transfers -->
+        <a href="#book-taxi" class="nayak-feature-card trigger-airport-tab">
+          <div class="nayak-feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 2L11 13"></path>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <div class="nayak-feature-title">Airport Transfers</div>
+            <div class="nayak-feature-sub">24/7 On-Time Terminal Pickup</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION 2: ELEVATED FARE ESTIMATOR & ONLINE BOOKING ENGINE
+       ============================================================ -->
+  <section class="section-padding" id="book-taxi" style="padding-top: 10px; background: #F8FAFC;">
+    <div class="container">
+      <div style="max-width: 920px; margin: 0 auto;">
+        <!-- Booking Card (Central Hero - Google Maps Search Reference) -->
+        <div class="hero-booking-card" id="book-taxi">
+          <div class="booking-card-header">
+            <div class="booking-badge-pill">
+              <span class="pulse-indicator"></span>
+              ⚡ INSTANT ONLINE FARE ESTIMATOR &amp; BOOKING
+            </div>
+            <h2 class="booking-card-title">Book Your Chauffeur Driven Taxi</h2>
+            <p class="booking-card-subtitle">Transparent highway rates &bull; Doorstep pickup across all Indian cities &bull; Zero cancellation fee</p>
+          </div>
+
+          <!-- Booking Type Tabs -->
+          <div class="booking-tabs" role="tablist">
+            <button type="button" class="booking-tab active" data-trip-type="one-way">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span>One-Way</span>
+            </button>
+            <button type="button" class="booking-tab" data-trip-type="round-trip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 12v-2a4 4 0 0 1 4-4h12M16 2l4 4-4 4M20 12v2a4 4 0 0 1-4 4H4M8 22l-4-4 4-4"/></svg>
+              <span>Round Trip</span>
+            </button>
+            <button type="button" class="booking-tab" data-trip-type="airport">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              <span>Airport Transfer</span>
+            </button>
+            <button type="button" class="booking-tab" data-trip-type="local">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Local (8h/80km)</span>
+            </button>
+          </div>
+
+          <!-- Booking Inputs Form -->
+          <form id="hero-booking-form" class="booking-form" data-selected-route-key="" autocomplete="off">
+            <!-- Google Maps Inspired Origin / Destination Picker with Swap Button -->
+            <div class="location-picker-container">
+              <!-- Pick-up Location Field -->
+              <div class="input-field-group location-input-group">
+                <label class="input-label" for="hero-pickup">
+                  <span class="loc-pin-indicator loc-pin-pickup" title="Pick-up origin"></span>
+                  Pick-up Location *
+                </label>
+                <div class="input-wrapper autocomplete-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="12" r="3" fill="#10B981"></circle>
+                  </svg>
+                  <input type="text" id="hero-pickup" class="form-input location-search-input" placeholder="Search city, state, airport, or railway station..." value="Ahmedabad" autocomplete="off" required>
+                  <button type="button" class="btn-clear-input" id="btn-clear-pickup" aria-label="Clear pickup location" title="Clear">&times;</button>
+                  <!-- Floating Autocomplete Dropdown List -->
+                  <div class="location-autocomplete-dropdown" id="pickup-autocomplete-list" style="display: none;"></div>
+                </div>
+              </div>
+
+              <!-- Interactive Location Swap Button (Google Maps / Uber style) -->
+              <div class="swap-locations-wrapper">
+                <button type="button" id="btn-swap-locations" class="btn-swap-locations" title="Swap Pick-up &amp; Drop-off locations" aria-label="Swap locations">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 5h18"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 19H3"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Drop-off Location Field -->
+              <div class="input-field-group location-input-group" id="dropoff-group">
+                <label class="input-label" for="hero-dropoff">
+                  <span class="loc-pin-indicator loc-pin-drop" title="Drop-off destination"></span>
+                  Drop-off Location *
+                </label>
+                <div class="input-wrapper autocomplete-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3" fill="#DC2626"></circle>
+                  </svg>
+                  <input type="text" id="hero-dropoff" class="form-input location-search-input" placeholder="Search destination city, pilgrimage, or tourist spot..." value="Surat" autocomplete="off" required>
+                  <button type="button" class="btn-clear-input" id="btn-clear-dropoff" aria-label="Clear drop location" title="Clear">&times;</button>
+                  <!-- Floating Autocomplete Dropdown List -->
+                  <div class="location-autocomplete-dropdown" id="dropoff-autocomplete-list" style="display: none;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Popular Route Fast Chips -->
+            <div class="quick-routes-wrap">
+              <span class="quick-routes-label">Popular Routes:</span>
+              <button type="button" class="route-chip" data-from="Ahmedabad" data-to="Surat" data-route-key="ahmedabad-surat">Ahmedabad &rarr; Surat</button>
+              <button type="button" class="route-chip" data-from="Ahmedabad" data-to="Somnath (Somnath Temple)" data-route-key="ahmedabad-somnath">Ahmedabad &rarr; Somnath</button>
+              <button type="button" class="route-chip" data-from="Ahmedabad" data-to="Dwarka (Dwarkadhish Temple)" data-route-key="ahmedabad-dwarka">Ahmedabad &rarr; Dwarka</button>
+              <button type="button" class="route-chip" data-from="New Delhi (Delhi NCR)" data-to="Agra (Taj Mahal &amp; Agra Fort)" data-route-key="delhi-agra">Delhi &rarr; Agra</button>
+              <button type="button" class="route-chip" data-from="New Delhi (Delhi NCR)" data-to="Jaipur (Pink City)" data-route-key="delhi-jaipur">Delhi &rarr; Jaipur</button>
+              <button type="button" class="route-chip" data-from="Mumbai (All Areas / Doorstep)" data-to="Pune" data-route-key="mumbai-pune">Mumbai &rarr; Pune</button>
+              <button type="button" class="route-chip" data-from="Ahmedabad" data-to="Sardar Vallabhbhai Patel International Airport (AMD)" data-route-key="airport-transfer">Airport Pickup</button>
+            </div>
+
+            <!-- Date, Time & Return Date Row -->
+            <div class="form-group-row">
+              <div class="input-field-group">
+                <label class="input-label" for="hero-date">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  Pick-up Date
+                </label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  <input type="date" id="hero-date" class="form-input" value="<%= new Date().toISOString().split('T')[0] %>">
+                </div>
+              </div>
+
+              <div class="input-field-group">
+                <label class="input-label" for="hero-time">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  Pick-up Time
+                </label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  <input type="time" id="hero-time" class="form-input" value="08:00">
+                </div>
+              </div>
+            </div>
+
+            <!-- Return Date Field (Shown when Round Trip selected) -->
+            <div class="input-field-group" id="return-date-group" style="display: none;">
+              <label class="input-label" for="hero-return-date">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Return Date (Round Trip)
+              </label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                <input type="date" id="hero-return-date" class="form-input">
+              </div>
+            </div>
+
+            <!-- Car Type Select Dropdown (With Literal ₹ Symbol, no &rupee;) -->
+            <div class="input-field-group">
+              <label class="input-label" for="hero-car-select">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                Select Vehicle Type
+              </label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                <select id="hero-car-select" class="form-select">
+                  <% fleet.forEach(car => { %>
+                    <option value="<%= car.id %>" data-per-km="<%= car.perKm %>" data-seats="<%= (car.capacity && car.capacity.passengers) || 4 %>" <%= car.id === 'maruti-dzire' ? 'selected' : '' %>>
+                      <%= car.name %> &bull; <%= car.categoryLabel %> (₹<%= car.perKm %>/km &bull; <%= (car.capacity && car.capacity.passengers) || 4 %> Seats AC)
+                    </option>
+                  <% }) %>
+                </select>
+              </div>
+            </div>
+
+            <!-- Premium Boarding Pass Style Fare Estimation Ticket -->
+            <div class="hero-fare-ticket-card">
+              <div class="ticket-header-strip">
+                <div class="ticket-route-badge">
+                  <span class="route-city" id="fare-summary-from">Ahmedabad</span>
+                  <span class="route-arrow">&rarr;</span>
+                  <span class="route-city" id="fare-summary-to">Surat</span>
+                </div>
+                <div class="ticket-stats-pill">
+                  <span id="fare-summary-km">~260 km highway</span>
+                  <span class="bullet-dot">&bull;</span>
+                  <span id="fare-summary-time">~4h 15m</span>
+                </div>
+              </div>
+
+              <div class="ticket-body">
+                <div class="ticket-inclusions-list">
+                  <div class="inclusion-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Tolls &amp; State Taxes Included</span>
+                  </div>
+                  <div class="inclusion-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Commercial Chauffeur Allowance</span>
+                  </div>
+                  <div class="inclusion-pill">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>Doorstep AC Pickup &amp; Drop</span>
+                  </div>
+                </div>
+
+                <div class="ticket-fare-box">
+                  <div class="fare-box-label">ESTIMATED TOTAL FARE</div>
+                  <div class="fare-box-amount" id="hero-fare-amount">₹3,480</div>
+                  <div class="fare-box-sub">All-Inclusive &bull; Zero Hidden Costs</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons: Primary Booking Modal + Direct WhatsApp CTA -->
+            <div class="booking-actions-row">
+              <button type="submit" class="btn btn-primary btn-lg btn-book-hero" id="btn-hero-submit">
+                <span>Check Rates &amp; Book Taxi</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+
+              <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20would%20like%20to%20book%20a%20cab%20from%20Ahmedabad%20to%20Surat." target="_blank" class="btn btn-whatsapp btn-lg btn-whatsapp-hero" id="hero-direct-wa-btn" title="Instant booking on WhatsApp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
+                <span>WhatsApp Booking</span>
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: FEATURED FLEET SPOTLIGHT (Top 3 Popular Vehicles)
+       Focused & Uncluttered — Links to dedicated /fleet page
+       ============================================================ -->
+  <section class="section-padding fleet-section">
+    <div class="container-wide">
+      <div class="section-header">
+        <span class="section-pill">FEATURED VEHICLES</span>
+        <h2 class="section-title">Pristine Fleet Highlights</h2>
+        <p class="section-subtitle">
+          From comfortable executive sedans to premium 7-seater luxury SUVs, each vehicle is sanitized, GPS-equipped, and driven by certified commercial chauffeurs.
+        </p>
+      </div>
+
+      <!-- Top 3 Featured Vehicles Grid -->
+      <div class="fleet-grid">
+        <% fleet.slice(0, 3).forEach(car => { %>
+          <article class="fleet-card" data-category="<%= car.category %>" data-car-id="<%= car.id %>">
+            <div class="card-image-wrap">
+              <span class="card-tag"><%= car.tag || car.categoryLabel %></span>
+              <div class="card-rating-badge">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span><%= car.rating %></span>
+              </div>
+              <img src="<%= car.image %>" alt="<%= car.name %>" class="car-cutout-img" loading="lazy" onerror="this.onerror=null; this.src='/images/cars/dzire.jpg';">
+            </div>
+
+            <div class="card-body">
+              <div class="card-category-label"><%= car.categoryLabel %></div>
+              <h3 class="card-car-name"><%= car.name %></h3>
+              <p class="card-highlight-text"><%= car.highlight %></p>
+
+              <div class="card-specs-grid">
+                <div class="spec-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                  <span class="spec-badge-val"><%= car.capacity.passengers %> Seats</span>
+                  <span class="spec-badge-lbl">Capacity</span>
+                </div>
+                <div class="spec-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                  <span class="spec-badge-val"><%= car.capacity.luggage %> Bags</span>
+                  <span class="spec-badge-lbl">Luggage</span>
+                </div>
+                <div class="spec-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                  <span class="spec-badge-val"><%= car.capacity.ac %></span>
+                  <span class="spec-badge-lbl">Climate</span>
+                </div>
+              </div>
+
+              <div class="card-pricing-row">
+                <div class="price-main">
+                  <span class="price-currency">&#8377;</span>
+                  <span class="price-amount"><%= car.perKm %></span>
+                  <span class="price-unit">/ km</span>
+                </div>
+                <div class="price-secondary">
+                  Local: &#8377;<%= car.localPackage.toLocaleString('en-IN') %> (8h/80km)
+                </div>
+              </div>
+
+              <div class="card-actions-row">
+                <a href="/fleet" class="btn btn-outline-dark btn-sm">
+                  View Specs
+                </a>
+                <a href="https://wa.me/<%= company.whatsapp %>?text=<%= encodeURIComponent('Hello Madhav Tour & Travels, I would like to reserve the ' + car.name + ' (' + car.categoryLabel + '). Please share availability.') %>" 
+                   target="_blank" 
+                   class="btn btn-whatsapp btn-sm">
+                  WhatsApp Book
+                </a>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+
+      <!-- Action to View Full Fleet Page -->
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="/fleet" class="btn" style="background: #0A0F1D; color: #FFFFFF; padding: 14px 32px; font-size: 1rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-card);">
+          <span>View All 10+ Vehicles &amp; Detailed Rates &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: COMPREHENSIVE CAR RENTAL SERVICES & HIGHWAY ROUTES
+       (Option A: 100% Pure Car Rental & Outstation Cab Focus)
+       ============================================================ -->
+  <section class="section-padding section-bg-light" id="services-teaser">
+    <div class="container-wide">
+      <div class="section-header">
+        <span class="section-pill">CAR RENTAL MODES</span>
+        <h2 class="section-title">Chauffeur-Driven Cab Services</h2>
+        <p class="section-subtitle">
+          Transparent highway rates, commercial licenced chauffeurs, sanitized vehicles, and 24/7 doorstep pickup across all Indian cities.
+        </p>
+      </div>
+
+      <!-- 4 Core Service Pillars Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; margin-bottom: 40px;">
+        <!-- Service 1: One-Way Drop Taxi -->
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(220, 38, 38, 0.1); color: #DC2626; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #DC2626; letter-spacing: 0.5px;">NO RETURN FARE</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin: 6px 0 10px 0; color: #0F172A;">One-Way Drop Taxi</h3>
+            <p style="font-size: 0.9rem; color: #64748B; line-height: 1.6; margin-bottom: 16px;">
+              Pay only for the single-journey distance travelled. Ideal for intercity trips with zero empty return kilometer penalty.
+            </p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: #334155;">
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Toll taxes &amp; state permits included
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Doorstep pickup from any address
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                2,500+ active routes across India
+              </li>
+            </ul>
+          </div>
+          <a href="/#book-taxi" class="btn btn-outline-dark btn-sm" style="width: 100%; text-align: center;">Book One-Way Cab</a>
+        </div>
+
+        <!-- Service 2: Round-Trip Outstation -->
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(16, 185, 129, 0.1); color: #10B981; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 12v-2a4 4 0 0 1 4-4h12M16 2l4 4-4 4M20 12v2a4 4 0 0 1-4 4H4M8 22l-4-4 4-4"/></svg>
+            </div>
+            <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #10B981; letter-spacing: 0.5px;">FAMILY &amp; BUSINESS</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin: 6px 0 10px 0; color: #0F172A;">Round-Trip Outstation</h3>
+            <p style="font-size: 0.9rem; color: #64748B; line-height: 1.6; margin-bottom: 16px;">
+              Dedicated private vehicle and chauffeur at your disposal for multi-day family vacations, pilgrimages, and business tours.
+            </p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: #334155;">
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Transparent 250 km/day minimum billing
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Chauffeur handles all highway driving
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Stop anywhere for meals &amp; photos
+              </li>
+            </ul>
+          </div>
+          <a href="/#book-taxi" class="btn btn-outline-dark btn-sm" style="width: 100%; text-align: center;">Book Round Trip</a>
+        </div>
+
+        <!-- Service 3: Airport Transfers -->
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(2, 132, 199, 0.1); color: #0284C7; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+            </div>
+            <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #0284C7; letter-spacing: 0.5px;">ON-TIME FLIGHT TRACKING</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin: 6px 0 10px 0; color: #0F172A;">Airport Taxi Transfers</h3>
+            <p style="font-size: 0.9rem; color: #64748B; line-height: 1.6; margin-bottom: 16px;">
+              Punctual curbside pickup and terminal drops. We monitor flights live so you never worry about landing delays or surge pricing.
+            </p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: #334155;">
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Zero extra waiting fee for delayed flights
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Airport parking &amp; terminal tolls covered
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Ahmedabad, Mumbai, Delhi, Surat, Vadodara
+              </li>
+            </ul>
+          </div>
+          <a href="/#book-taxi" class="btn btn-outline-dark btn-sm" style="width: 100%; text-align: center;">Book Airport Cab</a>
+        </div>
+
+        <!-- Service 4: Hourly Local Rental -->
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(217, 119, 6, 0.1); color: #D97706; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #D97706; letter-spacing: 0.5px;">8H/80KM &amp; 12H/120KM</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; margin: 6px 0 10px 0; color: #0F172A;">Hourly City Rental</h3>
+            <p style="font-size: 0.9rem; color: #64748B; line-height: 1.6; margin-bottom: 16px;">
+              Hire a chauffeur-driven car by the hour for business meetings, wedding shopping, city sightseeing, and multiple stops.
+            </p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: #334155;">
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Zero app cab rejections or peak surge
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Chauffeur manages all parking hassles
+              </li>
+              <li style="display: flex; align-items: center; gap: 8px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Dzire, Ertiga, Innova Crysta &amp; Fortuner
+              </li>
+            </ul>
+          </div>
+          <a href="/#book-taxi" class="btn btn-outline-dark btn-sm" style="width: 100%; text-align: center;">Book Local Rental</a>
+        </div>
+      </div>
+
+      <!-- Action to View Full Services Page -->
+      <div style="text-align: center; margin-top: 36px;">
+        <a href="/services" class="btn" style="background: #0A0F1D; color: #FFFFFF; padding: 14px 32px; font-size: 1rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-card);">
+          <span>View Detailed Car Rental Plans, Route Pricing &amp; Terms &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: WHY CHOOSE MADHAV (TRUST PILLARS)
+       ============================================================ -->
+  <section class="section-padding">
+    <div class="container-wide">
+      <div class="section-header">
+        <span class="section-pill crimson">THE MADHAV PROMISE</span>
+        <h2 class="section-title">Why 50,000+ Travelers Choose Us</h2>
+        <p class="section-subtitle">
+          Built on the philosophy of absolute punctuality, 100% transparent billing, and respectful chauffeur hospitality.
+        </p>
+      </div>
+
+      <div class="why-us-grid">
+        <div class="why-us-card">
+          <div class="why-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+          </div>
+          <h3 class="why-card-title">100% On-Time Guarantee</h3>
+          <p class="why-card-desc">
+            Your vehicle arrives at your pickup doorstep at least 15 minutes before departure. Driver details shared 4 hours in advance via SMS and WhatsApp.
+          </p>
+        </div>
+
+        <div class="why-us-card">
+          <div class="why-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3 class="why-card-title">Police-Verified Drivers</h3>
+          <p class="why-card-desc">
+            Every chauffeur has undergone rigorous background checks, commercial license validation, and minimum 5+ years of highway tour experience.
+          </p>
+        </div>
+
+        <div class="why-us-card">
+          <div class="why-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
+          <h3 class="why-card-title">Zero Hidden Surcharges</h3>
+          <p class="why-card-desc">
+            Crystal-clear upfront quotations with exact per-km rates, toll estimates, and driver allowances. You never pay unexpected highway surge charges.
+          </p>
+        </div>
+
+        <div class="why-us-card">
+          <div class="why-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          </div>
+          <h3 class="why-card-title">24/7 Roadside Assistance</h3>
+          <p class="why-card-desc">
+            Live GPS trip monitoring and nationwide support network, providing immediate backup vehicle replacement in the rare event of mechanical failure.
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 36px;">
+        <a href="/about" style="font-family: var(--font-heading); font-weight: 700; color: #DC2626; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 6px;">
+          Learn more about our chauffeur verification and safety standards &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6: VERIFIED CUSTOMER REVIEWS
+       ============================================================ -->
+  <section class="section-padding section-bg-light" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill">TRAVELER TESTIMONIALS</span>
+        <h2 class="section-title">Verified Customer Experiences</h2>
+        <p class="section-subtitle">
+          Over 2,400+ authentic reviews with 4.9/5 stars across Google, TripAdvisor, and corporate travel desks.
+        </p>
+      </div>
+
+      <div class="reviews-slider-wrap">
+        <% reviews.forEach((rev, idx) => { %>
+          <article class="review-card" style="<%= idx === 0 ? 'display: block;' : 'display: none;' %>" data-review-index="<%= idx %>">
+            <div class="review-stars">
+              <% for(let s=0; s<rev.rating; s++) { %>
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <% } %>
+            </div>
+
+            <p class="review-quote">&ldquo;<%= rev.review %>&rdquo;</p>
+
+            <div class="review-author-wrap">
+              <div class="author-avatar"><%= rev.avatar %></div>
+              <div>
+                <div class="author-name"><%= rev.name %></div>
+                <div class="author-route"><%= rev.route %> &bull; <%= rev.carBooked %> &bull; <%= rev.date %></div>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+
+        <!-- Carousel Navigation Controls -->
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px;">
+          <button type="button" class="btn btn-outline-dark btn-sm carousel-prev-btn" aria-label="Previous review">
+            &larr; Previous
+          </button>
+          <div class="carousel-dots" style="display: flex; gap: 8px;">
+            <% reviews.forEach((_, idx) => { %>
+              <span class="carousel-dot" data-index="<%= idx %>" style="width: 10px; height: 10px; border-radius: 50%; background: <%= idx === 0 ? '#DC2626' : '#CBD5E1' %>; cursor: pointer; display: inline-block;"></span>
+            <% }) %>
+          </div>
+          <button type="button" class="btn btn-outline-dark btn-sm carousel-next-btn" aria-label="Next review">
+            Next &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 7: FAST ACTION BANNER
+       ============================================================ -->
+  <section style="background: linear-gradient(135deg, #0A0F1D 0%, #111827 60%, #1E293B 100%); padding: 60px 0; color: #FFFFFF; border-top: 1px solid rgba(255,255,255,0.08);">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
+        <div>
+          <span style="background: rgba(220, 38, 38, 0.15); color: #FF4D4D; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">
+            24/7 DOORSTEP CAB DISPATCH
+          </span>
+          <h2 style="font-family: var(--font-heading); font-size: 2rem; font-weight: 800; margin: 10px 0 6px 0;">
+            Planning an Outstation Trip or Airport Pickup?
+          </h2>
+          <p style="color: #94A3B8; font-size: 0.98rem; margin: 0;">
+            Get an instant quotation on WhatsApp or speak directly with our 24/7 dispatch manager.
+          </p>
+        </div>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20would%20like%20to%20book%20a%20cab." target="_blank" class="btn" style="background: #25D366; color: #FFFFFF;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
+            Book on WhatsApp
+          </a>
+          <a href="/contact" class="btn" style="background: #FFFFFF; color: #0A0F1D;">
+            Visit Contact Hub &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Modals Component -->
+<%- include('partials/modals') %>
+
+<!-- Persistent Floating Elements (WhatsApp & Mobile Bar) -->
+<%- include('partials/floating') %>
+
+<!-- Footer Component (Includes citiesData.js, app.js and closing tags) -->
+<%- include('partials/footer') %>

@@ -1,0 +1,176 @@
+<%- include('../partials/header') %>
+
+<main id="main-content">
+
+  <!-- ============================================================
+       PAGE HERO BANNER
+       ============================================================ -->
+  <section class="page-hero-banner">
+    <div class="container">
+      <div class="page-hero-banner-inner">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span class="page-breadcrumb-separator">/</span>
+          <span style="color: #FFB703;">Tariff &amp; Rates</span>
+        </nav>
+        <h1 class="page-hero-title">Transparent Tariff &amp; <span class="highlight">Per-KM Rate Chart</span></h1>
+        <p class="page-hero-sub">
+          100% honest, upfront commercial pricing. No unexpected surge multipliers, no hidden driver food surcharges, and verified GPS-tracked distance billing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TARIFF TABLE SECTION
+       ============================================================ -->
+  <section class="section-padding section-bg-light">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-pill">OFFICIAL RATE CARD</span>
+        <h2 class="section-title">All-India Fleet Tariff Breakdown</h2>
+        <p class="section-subtitle">
+          Compare transparent rates across Sedans, MUVs, Executive SUVs, and Tempo Travellers for local and highway outstation travel.
+        </p>
+      </div>
+
+      <!-- Tariff Table -->
+      <div class="tariff-table-container">
+        <table class="tariff-table">
+          <thead>
+            <tr>
+              <th>Vehicle Model</th>
+              <th>Category</th>
+              <th>Capacity</th>
+              <th>Outstation Rate</th>
+              <th>Min. Outstation</th>
+              <th>Local 8h/80km</th>
+              <th>Driver / Day</th>
+              <th>Quick Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% fleet.forEach(car => { %>
+              <tr>
+                <td>
+                  <div class="tariff-car-cell">
+                    <img src="<%= car.image %>" alt="<%= car.name %>" class="tariff-car-thumb" onerror="this.onerror=null; this.src='/images/cars/dzire.jpg';">
+                    <div>
+                      <div class="tariff-car-name"><%= car.name %></div>
+                      <div class="tariff-car-type"><%= car.tag || car.categoryLabel %></div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; background: #EDF2F7; color: #1E293B;">
+                    <%= car.categoryLabel %>
+                  </span>
+                </td>
+                <td>
+                  <span style="font-weight: 600; font-size: 0.9rem; color: #334155;">
+                    <%= car.capacity.passengers %> + Chauffeur
+                  </span>
+                </td>
+                <td>
+                  <span class="tariff-rate-bold">₹<%= car.perKm %>/km</span>
+                </td>
+                <td>
+                  <span style="font-size: 0.9rem; color: #475569;">
+                    <%= car.outstationMinKm %> km/day
+                  </span>
+                </td>
+                <td>
+                  <span style="font-weight: 700; color: #0F172A;">
+                    ₹<%= car.localPackage.toLocaleString('en-IN') %>
+                  </span>
+                </td>
+                <td>
+                  <span style="font-size: 0.9rem; color: #475569;">
+                    ₹<%= car.driverAllowance %>
+                  </span>
+                </td>
+                <td>
+                  <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20would%20like%20to%20reserve%20<%= encodeURIComponent(car.name) %>%20at%20₹<%= car.perKm %>/km." target="_blank" class="btn" style="padding: 8px 14px; font-size: 0.82rem; background: #25D366; color: #FFFFFF; border-radius: 6px;">
+                    Book
+                  </a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Transparent Billing Pillars -->
+      <div class="policy-cards-grid">
+        <div class="policy-card">
+          <div class="policy-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
+          <h4 class="policy-card-title">1. Outstation Minimum Kilometer Rule</h4>
+          <p class="policy-card-text">
+            For outstation round trips, a standard minimum of 250 km (300 km for Tempo Travellers) per calendar day is billed. If total kilometers exceeded, billed at exact per-km rate.
+          </p>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </div>
+          <h4 class="policy-card-title">2. Toll, Taxes &amp; State Permits</h4>
+          <p class="policy-card-text">
+            All highway toll plazas and inter-state commercial taxes are settled via digital Fastag or paid on actuals. Customers receive transparent printed or digital trip receipts.
+          </p>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <h4 class="policy-card-title">3. Driver Night Allowance (₹300 - ₹500)</h4>
+          <p class="policy-card-text">
+            Applies per calendar day to cover the chauffeur's food and rest accommodation. If travelling between 10:00 PM and 6:00 AM, standard driver allowance covers the night shift.
+          </p>
+        </div>
+
+        <div class="policy-card">
+          <div class="policy-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <h4 class="policy-card-title">4. Zero Surge Pricing Guarantee</h4>
+          <p class="policy-card-text">
+            Unlike app-based aggregators who charge 2x to 3x peak surge during Diwali, Holi, or weekend wedding seasons, Madhav Tour &amp; Travels offers flat, honest contract rates all 365 days.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Rate Calculation Box -->
+      <div style="margin-top: 50px; background: #FFFFFF; border-radius: var(--radius-lg); padding: 36px; border: 1px solid #E2E8F0; text-align: center; box-shadow: var(--shadow-subtle);">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: #0F172A; margin-bottom: 8px;">
+          Want an Instant All-Inclusive Quotation for Your Exact Route?
+        </h3>
+        <p style="color: #64748B; font-size: 0.95rem; max-width: 650px; margin: 0 auto 24px auto;">
+          Tell our dispatch desk your pickup city, destination, and travel dates. We provide an exact, all-inclusive price quote with fuel, tolls, and driver allowance included within 5 minutes.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <a href="/#book-taxi" class="btn" style="background: #0A0F1D; color: #FFFFFF;">
+            Use Live Fare Calculator
+          </a>
+          <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20please%20give%20me%20an%20instant%20quotation%20for%20my%20trip." target="_blank" class="btn" style="background: #25D366; color: #FFFFFF;">
+            Get Quote on WhatsApp
+          </a>
+          <a href="tel:<%= company.phoneRaw %>" class="btn" style="background: #FFB703; color: #0A0F1D;">
+            Call <%= company.phone %>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/modals') %>
+<%- include('../partials/floating') %>
+<%- include('../partials/footer') %>
+

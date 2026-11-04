@@ -1,0 +1,136 @@
+/**
+ * MongoDB Connection & Database Layer with Mongoose
+ * Madhav Tour & Travels - Production Architecture
+ */
+
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+
+const Admin = require("./Admin");
+const Inquiry = require("./Inquiry");
+const Car = require("./Car");
+const Package = require("./Package");
+const Setting = require("./Setting");
+
+const fleetData = require("../data/fleetData");
+const packagesData = require("../data/packagesData");
+
+const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/madhav_tour_travels";
+
+async function connectDB() {
+  try {
+    await mongoose.connect(MONGODB_URI, {
+      serverSelectionTimeoutMS: 5000
+    });
+    console.log("Connected to MongoDB successfully at:", MONGODB_URI);
+
+    await seedInitialData();
+  } catch (err) {
+    console.error("MongoDB Connection Error:", err.message);
+  }
+}
+
+async function seedInitialData() {
+  try {
+    // 1. Seed Default Admin User
+    const adminCount = await Admin.countDocuments();
+    if (adminCount === 0) {
+      const passwordHash = bcrypt.hashSync("madhav@2026", 10);
+      await Admin.create({
+        username: "admin",
+        password_hash: passwordHash,
+        full_name: "Madhav Operations Head",
+        role: "admin"
+      });
+      console.log("Default Admin seeded: admin / madhav@2026");
+    }
+
+    // 2. Seed Default Settings
+    const defaultSettings = [
+      { key: "company_name", value: "Madhav Tour & Travels" },
+      { key: "tagline", value: "Experience the Journey, Enjoy the Destination" },
+      { key: "phone", value: "+91 98765 43210" },
+      { key: "secondary_phone", value: "+91 98111 22334" },
+      { key: "whatsapp", value: "+91 98765 43210" },
+      { key: "email", value: "booking@madhavtourtravels.com" },
+      { key: "address", value: "Madhav Hub, Near Airport Expressway, Ahmedabad / New Delhi" },
+      { key: "working_hours", value: "24 Hours / 7 Days a Week (365 Days)" }
+    ];
+
+    for (const setting of defaultSettings) {
+      const exists = await Setting.findOne({ key: setting.key });
+      if (!exists) {
+        await Setting.create(setting);
+      }
+    }
+
+    // 3. Seed Fleet Vehicles
+    const carCount = await Car.countDocuments();
+    if (carCount === 0) {
+      let order = 1;
+      for (const f of fleetData) {
+        await Car.create({
+          id: f.id,
+          name: f.name,
+          category: f.category,
+          category_label: f.categoryLabel,
+          tag: f.tag || "",
+          highlight: f.highlight || "",
+          per_km: f.perKm,
+          local_package: f.localPackage,
+          outstation_min_km: f.outstationMinKm || 250,
+          driver_allowance: f.driverAllowance || 350,
+          passengers: f.capacity ? f.capacity.passengers : 4,
+          luggage: f.capacity ? f.capacity.luggage : 2,
+          ac_type: f.capacity ? f.capacity.ac : "AC",
+          features: f.features || [],
+          ideal_for: f.idealFor || "",
+          rating: f.rating || 4.9,
+          image_type: f.imageType || "",
+          image: f.image || "",
+          sort_order: order++,
+          is_available: true
+        });
+      }
+      console.log(`Seeded ${fleetData.length} fleet vehicles into MongoDB.`);
+    }
+
+    // 4. Seed Tour Packages
+    const pkgCount = await Package.countDocuments();
+    if (pkgCount === 0) {
+      let order = 1;
+      for (const p of packagesData) {
+        await Package.create({
+          id: p.id,
+          title: p.title,
+          category: p.category,
+          duration: p.duration,
+          route: p.route,
+          starting_price: p.startingPrice,
+          badge: p.badge || "",
+          image: p.image || "",
+          image_type: p.id,
+          highlights: p.highlights || [],
+          itinerary: (p.highlights || []).join(" | "),
+          includes: p.inclusions || [],
+          excludes: ["Monument Entry Tickets", "Personal Expenses", "GST 5%"],
+          sort_order: order++,
+          is_active: true
+        });
+      }
+      console.log(`Seeded ${packagesData.length} tour packages into MongoDB.`);
+    }
+  } catch (err) {
+    console.error("MongoDB Seeding error:", err.message);
+  }
+}
+
+module.exports = {
+  mongoose,
+  connectDB,
+  Admin,
+  Inquiry,
+  Car,
+  Package,
+  Setting
+};

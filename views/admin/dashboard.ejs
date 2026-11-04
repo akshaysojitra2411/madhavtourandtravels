@@ -1,0 +1,160 @@
+<%- include('partials/header') %>
+
+<!-- 1. Stats Overview Grid -->
+<div class="stats-overview-grid">
+  <div class="admin-stat-card">
+    <div>
+      <div class="stat-info-title">Total Inquiries (કુલ બુકિંગ)</div>
+      <div class="stat-info-number"><%= stats.totalInquiries %></div>
+      <div style="font-size: 0.78rem; color: var(--admin-text-muted);">Customer trip requests</div>
+    </div>
+    <div class="stat-icon-wrapper">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+    </div>
+  </div>
+
+  <div class="admin-stat-card">
+    <div>
+      <div class="stat-info-title">Pending Action (પેન્ડિંગ)</div>
+      <div class="stat-info-number" style="color: var(--admin-status-pending);"><%= stats.pendingInquiries %></div>
+      <div style="font-size: 0.78rem; color: var(--admin-text-muted);">Awaiting callback</div>
+    </div>
+    <div class="stat-icon-wrapper gold">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+    </div>
+  </div>
+
+  <div class="admin-stat-card">
+    <div>
+      <div class="stat-info-title">Confirmed (કન્ફર્મ બુકિંગ)</div>
+      <div class="stat-info-number" style="color: var(--admin-status-confirmed);"><%= stats.confirmedInquiries %></div>
+      <div style="font-size: 0.78rem; color: var(--admin-text-muted);">Trips confirmed</div>
+    </div>
+    <div class="stat-icon-wrapper green">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+  </div>
+
+  <div class="admin-stat-card">
+    <div>
+      <div class="stat-info-title">Fleet Vehicles (કુલ ગાડીઓ)</div>
+      <div class="stat-info-number"><%= stats.totalFleet %></div>
+      <div style="font-size: 0.78rem; color: var(--admin-text-muted);"><%= stats.totalPackages %> Tour Packages</div>
+    </div>
+    <div class="stat-icon-wrapper blue">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Quick Action Bar -->
+<div class="admin-card" style="padding: 20px 26px; margin-bottom: 24px;">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div>
+      <h3 style="font-size: 1.1rem; font-weight: 800; color: #FFFFFF;">Quick Operations (ઝડપી એક્શન)</h3>
+      <p style="font-size: 0.82rem; color: var(--admin-text-muted);">Manage your rental fleet, tour packages, or view all incoming booking inquiries.</p>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <a href="/admin/inquiries" class="admin-btn admin-btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path></svg>
+        All Inquiries (<%= stats.totalInquiries %>)
+      </a>
+      <a href="/admin/fleet" class="admin-btn admin-btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Add / Manage Vehicles
+      </a>
+      <a href="/admin/packages" class="admin-btn admin-btn-outline">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+        Tour Packages
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Recent Inquiries Table -->
+<div class="admin-card">
+  <div class="card-title-row">
+    <div>
+      <h2 class="card-title">Recent Inquiries &amp; Bookings (તાજેતરના બુકિંગ)</h2>
+      <p style="font-size: 0.82rem; color: var(--admin-text-muted);">Latest client requests submitted via the live website form.</p>
+    </div>
+    <a href="/admin/inquiries" class="admin-btn admin-btn-outline admin-btn-sm">
+      View All Inquiries &rarr;
+    </a>
+  </div>
+
+  <% if (recentInquiries && recentInquiries.length > 0) { %>
+    <div class="data-table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Ref #</th>
+            <th>Customer</th>
+            <th>Route (રસ્તો)</th>
+            <th>Travel Date</th>
+            <th>Vehicle</th>
+            <th>Status</th>
+            <th>Fast Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentInquiries.forEach(inq => { %>
+            <tr>
+              <td>
+                <strong style="color: var(--admin-primary); font-family: monospace; font-size: 0.95rem;">
+                  <%= inq.reference %>
+                </strong>
+              </td>
+              <td>
+                <div style="font-weight: 700; color: #FFFFFF;"><%= inq.name %></div>
+                <div style="font-size: 0.8rem; color: var(--admin-text-muted);"><%= inq.phone %></div>
+              </td>
+              <td>
+                <div style="font-size: 0.85rem;"><%= inq.pickup %> &rarr; <%= inq.drop_location %></div>
+                <div style="font-size: 0.75rem; color: var(--admin-text-muted);"><%= inq.trip_type %></div>
+              </td>
+              <td>
+                <span style="font-size: 0.84rem;"><%= inq.travel_date %></span>
+              </td>
+              <td>
+                <span style="font-size: 0.85rem; font-weight: 600;"><%= inq.car_type %></span>
+              </td>
+              <td>
+                <select class="admin-select status-pill <%= inq.status.toLowerCase() %>" 
+                        style="width: auto; padding: 4px 8px; font-size: 0.75rem;" 
+                        onchange="updateInquiryStatus(this, '<%= inq._id %>')">
+                  <option value="Pending" <%= inq.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+                  <option value="Confirmed" <%= inq.status === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+                  <option value="Completed" <%= inq.status === 'Completed' ? 'selected' : '' %>>Completed</option>
+                  <option value="Cancelled" <%= inq.status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                </select>
+              </td>
+              <td>
+                <div style="display: flex; gap: 6px;">
+                  <!-- WhatsApp Customer Reply Button -->
+                  <a href="https://wa.me/91<%= inq.phone.replace(/\D/g, '') %>?text=<%= encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + '] for ' + inq.pickup + ' to ' + inq.drop_location + ' on ' + inq.travel_date + ' with ' + inq.car_type + '. We are pleased to confirm car availability. Please let us know if you have any questions!') %>" 
+                     target="_blank" 
+                     class="admin-btn admin-btn-wa admin-btn-sm" 
+                     title="Chat with Customer on WhatsApp">
+                    WhatsApp
+                  </a>
+                  <!-- Direct Call Button -->
+                  <a href="tel:<%= inq.phone %>" class="admin-btn admin-btn-outline admin-btn-sm" title="Call Customer">
+                    Call
+                  </a>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div style="text-align: center; padding: 40px; color: var(--admin-text-muted);">
+      No inquiries found. When customers submit requests on the website, they will appear here in real time!
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
+

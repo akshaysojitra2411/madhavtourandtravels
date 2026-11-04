@@ -1,0 +1,148 @@
+<%- include('../partials/header') %>
+
+<main id="main-content">
+
+  <!-- ============================================================
+       PAGE HERO BANNER
+       ============================================================ -->
+  <section class="page-hero-banner">
+    <div class="container">
+      <div class="page-hero-banner-inner">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span class="page-breadcrumb-separator">/</span>
+          <span style="color: #FFB703;">Tour Packages</span>
+        </nav>
+        <h1 class="page-hero-title">Custom Holiday &amp; <span class="highlight">Pilgrimage Circuits</span></h1>
+        <p class="page-hero-sub">
+          Carefully curated multi-day tour itineraries with private dedicated vehicle, doorstep pickup, and professional chauffeur for family vacations and spiritual yatras.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PACKAGES CATALOG SECTION
+       ============================================================ -->
+  <section class="section-padding section-bg-light">
+    <div class="container">
+
+      <!-- Section Title & Subtitle -->
+      <div class="section-header">
+        <span class="section-pill">PREMIUM CIRCUITS</span>
+        <h2 class="section-title">Explore All Tour Itineraries</h2>
+        <p class="section-subtitle">
+          All packages include dedicated air-conditioned private vehicle, professional driver allowance, state permits, and flexible departure times.
+        </p>
+      </div>
+
+      <!-- Packages Grid -->
+      <div class="dedicated-packages-grid">
+        <% packages.forEach(pkg => { %>
+          <div class="package-card" style="background: #FFFFFF; border-radius: var(--radius-lg); border: 1px solid #E2E8F0; overflow: hidden; box-shadow: var(--shadow-card); display: flex; flex-direction: column; transition: transform 0.25s, box-shadow 0.25s;">
+            <!-- Package Image Area -->
+            <div style="position: relative; height: 220px; overflow: hidden;">
+              <img src="<%= pkg.image %>" alt="<%= pkg.title %>" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s;" onerror="this.onerror=null; this.src='/images/packages/jaipur.jpg';">
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,15,29,0.2) 0%, rgba(10,15,29,0.85) 100%);"></div>
+
+              <% if (pkg.badge) { %>
+                <span style="position: absolute; top: 14px; left: 14px; background: #FFB703; color: #0A0F1D; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">
+                  ★ <%= pkg.badge %>
+                </span>
+              <% } %>
+
+              <span style="position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); color: #FFFFFF; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 700;">
+                <%= pkg.duration %>
+              </span>
+
+              <div style="position: absolute; bottom: 16px; left: 16px; right: 16px;">
+                <span style="display: block; font-size: 0.8rem; font-weight: 700; color: #FFB703; text-transform: uppercase; letter-spacing: 0.5px;">
+                  <%= pkg.category %>
+                </span>
+                <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: #FFFFFF; margin: 4px 0 0 0; line-height: 1.25;">
+                  <%= pkg.title %>
+                </h3>
+              </div>
+            </div>
+
+            <!-- Content Area -->
+            <div style="padding: 24px; display: flex; flex-direction: column; flex-grow: 1;">
+              <!-- Route Circuit -->
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: #334155; margin-bottom: 16px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span><%= pkg.route %></span>
+              </div>
+
+              <!-- Highlights -->
+              <div style="margin-bottom: 18px; flex-grow: 1;">
+                <div style="font-size: 0.8rem; font-weight: 700; color: #64748B; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">Tour Highlights:</div>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.85rem; color: #475569;">
+                  <% (pkg.highlights || []).forEach(hl => { %>
+                    <li style="display: flex; align-items: flex-start; gap: 8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" style="margin-top: 2px; flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span><%= hl %></span>
+                    </li>
+                  <% }) %>
+                </ul>
+              </div>
+
+              <!-- Inclusions Tags -->
+              <div style="background: #F8FAFC; border-radius: 8px; padding: 12px; margin-bottom: 20px; border: 1px solid #E2E8F0;">
+                <div style="font-size: 0.78rem; font-weight: 700; color: #64748B; margin-bottom: 6px;">WHAT'S INCLUDED:</div>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <% (pkg.inclusions || ['Dedicated AC Cab', 'Driver Allowance', 'Fuel & Tolls', 'Doorstep Pickup']).forEach(inc => { %>
+                    <span style="font-size: 0.75rem; background: #FFFFFF; border: 1px solid #CBD5E1; padding: 3px 8px; border-radius: 4px; color: #334155; font-weight: 600;">
+                      ✓ <%= inc %>
+                    </span>
+                  <% }) %>
+                </div>
+              </div>
+
+              <!-- Pricing & Action Row -->
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid #F1F5F9;">
+                <div>
+                  <div style="font-size: 0.78rem; color: #64748B;">Starts From</div>
+                  <div style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 800; color: #DC2626;">
+                    ₹<%= pkg.startingPrice.toLocaleString('en-IN') %>
+                    <span style="font-size: 0.75rem; font-weight: 500; color: #64748B;">/sedan</span>
+                  </div>
+                </div>
+
+                <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20am%20interested%20in%20the%20<%= encodeURIComponent(pkg.title) %>%20(<%= encodeURIComponent(pkg.duration) %>).%20Please%20share%20detailed%20itinerary%20and%20quotation." target="_blank" class="btn" style="padding: 10px 16px; font-size: 0.88rem; background: #25D366; color: #FFFFFF; border-radius: var(--radius-sm);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
+                  Book Package
+                </a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+      <!-- Custom Circuit Banner -->
+      <div style="background: linear-gradient(135deg, #0A0F1D 0%, #1E293B 100%); border-radius: var(--radius-lg); padding: 40px; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; box-shadow: var(--shadow-elevated);">
+        <div style="max-width: 600px;">
+          <span style="background: rgba(255,183,3,0.15); color: #FFB703; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 700;">100% CUSTOMIZABLE</span>
+          <h3 style="font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800; margin: 12px 0 8px 0;">Need a Custom Yatra or Multi-City Tour?</h3>
+          <p style="color: #94A3B8; font-size: 0.95rem; margin: 0; line-height: 1.6;">
+            We customize hotel halts, temple darshan timings, sightseeing detours, and vehicle choices (Innova, Rumion, Tempo Traveller) to match your family's exact plan.
+          </p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20want%20to%20plan%20a%20custom%20tour%20itinerary." target="_blank" class="btn" style="background: #25D366; color: #FFFFFF;">
+            Plan on WhatsApp
+          </a>
+          <a href="tel:<%= company.phoneRaw %>" class="btn" style="background: #FFB703; color: #0A0F1D;">
+            Call Tour Specialist
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/modals') %>
+<%- include('../partials/floating') %>
+<%- include('../partials/footer') %>
+

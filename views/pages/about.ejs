@@ -1,0 +1,186 @@
+<%- include('../partials/header') %>
+
+<main id="main-content">
+
+  <!-- ============================================================
+       PAGE HERO BANNER
+       ============================================================ -->
+  <section class="page-hero-banner">
+    <div class="container">
+      <div class="page-hero-banner-inner">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span class="page-breadcrumb-separator">/</span>
+          <span style="color: #FFB703;">About Madhav</span>
+        </nav>
+        <h1 class="page-hero-title">16+ Years of Chauffeur-Driven <span class="highlight">Excellence</span></h1>
+        <p class="page-hero-sub">
+          Serving families, corporate executives, and pilgrimage travelers with a modern fleet, verified commercial chauffeurs, and 100% transparent billing across India.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATISTICS STRIP
+       ============================================================ -->
+  <div class="container">
+    <div class="about-stats-strip">
+      <div class="about-stat-item">
+        <div class="about-stat-number"><%= company.stats.experienceYears %>+</div>
+        <div class="about-stat-label">Years of Travel Experience</div>
+      </div>
+      <div class="about-stat-item">
+        <div class="about-stat-number"><%= company.stats.kmsCovered %></div>
+        <div class="about-stat-label">Kilometers Safely Covered</div>
+      </div>
+      <div class="about-stat-item">
+        <div class="about-stat-number"><%= company.stats.happyTravelers %></div>
+        <div class="about-stat-label">Delighted Travelers Served</div>
+      </div>
+      <div class="about-stat-item">
+        <div class="about-stat-number"><%= company.stats.googleRating %></div>
+        <div class="about-stat-label">Customer Satisfaction Rating</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       COMPANY STORY & MISSION
+       ============================================================ -->
+  <section class="section-padding section-bg-light">
+    <div class="container">
+      <div class="about-story-grid">
+        <div>
+          <span class="section-pill crimson">OUR HERITAGE</span>
+          <h2 class="section-title" style="text-align: left;">
+            Dedicated to Safe, Dignified &amp; Luxurious Road Travel
+          </h2>
+          <p style="font-size: 1.02rem; color: #475569; line-height: 1.7; margin-bottom: 16px;">
+            At <strong><%= company.name %></strong>, we believe every mile of your journey should feel restful, safe, and dignified. We started with a modest fleet and a solid commitment: zero hidden fees, verified polite drivers, and meticulously maintained cars.
+          </p>
+          <p style="font-size: 0.96rem; color: #64748B; line-height: 1.7; margin-bottom: 24px;">
+            Over the past 16 years, we have grown into one of the most reliable names for intercity outstation cabs, corporate airport transfers, pilgrimage yatra packages (Somnath, Dwarka, Statue of Unity, Char Dham), and luxury wedding fleets across Gujarat, Maharashtra, Rajasthan, and Delhi NCR.
+          </p>
+
+          <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: #DC2626; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800;">✓</div>
+              <span style="font-weight: 700; color: #0F172A; font-size: 0.92rem;">Police-Verified Drivers</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: #DC2626; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800;">✓</div>
+              <span style="font-weight: 700; color: #0F172A; font-size: 0.92rem;">GPS Live Tracking</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 36px; height: 36px; border-radius: 50%; background: #DC2626; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800;">✓</div>
+              <span style="font-weight: 700; color: #0F172A; font-size: 0.92rem;">All-India Tourist Permit</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="position: relative; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-elevated);">
+            <img src="/images/hero-airport-luxury.jpg" alt="Madhav Luxury Chauffeur Service" style="width: 100%; height: auto; object-fit: cover;">
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(180deg, transparent 0%, rgba(10,15,29,0.92) 100%); padding: 24px; color: #FFFFFF;">
+              <div style="font-weight: 700; font-size: 1.1rem; color: #FFB703;">100% On-Time Guarantee</div>
+              <div style="font-size: 0.85rem; color: #CBD5E1;">Chauffeur reaches 15 minutes before your departure time.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Service Pillars -->
+      <div style="margin-top: 70px;">
+        <div class="section-header">
+          <span class="section-pill">OUR STANDARDS</span>
+          <h2 class="section-title">The 4 Trust Pillars of Madhav</h2>
+        </div>
+
+        <div class="about-pillars-grid">
+          <div class="about-pillar-box">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(220, 38, 38, 0.1); color: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px;">
+              🛡️
+            </div>
+            <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: #0F172A; margin-bottom: 8px;">1. Certified Chauffeurs</h4>
+            <p style="font-size: 0.9rem; color: #64748B; line-height: 1.6;">
+              Our drivers undergo thorough criminal background checks, drug screenings, and regular highway defensive-driving training. They are courteous, non-intrusive, and wear proper commercial uniforms.
+            </p>
+          </div>
+
+          <div class="about-pillar-box">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(220, 38, 38, 0.1); color: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px;">
+              🧼
+            </div>
+            <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: #0F172A; margin-bottom: 8px;">2. Rigorous Sanitization</h4>
+            <p style="font-size: 0.9rem; color: #64748B; line-height: 1.6;">
+              Every vehicle undergoes a detailed wash, interior vacuuming, and antibacterial surface wipedown before reaching your pickup point. Fresh fragrance, clean tissue boxes, and mineral water bottles are provided.
+            </p>
+          </div>
+
+          <div class="about-pillar-box">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(220, 38, 38, 0.1); color: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px;">
+              ⚡
+            </div>
+            <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: #0F172A; margin-bottom: 8px;">3. 24/7 Road Assistance</h4>
+            <p style="font-size: 0.9rem; color: #64748B; line-height: 1.6;">
+              With dedicated network garages across all major national highways and expressways, our control room provides instant replacement vehicle dispatch in the rare event of mechanical failure.
+            </p>
+          </div>
+
+          <div class="about-pillar-box">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(220, 38, 38, 0.1); color: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px;">
+              📋
+            </div>
+            <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: #0F172A; margin-bottom: 8px;">4. Exact Distance Billing</h4>
+            <p style="font-size: 0.9rem; color: #64748B; line-height: 1.6;">
+              No arbitrary kilometer estimations. Odometer start reading is recorded on your booking voucher in your presence, and final payment is calculated strictly as per the agreed per-km rate.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Reviews Section -->
+      <div id="reviews" style="margin-top: 80px;">
+        <div class="section-header">
+          <span class="section-pill">CLIENT TESTIMONIALS</span>
+          <h2 class="section-title">What Our Travelers Say</h2>
+          <p class="section-subtitle">Real experiences from families, business owners, and solo travelers who trust Madhav Tour &amp; Travels.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+          <% (reviews || []).slice(0, 3).forEach(r => { %>
+            <div style="background: #FFFFFF; border-radius: var(--radius-lg); padding: 28px; border: 1px solid #E2E8F0; box-shadow: var(--shadow-subtle); display: flex; flex-direction: column;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <div style="color: #F59E0B; font-size: 1.1rem; letter-spacing: 2px;">
+                  ★★★★★
+                </div>
+                <span style="font-size: 0.78rem; font-weight: 700; color: #10B981; background: rgba(16, 185, 129, 0.1); padding: 3px 8px; border-radius: var(--radius-pill);">
+                  ✓ Verified Trip
+                </span>
+              </div>
+              <p style="font-size: 0.92rem; color: #334155; line-height: 1.65; flex-grow: 1; margin-bottom: 18px; font-style: italic;">
+                "<%= r.review %>"
+              </p>
+              <div style="display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #F1F5F9;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: #0A0F1D; color: #FFB703; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: var(--font-heading);">
+                  <%= r.avatar || r.name.charAt(0) %>
+                </div>
+                <div>
+                  <div style="font-family: var(--font-heading); font-weight: 700; color: #0F172A; font-size: 0.92rem;"><%= r.name %></div>
+                  <div style="font-size: 0.78rem; color: #64748B;"><%= r.route %> &bull; <%= r.carBooked %></div>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/modals') %>
+<%- include('../partials/floating') %>
+<%- include('../partials/footer') %>

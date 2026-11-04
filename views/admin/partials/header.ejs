@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="icon" type="image/png" href="/images/madhav-logo.png">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+  <!-- Sidebar Navigation -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div>
+      <div class="sidebar-logo">
+        <a href="/admin/dashboard" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+          <img src="/images/madhav-logo.png" alt="Madhav Tour and Travel" style="height: 48px; width: auto; object-fit: contain;">
+        </a>
+      </div>
+
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item <%= activePage === 'dashboard' ? 'active' : '' %>">
+          <a href="/admin/dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Dashboard (ડેશબોર્ડ)</span>
+          </a>
+        </li>
+        <li class="sidebar-nav-item <%= activePage === 'inquiries' ? 'active' : '' %>">
+          <a href="/admin/inquiries">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Inquiries (બુકિંગ પૂછપરછ)</span>
+            <% if (typeof pendingCount !== 'undefined' && pendingCount > 0) { %>
+              <span class="sidebar-badge" style="background:#EF4444;"><%= pendingCount %></span>
+            <% } %>
+          </a>
+        </li>
+        <li class="sidebar-nav-item <%= activePage === 'fleet' ? 'active' : '' %>">
+          <a href="/admin/fleet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>Fleet Cars (વાહનો લિસ્ટ)</span>
+          </a>
+        </li>
+        <li class="sidebar-nav-item <%= activePage === 'packages' ? 'active' : '' %>">
+          <a href="/admin/packages">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            <span>Tour Packages (ટૂર પેકેજ)</span>
+          </a>
+        </li>
+        <li class="sidebar-nav-item <%= activePage === 'settings' ? 'active' : '' %>">
+          <a href="/admin/settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Settings (સેટિંગ્સ)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <div class="admin-user-pill">
+        <div class="user-avatar">
+          <%= adminUser ? adminUser.username.substring(0, 2).toUpperCase() : 'AD' %>
+        </div>
+        <div>
+          <div class="user-info-text"><%= adminUser ? adminUser.username : 'Admin' %></div>
+          <div class="user-role-label">Fleet Manager</div>
+        </div>
+      </div>
+      <a href="/admin/logout" class="admin-btn admin-btn-outline admin-btn-sm" title="Log Out">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+    <div class="admin-top-header">
+      <div>
+        <h1 class="page-title"><%= title.split('|')[0].trim() %></h1>
+        <p class="page-subtitle">Madhav Tour &amp; Travels &bull; Real-Time Database Management Console</p>
+      </div>
+      <div class="admin-top-actions">
+        <a href="/" target="_blank" class="admin-btn admin-btn-outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          View Live Website
+        </a>
+      </div>
+    </div>
+

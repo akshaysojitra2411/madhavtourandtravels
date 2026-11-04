@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+
+<% if (message) { %>
+  <div class="login-alert <%= message.startsWith('Error') ? 'error' : 'success' %>" style="margin-bottom: 24px;">
+    <%= message %>
+  </div>
+<% } %>
+
+<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px;">
+  <!-- Left: Business & Contact Details -->
+  <div class="admin-card">
+    <h3 class="card-title" style="margin-bottom: 6px;">Company Contact &amp; Dispatch Settings</h3>
+    <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 22px;">
+      These contact numbers, WhatsApp links, and address details automatically update across the entire public website.
+    </p>
+
+    <form action="/admin/settings" method="POST">
+      <div class="admin-form-group">
+        <label class="admin-label">Business Name (કંપનીનું નામ)</label>
+        <input type="text" name="company_name" class="admin-input" value="<%= settings.company_name || 'Madhav Tour & Travels' %>" required>
+      </div>
+
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label class="admin-label">Primary Phone (મુખ્ય ફોન નંબર) *</label>
+          <input type="text" name="phone" class="admin-input" value="<%= settings.phone || '+91 98765 43210' %>" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Secondary / VIP Hotline (બીજો ફોન નંબર)</label>
+          <input type="text" name="secondary_phone" class="admin-input" value="<%= settings.secondary_phone || '+91 98111 22334' %>">
+        </div>
+      </div>
+
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label class="admin-label">WhatsApp Number (વોટ્સએપ નંબર - 10-12 digits without +)</label>
+          <input type="text" name="whatsapp" class="admin-input" value="<%= settings.whatsapp || '919876543210' %>" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Official Email (ઈમેલ)</label>
+          <input type="email" name="email" class="admin-input" value="<%= settings.email || 'booking@madhavtourtravels.com' %>" required>
+        </div>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Fleet Hub &amp; Office Address (સરનામું)</label>
+        <textarea name="address" class="admin-textarea" rows="2" required><%= settings.address || 'Madhav Hub, Sector 21 Near Airport Terminal 3 Expressway, New Delhi - 110037' %></textarea>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Tagline (ટેગલાઇન)</label>
+        <input type="text" name="tagline" class="admin-input" value="<%= settings.tagline || 'Experience the Journey, Enjoy Every Mile' %>">
+      </div>
+
+      <button type="submit" class="admin-btn admin-btn-primary" style="margin-top: 10px;">
+        Save Contact Settings (સાચવો)
+      </button>
+    </form>
+  </div>
+
+  <!-- Right: Security / Change Admin Password -->
+  <div class="admin-card">
+    <h3 class="card-title" style="margin-bottom: 6px;">Security &amp; Password (પાસવર્ડ બદલો)</h3>
+    <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 22px;">
+      Change your admin panel credentials. Keep your login secure.
+    </p>
+
+    <form action="/admin/change-password" method="POST">
+      <div class="admin-form-group">
+        <label class="admin-label">Current Password (હાલનો પાસવર્ડ) *</label>
+        <input type="password" name="current_password" class="admin-input" placeholder="Current password" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">New Password (નવો પાસવર્ડ) *</label>
+        <input type="password" name="new_password" class="admin-input" placeholder="New password" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Confirm New Password (નવો પાસવર્ડ ફરી લખો) *</label>
+        <input type="password" name="confirm_password" class="admin-input" placeholder="Repeat new password" required>
+      </div>
+
+      <button type="submit" class="admin-btn admin-btn-outline" style="width: 100%; margin-top: 10px; border-color: var(--admin-primary); color: #FFFFFF;">
+        Update Password (પાસવર્ડ અપડેટ કરો)
+      </button>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+

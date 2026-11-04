@@ -1,0 +1,188 @@
+<%- include('partials/header') %>
+
+<!-- Top Add Package Bar -->
+<div class="admin-card" style="padding: 20px 26px; margin-bottom: 24px;">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div>
+      <h2 style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF;">Tour Packages (ટૂર પેકેજ લિસ્ટ)</h2>
+      <p style="font-size: 0.84rem; color: var(--admin-text-muted);">Manage your outstation circuits, durations, pricing, and itinerary highlights.</p>
+    </div>
+    <button type="button" class="admin-btn admin-btn-primary" onclick="toggleAddPkgForm()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      Add Tour Package (નવું પેકેજ ઉમેરો)
+    </button>
+  </div>
+</div>
+
+<!-- Add Package Form -->
+<div id="addPkgContainer" class="admin-card" style="display: none; border-color: var(--admin-primary);">
+  <h3 class="card-title" style="margin-bottom: 16px; color: var(--admin-primary);">Create New Tour Package</h3>
+  <form action="/admin/packages/new" method="POST">
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label class="admin-label">Package Title * (પેકેજ શીર્ષક)</label>
+        <input type="text" name="title" class="admin-input" placeholder="e.g. Same Day Agra Taj Mahal Tour" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Category (શ્રેણી)</label>
+        <input type="text" name="category" class="admin-input" placeholder="e.g. Heritage Circuit / Weekend Getaway" required>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label class="admin-label">Duration (સમયગાળો) *</label>
+        <input type="text" name="duration" class="admin-input" placeholder="e.g. 1 Day (12-14 Hours) or 3 Days / 2 Nights" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Starting Price (&rupee;) *</label>
+        <input type="number" name="starting_price" class="admin-input" placeholder="4200" required>
+      </div>
+    </div>
+
+    <div class="admin-form-group">
+      <label class="admin-label">Route Summary (રસ્તો)</label>
+      <input type="text" name="route" class="admin-input" placeholder="e.g. Delhi → Yamuna Expressway → Agra → Delhi" required>
+    </div>
+
+    <div class="admin-form-group">
+      <label class="admin-label">Badge Tag</label>
+      <input type="text" name="badge" class="admin-input" placeholder="e.g. Bestseller / Most Popular / Weekend Special" value="Popular">
+    </div>
+
+    <div class="admin-form-group">
+      <label class="admin-label">Key Highlights (એક લીટી દીઠ એક - One per line)</label>
+      <textarea name="highlights" class="admin-textarea" rows="3" placeholder="Taj Mahal Sunrise Visit&#10;Agra Fort UNESCO Site&#10;Yamuna Expressway Fast Transit"></textarea>
+    </div>
+
+    <div class="admin-form-group">
+      <label class="admin-label">Inclusions (એક લીટી દીઠ એક - One per line)</label>
+      <textarea name="inclusions" class="admin-textarea" rows="3" placeholder="AC Chauffeur Driven Taxi with Fuel&#10;All Highway Tolls & State Taxes Included&#10;Doorstep Pickup & Drop"></textarea>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 18px;">
+      <button type="submit" class="admin-btn admin-btn-primary">Publish Package (સેવ કરો)</button>
+      <button type="button" class="admin-btn admin-btn-outline" onclick="toggleAddPkgForm()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<!-- Packages List Table -->
+<div class="admin-card">
+  <div class="data-table-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Package Title</th>
+          <th>Category</th>
+          <th>Duration</th>
+          <th>Starting Price</th>
+          <th>Badge</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% packages.forEach(pkg => { %>
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="<%= pkg.image || '/images/packages/jaipur.jpg' %>" alt="<%= pkg.title %>" style="height: 38px; width: 60px; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.3);">
+                <div>
+                  <div style="font-weight: 800; color: #FFFFFF;"><%= pkg.title %></div>
+                  <div style="font-size: 0.8rem; color: var(--admin-text-muted);"><%= pkg.route %></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span style="font-size: 0.85rem;"><%= pkg.category %></span>
+            </td>
+            <td>
+              <span style="font-size: 0.85rem;"><%= pkg.duration %></span>
+            </td>
+            <td>
+              <strong style="color: var(--admin-primary); font-size: 1.05rem;">&#8377;<%= pkg.starting_price.toLocaleString('en-IN') %></strong>
+            </td>
+            <td>
+              <span class="status-pill pending"><%= pkg.badge || 'Popular' %></span>
+            </td>
+            <td>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="openEditPkgModal('<%= pkg.id %>')">
+                  Edit (સુધારો)
+                </button>
+                <form action="/admin/packages/<%= pkg.id %>/delete" method="POST" onsubmit="return confirm('Delete package <%= pkg.title %>?');" style="margin: 0;">
+                  <button type="submit" class="admin-btn admin-btn-danger admin-btn-sm">
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Inline Edit Modal/Box -->
+          <div id="editPkgModal_<%= pkg.id %>" class="admin-card" style="display: none; border-color: var(--admin-accent-gold); margin-top: 10px; margin-bottom: 20px;">
+            <h4 style="color: var(--admin-accent-gold); margin-bottom: 14px;">Edit <%= pkg.title %></h4>
+            <form action="/admin/packages/<%= pkg.id %>/edit" method="POST">
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label class="admin-label">Title</label>
+                  <input type="text" name="title" class="admin-input" value="<%= pkg.title %>" required>
+                </div>
+                <div class="admin-form-group">
+                  <label class="admin-label">Category</label>
+                  <input type="text" name="category" class="admin-input" value="<%= pkg.category %>" required>
+                </div>
+              </div>
+
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label class="admin-label">Duration</label>
+                  <input type="text" name="duration" class="admin-input" value="<%= pkg.duration %>" required>
+                </div>
+                <div class="admin-form-group">
+                  <label class="admin-label">Starting Price (&rupee;)</label>
+                  <input type="number" name="starting_price" class="admin-input" value="<%= pkg.starting_price %>" required>
+                </div>
+              </div>
+
+              <div class="admin-form-group">
+                <label class="admin-label">Route</label>
+                <input type="text" name="route" class="admin-input" value="<%= pkg.route %>" required>
+              </div>
+
+              <div class="admin-form-group">
+                <label class="admin-label">Badge</label>
+                <input type="text" name="badge" class="admin-input" value="<%= pkg.badge %>">
+              </div>
+
+              <div style="display: flex; gap: 8px; margin-top: 14px;">
+                <button type="submit" class="admin-btn admin-btn-primary admin-btn-sm">Save Changes</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="closeEditPkgModal('<%= pkg.id %>')">Cancel</button>
+              </div>
+            </form>
+          </div>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function toggleAddPkgForm() {
+    const el = document.getElementById('addPkgContainer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+  function openEditPkgModal(id) {
+    const el = document.getElementById('editPkgModal_' + id);
+    if (el) el.style.display = 'block';
+  }
+  function closeEditPkgModal(id) {
+    const el = document.getElementById('editPkgModal_' + id);
+    if (el) el.style.display = 'none';
+  }
+</script>
+
+<%- include('partials/footer') %>
+

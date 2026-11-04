@@ -1,0 +1,28 @@
+  </main>
+</div>
+
+<!-- Simple script for status updates and toggles -->
+<script>
+  function updateInquiryStatus(selectEl, id) {
+    const newStatus = selectEl.value;
+    fetch('/admin/inquiries/' + id + '/status', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ status: newStatus })
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.success) {
+        // Update badge styling
+        selectEl.className = 'admin-select status-pill ' + newStatus.toLowerCase();
+      }
+    })
+    .catch(err => console.error(err));
+  }
+</script>
+</body>
+</html>
+

@@ -1,0 +1,212 @@
+<%- include('../partials/header') %>
+
+<main id="main-content">
+
+  <!-- ============================================================
+       PAGE HERO BANNER
+       ============================================================ -->
+  <section class="page-hero-banner">
+    <div class="container">
+      <div class="page-hero-banner-inner">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span class="page-breadcrumb-separator">/</span>
+          <span style="color: #FFB703;">Car Rental Services</span>
+        </nav>
+        <h1 class="page-hero-title">Chauffeur-Driven <span class="highlight">Car Rental Services</span></h1>
+        <p class="page-hero-sub">
+          Doorstep cab pickup across Gujarat, Maharashtra, Rajasthan, and all Indian cities. Transparent per-km rates, commercial verified chauffeurs, and zero hidden cancellation penalties.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES SHOWCASE SECTION
+       ============================================================ -->
+  <section class="section-padding section-bg-light">
+    <div class="container-wide">
+
+      <div class="section-header">
+        <span class="section-pill">OUR CORE CAPABILITIES</span>
+        <h2 class="section-title">Comprehensive Cab Hire Modes</h2>
+        <p class="section-subtitle">
+          Whether you need a quick one-way airport transfer or a multi-day family highway road trip, we have the ideal vehicle and tariff plan for you.
+        </p>
+      </div>
+
+      <!-- Services Cards Stack -->
+      <div style="display: flex; flex-direction: column; gap: 32px; max-width: 1050px; margin: 0 auto;">
+        <% services.forEach(srv => { %>
+          <div class="service-card-expanded" id="<%= srv.id %>" style="background: #FFFFFF; border-radius: var(--radius-lg); border: 1px solid #E2E8F0; padding: 32px; box-shadow: var(--shadow-card); transition: all 0.25s ease;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 16px;">
+              <div>
+                <span class="section-pill" style="margin-bottom: 8px;"><%= srv.badge %></span>
+                <h3 style="font-family: var(--font-heading); font-size: 1.6rem; font-weight: 800; color: #0F172A; margin: 0;">
+                  <%= srv.title %>
+                </h3>
+                <div style="font-size: 0.95rem; font-weight: 700; color: #DC2626; margin-top: 4px;">
+                  <%= srv.tagline %>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 10px;">
+                <a href="/#book-taxi" class="btn btn-primary btn-sm" style="background: #DC2626; border-color: #DC2626;">
+                  Book <%= srv.title.split(' ')[0] %> Cab
+                </a>
+              </div>
+            </div>
+
+            <p style="font-size: 0.96rem; color: #475569; line-height: 1.65; margin-bottom: 22px;">
+              <%= srv.description %>
+            </p>
+
+            <!-- Key Inclusions & Features Grid -->
+            <div style="margin-bottom: 24px;">
+              <h4 style="font-family: var(--font-heading); font-size: 0.95rem; font-weight: 800; text-transform: uppercase; color: #1E293B; letter-spacing: 0.5px; margin-bottom: 12px;">
+                Service Inclusions &amp; Advantages
+              </h4>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
+                <% srv.features.forEach(feat => { %>
+                  <div style="display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: #334155;">
+                    <div style="width: 20px; height: 20px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <span><%= feat %></span>
+                  </div>
+                <% }) %>
+              </div>
+            </div>
+
+            <!-- Popular Route Samples Table -->
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 18px 20px;">
+              <h4 style="font-family: var(--font-heading); font-size: 0.9rem; font-weight: 800; text-transform: uppercase; color: #64748B; letter-spacing: 0.5px; margin-bottom: 12px;">
+                Popular Benchmark Routes &amp; Starting Fares
+              </h4>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;">
+                <% srv.sampleRoutes.forEach(rt => { %>
+                  <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px 14px;">
+                    <div style="font-family: var(--font-heading); font-size: 0.88rem; font-weight: 700; color: #0F172A;"><%= rt.route %></div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 0.82rem;">
+                      <span style="color: #64748B;"><%= rt.dist %></span>
+                      <strong style="color: #DC2626;"><%= rt.fare %></strong>
+                    </div>
+                  </div>
+                <% }) %>
+              </div>
+            </div>
+
+          </div>
+        <% }) %>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CAR RENTAL PROCESS (HOW IT WORKS)
+       ============================================================ -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-pill crimson">EASY 3-STEP DISPATCH</span>
+        <h2 class="section-title">How Car Rental Works with Madhav</h2>
+        <p class="section-subtitle">
+          From quotation to doorstep pickup, book your preferred taxi in less than 2 minutes.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); position: relative;">
+          <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 900; color: rgba(220, 38, 38, 0.15); line-height: 1; margin-bottom: 12px;">01</div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 8px;">1. Enter Pickup &amp; Drop</h3>
+          <p style="font-size: 0.92rem; color: #64748B; line-height: 1.6; margin: 0;">
+            Use our smart Google Maps-inspired fare calculator or WhatsApp dispatch to select your origin, destination, date, and preferred vehicle.
+          </p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); position: relative;">
+          <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 900; color: rgba(220, 38, 38, 0.15); line-height: 1; margin-bottom: 12px;">02</div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 8px;">2. Instant Booking Confirmation</h3>
+          <p style="font-size: 0.92rem; color: #64748B; line-height: 1.6; margin: 0;">
+            Receive official quote confirmation via SMS and WhatsApp. Driver number, car license plate, and live tracking shared 4 hours before pickup.
+          </p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); position: relative;">
+          <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 900; color: rgba(220, 38, 38, 0.15); line-height: 1; margin-bottom: 12px;">03</div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; margin-bottom: 8px;">3. Doorstep Chauffeur Arrival</h3>
+          <p style="font-size: 0.92rem; color: #64748B; line-height: 1.6; margin: 0;">
+            Your sanitized vehicle arrives at your doorstep 15 minutes before departure. Enjoy AC comfort, luggage assistance, and safe highway driving.
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="/#book-taxi" class="btn btn-primary btn-lg" style="background: #DC2626; border-color: #DC2626;">
+          Estimate Fare &amp; Book Cab Now &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FREQUENTLY ASKED QUESTIONS (CAR RENTAL)
+       ============================================================ -->
+  <section class="section-padding section-bg-light">
+    <div class="container" style="max-width: 860px;">
+      <div class="section-header">
+        <span class="section-pill">TRANSPARENCY FIRST</span>
+        <h2 class="section-title">Car Rental Questions Answered</h2>
+        <p class="section-subtitle">
+          Everything you need to know about our billing, driver allowances, toll policies, and cancellation.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 20px 24px;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 6px;">
+            Are toll taxes and state entry taxes included in the fare?
+          </h3>
+          <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+            Yes! In all our official one-way quotations and fixed packages, FASTag tolls and state permits are calculated upfront. On outstation per-km rentals, tolls can either be all-inclusive or charged at actual FASTag receipts for 100% transparency.
+          </p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 20px 24px;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 6px;">
+            What is the minimum billing distance for outstation cab rentals?
+          </h3>
+          <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+            For outstation round trips, standard minimum billing is 250 km per calendar day for sedans and SUVs (300 km for Tempo Travellers). On One-Way trips, billing is strictly calculated based on the actual highway distance between origin and destination.
+          </p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 20px 24px;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 6px;">
+            Do I have to pay for the driver's food or hotel stay?
+          </h3>
+          <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+            No! You do not need to provide food or hotel lodging for our chauffeur. The transparent daily driver allowance (₹350/day for sedans, ₹450/day for Innova Crysta) covers all the chauffeur's personal food and lodging expenses.
+          </p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-md); padding: 20px 24px;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 6px;">
+            What is the cancellation policy?
+          </h3>
+          <p style="font-size: 0.92rem; color: #475569; line-height: 1.6; margin: 0;">
+            We have a <strong>Zero Cancellation Fee</strong> policy when cancelled at least 6 hours before scheduled departure. We understand plans change and never penalize travelers unexpectedly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/modals') %>
+<%- include('../partials/floating') %>
+<%- include('../partials/footer') %>
+

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ertigaPaintRed" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="45%" stop-color="#FFFFFF"/>
+      <stop offset="85%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="ertigaGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="300" cy="275" rx="260" ry="18" fill="#000000" opacity="0.3"/>
+  <path d="M 50 240 L 90 240 Q 135 180 180 240 L 415 240 Q 460 180 505 240 L 555 235 Q 568 215 548 185 L 485 140 L 375 92 L 115 94 L 60 150 L 45 190 Q 38 215 50 240 Z" fill="url(#ertigaPaintRed)"/>
+  <path d="M 100 205 Q 300 195 500 205" stroke="#E63946" stroke-width="4.5" fill="none"/>
+  <line x1="130" y1="88" x2="360" y2="86" stroke="#475569" stroke-width="4"/>
+  <polygon points="510,172 555,180 545,198 502,192" fill="#38BDF8"/>
+  <polygon points="45,170 70,165 72,210 42,210" fill="#DC2626"/>
+  <path d="M 230 102 L 365 100 L 468 140 L 320 140 Z" fill="url(#ertigaGlass)"/>
+  <path d="M 125 104 L 222 102 L 222 140 L 125 140 Z" fill="url(#ertigaGlass)"/>
+  <circle cx="135" cy="240" r="45" fill="#020617"/>
+  <circle cx="135" cy="240" r="32" fill="#334155"/>
+  <circle cx="135" cy="240" r="10" fill="#E63946"/>
+  <circle cx="460" cy="240" r="45" fill="#020617"/>
+  <circle cx="460" cy="240" r="32" fill="#334155"/>
+  <circle cx="460" cy="240" r="10" fill="#E63946"/>
+  <rect x="260" y="74" width="80" height="12" rx="4" fill="#E63946"/>
+  <text x="300" y="83" font-family="sans-serif" font-size="7.5" font-weight="900" fill="#FFFFFF" text-anchor="middle">6+1 MUV HYBRID</text>
+</svg>
+

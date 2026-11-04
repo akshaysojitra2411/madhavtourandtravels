@@ -1,0 +1,262 @@
+<%- include('partials/header') %>
+
+<!-- Top Add Vehicle Button / Collapse Trigger -->
+<div class="admin-card" style="padding: 20px 26px; margin-bottom: 24px;">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+    <div>
+      <h2 style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF;">Rental Fleet Inventory (વાહનોની યાદી)</h2>
+      <p style="font-size: 0.84rem; color: var(--admin-text-muted);">Manage per-km rates, seating, luggage capacity, and availability across your car fleet.</p>
+    </div>
+    <button type="button" class="admin-btn admin-btn-primary" onclick="toggleAddCarForm()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      Add New Vehicle (નવી ગાડી ઉમેરો)
+    </button>
+  </div>
+</div>
+
+<!-- Add Car Form (Collapsible) -->
+<div id="addCarContainer" class="admin-card" style="display: none; border-color: var(--admin-primary);">
+  <h3 class="card-title" style="margin-bottom: 16px; color: var(--admin-primary);">Add New Car to Fleet (નવું વાહન ઉમેરો)</h3>
+  <form action="/admin/fleet/new" method="POST">
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label class="admin-label">Vehicle Model Name * (ગાડીનું નામ)</label>
+        <input type="text" name="name" class="admin-input" placeholder="e.g. Maruti Suzuki Dzire" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Unique Slug ID (ઓટો અથવા કસ્ટમ)</label>
+        <input type="text" name="id" class="admin-input" placeholder="e.g. maruti-dzire">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label class="admin-label">Category (કેટેગરી) *</label>
+        <select name="category" class="admin-select" required>
+          <option value="economy">Economy Sedan</option>
+          <option value="sedan">Premium Sedan</option>
+          <option value="suv">Luxury SUV &amp; MUV</option>
+          <option value="tempo">Tempo Traveller (Group)</option>
+        </select>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Category Label</label>
+        <input type="text" name="category_label" class="admin-input" placeholder="e.g. Economy Sedan / Luxury MUV">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label class="admin-label">Rate Per KM (&rupee;/km) *</label>
+        <input type="number" step="0.5" name="per_km" class="admin-input" placeholder="12" required>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Local 8h / 80km Rate (&rupee;) *</label>
+        <input type="number" name="local_package" class="admin-input" placeholder="2000" required>
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label class="admin-label">Min Outstation KM / Day</label>
+        <input type="number" name="outstation_min_km" class="admin-input" value="250">
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Driver Allowance / Day (&rupee;)</label>
+        <input type="number" name="driver_allowance" class="admin-input" value="350">
+      </div>
+    </div>
+
+    <div class="admin-form-row">
+      <div class="admin-form-group">
+        <label class="admin-label">Passenger Capacity (સીટો)</label>
+        <input type="number" name="passengers" class="admin-input" value="4">
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Luggage Bag Capacity (બેગ)</label>
+        <input type="number" name="luggage" class="admin-input" value="2">
+      </div>
+    </div>
+
+    <div class="admin-form-group">
+      <label class="admin-label">Key Features (અલ્પવિરામથી અલગ કરો - Comma separated)</label>
+      <input type="text" name="features" class="admin-input" value="Chilled Dual AC, GPS Tracking, Pushback Seats, USB Chargers">
+    </div>
+
+    <div class="admin-form-group">
+      <label class="admin-label">Highlight Tagline</label>
+      <input type="text" name="highlight" class="admin-input" placeholder="e.g. Smooth highway ride and high legroom">
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+      <button type="submit" class="admin-btn admin-btn-primary">Save Vehicle (સાચવો)</button>
+      <button type="button" class="admin-btn admin-btn-outline" onclick="toggleAddCarForm()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<!-- Fleet List Table -->
+<div class="admin-card">
+  <div class="data-table-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Vehicle</th>
+          <th>Category</th>
+          <th>Per-KM Rate</th>
+          <th>Local 8h/80km</th>
+          <th>Capacity</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% fleet.forEach(car => { %>
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="<%= car.image || ('/images/cars/' + (car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, '') : 'dzire') + '.jpg') %>" alt="<%= car.name %>" style="height: 38px; width: 60px; object-fit: cover; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.3);">
+                <div>
+                  <div style="font-weight: 800; color: #FFFFFF;"><%= car.name %></div>
+                  <div style="font-size: 0.75rem; color: var(--admin-accent-gold);"><%= car.tag %></div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span style="font-size: 0.85rem;"><%= car.category_label %></span>
+            </td>
+            <td>
+              <strong style="color: var(--admin-primary); font-size: 1.05rem;">&#8377;<%= car.per_km %>/km</strong>
+            </td>
+            <td>
+              <span>&#8377;<%= car.local_package.toLocaleString('en-IN') %></span>
+            </td>
+            <td>
+              <div style="font-size: 0.82rem;"><%= car.passengers %> Seats &bull; <%= car.luggage %> Bags</div>
+            </td>
+            <td>
+              <% if (car.is_available) { %>
+                <span class="status-pill confirmed">Active</span>
+              <% } else { %>
+                <span class="status-pill cancelled">Inactive</span>
+              <% } %>
+            </td>
+            <td>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="openEditCarModal('<%= car.id %>')">
+                  Edit (સુધારો)
+                </button>
+                <form action="/admin/fleet/<%= car.id %>/delete" method="POST" onsubmit="return confirm('Delete <%= car.name %>?');" style="margin: 0;">
+                  <button type="submit" class="admin-btn admin-btn-danger admin-btn-sm">
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Inline Edit Modal/Box for each Car -->
+          <div id="editCarModal_<%= car.id %>" class="admin-card" style="display: none; border-color: var(--admin-accent-gold); margin-top: 10px; margin-bottom: 20px;">
+            <h4 style="color: var(--admin-accent-gold); margin-bottom: 14px;">Edit <%= car.name %></h4>
+            <form action="/admin/fleet/<%= car.id %>/edit" method="POST">
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label class="admin-label">Model Name</label>
+                  <input type="text" name="name" class="admin-input" value="<%= car.name %>" required>
+                </div>
+                <div class="admin-form-group">
+                  <label class="admin-label">Category</label>
+                  <input type="text" name="category_label" class="admin-input" value="<%= car.category_label %>" required>
+                  <input type="hidden" name="category" value="<%= car.category %>">
+                </div>
+              </div>
+
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label class="admin-label">Rate Per KM (&rupee;)</label>
+                  <input type="number" step="0.5" name="per_km" class="admin-input" value="<%= car.per_km %>" required>
+                </div>
+                <div class="admin-form-group">
+                  <label class="admin-label">Local 8h/80km Package (&rupee;)</label>
+                  <input type="number" name="local_package" class="admin-input" value="<%= car.local_package %>" required>
+                </div>
+              </div>
+
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label class="admin-label">Min Daily Outstation KM</label>
+                  <input type="number" name="outstation_min_km" class="admin-input" value="<%= car.outstation_min_km %>">
+                </div>
+                <div class="admin-form-group">
+                  <label class="admin-label">Driver Allowance (&rupee;/day)</label>
+                  <input type="number" name="driver_allowance" class="admin-input" value="<%= car.driver_allowance %>">
+                </div>
+              </div>
+
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label class="admin-label">Passenger Capacity</label>
+                  <input type="number" name="passengers" class="admin-input" value="<%= car.passengers %>">
+                </div>
+                <div class="admin-form-group">
+                  <label class="admin-label">Luggage Bags</label>
+                  <input type="number" name="luggage" class="admin-input" value="<%= car.luggage %>">
+                </div>
+              </div>
+
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label class="admin-label">Tag Badge</label>
+                  <input type="text" name="tag" class="admin-input" value="<%= car.tag %>">
+                </div>
+                <div class="admin-form-group">
+                  <label class="admin-label">Status</label>
+                  <select name="is_available" class="admin-select">
+                    <option value="1" <%= car.is_available ? 'selected' : '' %>>Available (Active)</option>
+                    <option value="0" <%= !car.is_available ? 'selected' : '' %>>Unavailable (Inactive)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="admin-form-group">
+                <label class="admin-label">Highlight</label>
+                <input type="text" name="highlight" class="admin-input" value="<%= car.highlight %>">
+              </div>
+
+              <input type="hidden" name="ac_type" value="<%= car.ac_type %>">
+              <input type="hidden" name="ideal_for" value="<%= car.ideal_for %>">
+
+              <div style="display: flex; gap: 8px; margin-top: 14px;">
+                <button type="submit" class="admin-btn admin-btn-primary admin-btn-sm">Save Changes</button>
+                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="closeEditCarModal('<%= car.id %>')">Cancel</button>
+              </div>
+            </form>
+          </div>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function toggleAddCarForm() {
+    const el = document.getElementById('addCarContainer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  }
+  function openEditCarModal(id) {
+    const el = document.getElementById('editCarModal_' + id);
+    if (el) el.style.display = 'block';
+  }
+  function closeEditCarModal(id) {
+    const el = document.getElementById('editCarModal_' + id);
+    if (el) el.style.display = 'none';
+  }
+</script>
+
+<%- include('partials/footer') %>
+
