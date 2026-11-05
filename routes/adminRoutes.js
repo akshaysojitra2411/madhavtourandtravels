@@ -18,6 +18,7 @@ router.get("/dashboard", adminController.renderDashboard);
 // Inquiries / Bookings Management
 router.get("/inquiries", adminController.renderInquiries);
 router.post("/inquiries/:id/status", adminController.updateInquiryStatus);
+router.post("/inquiries/:id/assign", adminController.updateInquiryAssignee);
 router.post("/inquiries/:id/delete", adminController.deleteInquiry);
 
 // Fleet CRUD Management

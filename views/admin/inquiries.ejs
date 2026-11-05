@@ -49,6 +49,7 @@
             <th>Estimated Rate</th>
             <th>Trip Details &amp; Notes</th>
             <th>Status</th>
+            <th>Assigned Person</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -109,6 +110,15 @@
                   <option value="Confirmed" <%= inq.status === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
                   <option value="Completed" <%= inq.status === 'Completed' ? 'selected' : '' %>>Completed</option>
                   <option value="Cancelled" <%= inq.status === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                </select>
+              </td>
+              <td>
+                <select class="admin-select" 
+                        style="width: auto; padding: 5px 10px; font-size: 0.78rem; background: rgba(255,255,255,0.06); border-radius: 6px;" 
+                        onchange="updateInquiryAssignee(this, '<%= inq._id %>')">
+                  <option value="Unassigned" <%= (!inq.assigned_to || inq.assigned_to === 'Unassigned') ? 'selected' : '' %>>Unassigned</option>
+                  <option value="<%= (settings && settings.staff_person_1) || 'Person 1' %>" <%= inq.assigned_to === ((settings && settings.staff_person_1) || 'Person 1') ? 'selected' : '' %>><%= (settings && settings.staff_person_1) || 'Person 1' %></option>
+                  <option value="<%= (settings && settings.staff_person_2) || 'Person 2' %>" <%= inq.assigned_to === ((settings && settings.staff_person_2) || 'Person 2') ? 'selected' : '' %>><%= (settings && settings.staff_person_2) || 'Person 2' %></option>
                 </select>
               </td>
               <td>

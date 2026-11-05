@@ -32,6 +32,35 @@
       alert('Error updating status.');
     });
   }
+
+  function updateInquiryAssignee(selectEl, id) {
+    const newPerson = selectEl.value;
+    selectEl.style.opacity = '0.5';
+
+    fetch('/admin/inquiries/' + id + '/assign', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ assigned_to: newPerson })
+    })
+    .then(r => r.json())
+    .then(data => {
+      selectEl.style.opacity = '1';
+      if (data.success) {
+        selectEl.style.outline = '2px solid #10B981';
+        setTimeout(() => { selectEl.style.outline = 'none'; }, 800);
+      } else {
+        alert(data.message || 'Failed to update assigned person.');
+      }
+    })
+    .catch(err => {
+      selectEl.style.opacity = '1';
+      console.error(err);
+      alert('Error updating assigned person.');
+    });
+  }
 </script>
 </body>
 </html>

@@ -127,6 +127,9 @@ exports.renderInquiries = async (req, res) => {
 
     const inquiries = await Inquiry.find(filter).sort({ created_at: -1 });
     const pendingCount = await Inquiry.countDocuments({ status: "Pending" });
+    const settingsRows = await Setting.find({});
+    const settings = {};
+    settingsRows.forEach(r => settings[r.key] = r.value);
 
     res.render("admin/inquiries", {
       title: "Customer Inquiries & Bookings | Madhav Tour & Travels",
@@ -134,7 +137,8 @@ exports.renderInquiries = async (req, res) => {
       inquiries,
       filterStatus: status || "all",
       searchQuery: search || "",
-      pendingCount
+      pendingCount,
+      settings
     });
   } catch (err) {
     console.error("Inquiries list error:", err);
@@ -156,6 +160,23 @@ exports.updateInquiryStatus = async (req, res) => {
   } catch (err) {
     console.error("Update status error:", err);
     res.status(500).json({ success: false, message: "Failed to update status." });
+  }
+};
+
+// Update Assigned Person (Person 1, Person 2, Unassigned)
+exports.updateInquiryAssignee = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { assigned_to } = req.body;
+    await Inquiry.findByIdAndUpdate(id, { assigned_to, updated_at: new Date() });
+
+    if (req.xhr || (req.headers.accept && req.headers.accept.indexOf("json") > -1)) {
+      return res.json({ success: true, message: "Assigned person updated successfully!" });
+    }
+    res.redirect("/admin/inquiries");
+  } catch (err) {
+    console.error("Update assigned person error:", err);
+    res.status(500).json({ success: false, message: "Failed to update assigned person." });
   }
 };
 
@@ -401,7 +422,7 @@ exports.renderSettings = async (req, res) => {
 // Update Settings
 exports.updateSettings = async (req, res) => {
   try {
-    const keys = ["company_name", "phone", "secondary_phone", "whatsapp", "email", "address", "tagline"];
+    const keys = ["company_name", "phone", "secondary_phone", "whatsapp", "email", "address", "tagline", "staff_person_1", "staff_person_2"];
     for (const k of keys) {
       if (req.body[k] !== undefined) {
         await Setting.findOneAndUpdate(

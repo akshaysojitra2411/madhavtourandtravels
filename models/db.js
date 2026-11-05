@@ -54,7 +54,9 @@ async function seedInitialData() {
       { key: "whatsapp", value: "+91 98765 43210" },
       { key: "email", value: "booking@madhavtourtravels.com" },
       { key: "address", value: "Madhav Tour & Travels, Ring Road, Surat, Gujarat - 395002" },
-      { key: "working_hours", value: "24 Hours / 7 Days a Week (365 Days)" }
+      { key: "working_hours", value: "24 Hours / 7 Days a Week (365 Days)" },
+      { key: "staff_person_1", value: "Person 1" },
+      { key: "staff_person_2", value: "Person 2" }
     ];
 
     for (const setting of defaultSettings) {

@@ -54,6 +54,17 @@
         <input type="text" name="tagline" class="admin-input" value="<%= settings.tagline || 'Experience the Journey, Enjoy Every Mile' %>">
       </div>
 
+      <div class="admin-form-row">
+        <div class="admin-form-group">
+          <label class="admin-label">Assigned Staff 1 Name</label>
+          <input type="text" name="staff_person_1" class="admin-input" value="<%= settings.staff_person_1 || 'Person 1' %>">
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-label">Assigned Staff 2 Name</label>
+          <input type="text" name="staff_person_2" class="admin-input" value="<%= settings.staff_person_2 || 'Person 2' %>">
+        </div>
+      </div>
+
       <button type="submit" class="admin-btn admin-btn-primary" style="margin-top: 10px;">
         Save Contact Settings
       </button>
