@@ -93,6 +93,7 @@
             <th>Route</th>
             <th>Travel Date</th>
             <th>Vehicle</th>
+            <th>Estimated Rate</th>
             <th>Status</th>
             <th>Fast Actions</th>
           </tr>
@@ -120,6 +121,15 @@
                 <span style="font-size: 0.85rem; font-weight: 600;"><%= inq.car_type %></span>
               </td>
               <td>
+                <% if (inq.estimated_fare && inq.estimated_fare > 0) { %>
+                  <strong style="color: var(--admin-accent-gold); font-size: 0.95rem; font-family: monospace;">
+                    ₹<%= inq.estimated_fare.toLocaleString('en-IN') %>
+                  </strong>
+                <% } else { %>
+                  <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Custom Quote</span>
+                <% } %>
+              </td>
+              <td>
                 <select class="admin-select status-pill <%= inq.status.toLowerCase() %>" 
                         style="width: auto; padding: 4px 8px; font-size: 0.75rem;" 
                         onchange="updateInquiryStatus(this, '<%= inq._id %>')">
@@ -132,7 +142,7 @@
               <td>
                 <div style="display: flex; gap: 6px;">
                   <!-- WhatsApp Customer Reply Button -->
-                  <a href="https://wa.me/91<%= inq.phone.replace(/\D/g, '') %>?text=<%= encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + '] for ' + inq.pickup + ' to ' + inq.drop_location + ' on ' + inq.travel_date + ' with ' + inq.car_type + '. We are pleased to confirm car availability. Please let us know if you have any questions!') %>" 
+                  <a href="https://wa.me/91<%= inq.phone.replace(/\D/g, '') %>?text=<%= encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + '] for ' + inq.pickup + ' to ' + inq.drop_location + ' on ' + inq.travel_date + ' with ' + inq.car_type + (inq.estimated_fare ? ' (Estimated Fare: ₹' + inq.estimated_fare.toLocaleString('en-IN') + ')' : '') + '. We are pleased to confirm car availability. Please let us know if you have any questions!') %>" 
                      target="_blank" 
                      class="admin-btn admin-btn-wa admin-btn-sm" 
                      title="Chat with Customer on WhatsApp">
