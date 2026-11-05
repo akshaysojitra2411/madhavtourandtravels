@@ -1140,42 +1140,48 @@ img, svg {
   margin-top: 4px;
 }
 
-/* Hero Booking Card & Fare Estimator */
+/* Booking Card Container & Compact Wrapper */
+.booking-card-wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Hero Booking Card & Fare Estimator - Compact & Sleek */
 .hero-booking-card {
   background: #FFFFFF;
   color: #0F172A;
-  border-radius: 20px;
-  padding: 30px;
-  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 18px 24px;
+  box-shadow: 0 16px 45px -8px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.05);
   position: relative;
   transition: box-shadow 0.3s ease;
 }
 
 .booking-card-header {
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   border-bottom: 1px solid #E2E8F0;
-  padding-bottom: 16px;
+  padding-bottom: 8px;
 }
 
 .booking-badge-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
+  gap: 6px;
+  padding: 3px 10px;
   background: #FEF3C7;
   color: #92400E;
   border: 1px solid #FCD34D;
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.6px;
-  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
 }
 
 .pulse-indicator {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #10B981;
   box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
@@ -1189,7 +1195,7 @@ img, svg {
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
   }
   100% {
     transform: scale(0.95);
@@ -1200,30 +1206,31 @@ img, svg {
 .booking-card-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-heading);
-  font-size: 1.45rem;
+  font-size: 1.22rem;
   font-weight: 800;
   color: #0F172A;
   margin: 0;
+  line-height: 1.25;
 }
 
 .booking-card-subtitle {
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   color: #64748B;
-  margin-top: 6px;
-  line-height: 1.45;
+  margin-top: 3px;
+  line-height: 1.35;
 }
 
 /* Booking Tabs Segmented Control */
 .booking-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 4px;
   background: #F1F5F9;
-  padding: 6px;
-  border-radius: 12px;
-  margin-bottom: 20px;
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 10px;
   border: 1px solid #E2E8F0;
 }
 
@@ -1231,15 +1238,15 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   background: transparent;
   border: none;
-  padding: 10px 8px;
+  padding: 7px 8px;
   font-family: var(--font-heading);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #475569;
-  border-radius: 8px;
+  border-radius: 7px;
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   text-align: center;
@@ -1247,6 +1254,8 @@ img, svg {
 }
 
 .booking-tab svg {
+  width: 14px;
+  height: 14px;
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
@@ -1259,7 +1268,7 @@ img, svg {
 .booking-tab.active {
   background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
 }
 
 .booking-tab.active svg {
@@ -1270,8 +1279,8 @@ img, svg {
 .location-picker-container {
   display: flex;
   align-items: flex-end;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 6px;
   position: relative;
 }
 
@@ -1282,20 +1291,20 @@ img, svg {
 
 .loc-pin-indicator {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   margin-right: 4px;
 }
 
 .loc-pin-pickup {
   background: #10B981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
 }
 
 .loc-pin-drop {
   background: #DC2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.25);
 }
 
 /* Swap Locations Button (Google Maps / Uber style) */
@@ -1303,12 +1312,12 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 2px;
+  padding-bottom: 0;
 }
 
 .btn-swap-locations {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1318,7 +1327,7 @@ img, svg {
   color: #475569;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .btn-swap-locations:hover {
@@ -1326,7 +1335,12 @@ img, svg {
   border-color: #DC2626;
   color: #FFFFFF;
   transform: scale(1.08);
-  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+}
+
+.btn-swap-locations svg {
+  width: 15px;
+  height: 15px;
 }
 
 .btn-swap-locations.spinning svg {
@@ -1343,9 +1357,9 @@ img, svg {
 
 .btn-clear-input {
   position: absolute;
-  right: 12px;
-  width: 24px;
-  height: 24px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
   display: none;
   align-items: center;
   justify-content: center;
@@ -1353,7 +1367,7 @@ img, svg {
   color: #64748B;
   border: none;
   border-radius: 50%;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1;
   cursor: pointer;
   padding: 0;
@@ -1369,20 +1383,20 @@ img, svg {
 /* Floating Autocomplete Dropdown List */
 .location-autocomplete-dropdown {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 4px);
   left: 0;
   right: 0;
   background: #FFFFFF;
-  border-radius: 12px;
-  box-shadow: 0 16px 45px -8px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08);
-  max-height: 310px;
+  border-radius: 10px;
+  box-shadow: 0 14px 40px -8px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  max-height: 280px;
   overflow-y: auto;
   z-index: 1000;
-  padding: 6px;
+  padding: 4px;
 }
 
 .location-autocomplete-dropdown::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 
 .location-autocomplete-dropdown::-webkit-scrollbar-thumb {
@@ -1394,11 +1408,11 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
-  border-radius: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 0.15s ease;
-  gap: 10px;
+  gap: 8px;
 }
 
 .autocomplete-item:hover,
@@ -1409,13 +1423,13 @@ img, svg {
 .loc-item-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
 .loc-item-icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   stroke: #64748B;
 }
@@ -1434,7 +1448,7 @@ img, svg {
 
 .loc-item-name {
   font-family: var(--font-heading);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: #0F172A;
   white-space: nowrap;
@@ -1451,57 +1465,57 @@ img, svg {
 }
 
 .loc-item-state {
-  font-size: 0.77rem;
+  font-size: 0.74rem;
   color: #64748B;
 }
 
 .loc-item-badge {
   flex-shrink: 0;
   display: inline-block;
-  padding: 2px 8px;
+  padding: 2px 7px;
   background: #F1F5F9;
   color: #475569;
   border: 1px solid #E2E8F0;
   border-radius: var(--radius-pill);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
 }
 
 .autocomplete-empty-state {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px;
-  font-size: 0.86rem;
+  gap: 10px;
+  padding: 12px;
+  font-size: 0.82rem;
 }
 
 /* Fast Route Chips */
 .quick-routes-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
-  margin: 6px 0 16px 0;
+  margin: 2px 0 8px 0;
 }
 
 .quick-routes-label {
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: #64748B;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
 }
 
 .route-chip {
   display: inline-flex;
   align-items: center;
-  padding: 5px 12px;
+  padding: 3px 9px;
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.73rem;
   font-weight: 600;
   color: #1E293B;
   cursor: pointer;
@@ -1519,29 +1533,29 @@ img, svg {
 .booking-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
 .form-group-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 8px;
 }
 
 .input-field-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
 }
 
 .input-label {
   font-family: var(--font-heading);
-  font-size: 0.84rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: #0F172A;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .input-wrapper {
@@ -1552,40 +1566,41 @@ img, svg {
 
 .input-icon {
   position: absolute;
-  left: 12px;
-  width: 17px;
-  height: 17px;
+  left: 10px;
+  width: 15px;
+  height: 15px;
   stroke: #64748B;
   pointer-events: none;
 }
 
 .form-input, .form-select {
   width: 100%;
-  padding: 11px 36px 11px 38px;
+  padding: 7px 28px 7px 32px;
+  height: 38px;
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   color: #0F172A;
   background: #FFFFFF;
   border: 1.5px solid #CBD5E1;
-  border-radius: 8px;
+  border-radius: 7px;
   outline: none;
   transition: all 0.2s ease;
 }
 
 .form-input:focus, .form-select:focus {
   border-color: #DC2626;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+  box-shadow: 0 0 0 2.5px rgba(220, 38, 38, 0.15);
 }
 
 /* Luxury Boarding Pass Ticket Preview */
 .hero-fare-ticket-card {
   background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
   border: 1.5px dashed #CBD5E1;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin: 4px 0 10px 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 2px 0 6px 0;
   position: relative;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.03);
 }
 
 .ticket-header-strip {
@@ -1593,18 +1608,18 @@ img, svg {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: 12px;
+  gap: 8px;
+  padding-bottom: 8px;
   border-bottom: 1px solid #E2E8F0;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .ticket-route-badge {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   font-weight: 800;
   color: #0F172A;
 }
@@ -1617,12 +1632,12 @@ img, svg {
 .ticket-stats-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: #E2E8F0;
   color: #334155;
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
@@ -1631,20 +1646,20 @@ img, svg {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
 }
 
 .ticket-inclusions-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .inclusion-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.82rem;
+  gap: 6px;
+  font-size: 0.74rem;
   color: #475569;
   font-weight: 500;
 }
@@ -1652,31 +1667,31 @@ img, svg {
 .ticket-fare-box {
   text-align: right;
   background: #FFFFFF;
-  padding: 10px 16px;
-  border-radius: 10px;
+  padding: 5px 12px;
+  border-radius: 8px;
   border: 1px solid #E2E8F0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
 }
 
 .fare-box-label {
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 800;
   text-transform: uppercase;
   color: #64748B;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
 }
 
 .fare-box-amount {
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: 1.4rem;
   font-weight: 900;
   color: #0F172A;
   line-height: 1.1;
-  margin: 2px 0;
+  margin: 1px 0;
 }
 
 .fare-box-sub {
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   color: #10B981;
   font-weight: 700;
 }
@@ -1685,8 +1700,8 @@ img, svg {
 .booking-actions-row {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
-  gap: 12px;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .btn-book-hero {
@@ -1695,18 +1710,22 @@ img, svg {
   color: #FFFFFF;
   border: none;
   font-weight: 800;
-  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  padding: 9px 14px;
+  height: 40px;
+  font-size: 0.85rem;
+  border-radius: 7px;
   transition: all 0.25s ease;
 }
 
 .btn-book-hero:hover {
   background: linear-gradient(135deg, #B91C1C 0%, #991B1B 100%);
-  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.45);
-  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(220, 38, 38, 0.4);
+  transform: translateY(-1px);
 }
 
 .btn-whatsapp-hero {
@@ -1715,18 +1734,22 @@ img, svg {
   color: #FFFFFF;
   border: none;
   font-weight: 800;
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.28);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  padding: 9px 14px;
+  height: 40px;
+  font-size: 0.85rem;
+  border-radius: 7px;
   transition: all 0.25s ease;
 }
 
 .btn-whatsapp-hero:hover {
   background: #20BA5A;
-  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.38);
-  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+  transform: translateY(-1px);
   color: #FFFFFF;
 }
 
@@ -3606,33 +3629,33 @@ img, svg {
 
   /* Booking Card on Mobile */
   .hero-booking-card {
-    padding: 18px 14px;
-    border-radius: 16px;
+    padding: 14px 12px;
+    border-radius: 14px;
   }
 
   .booking-card-title {
-    font-size: 1.35rem;
+    font-size: 1.12rem;
   }
 
   .booking-card-subtitle {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
   }
 
   .booking-tabs {
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    padding: 4px;
+    gap: 4px;
+    padding: 3px;
   }
 
   .booking-tab {
-    padding: 8px 4px;
-    font-size: 0.78rem;
+    padding: 6px 4px;
+    font-size: 0.74rem;
     gap: 4px;
   }
 
   .booking-tab svg {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
   }
 
   /* Google Maps Location Pickers with Rotating Swap Button */
@@ -3650,14 +3673,14 @@ img, svg {
 
   .btn-swap-locations {
     transform: rotate(90deg);
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
 
   .quick-routes-wrap {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 6px;
+    padding-bottom: 4px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -3669,34 +3692,35 @@ img, svg {
   .route-chip {
     white-space: nowrap;
     flex-shrink: 0;
-    font-size: 0.76rem;
-    padding: 4px 10px;
+    font-size: 0.72rem;
+    padding: 3px 8px;
   }
 
   .form-group-row {
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
   }
 
   /* Fare Estimation Boarding Pass Card */
   .hero-fare-ticket-card {
-    padding: 14px 12px;
+    padding: 10px 10px;
+    margin: 2px 0 6px 0;
   }
 
   .ticket-header-strip {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 4px;
   }
 
   .ticket-route-badge {
-    font-size: 0.95rem;
+    font-size: 0.88rem;
   }
 
   .ticket-body {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 8px;
   }
 
   .ticket-fare-box {
@@ -3704,22 +3728,23 @@ img, svg {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 12px;
+    padding: 6px 10px;
   }
 
   .fare-box-amount {
-    font-size: 1.65rem;
+    font-size: 1.3rem;
   }
 
   .booking-actions-row {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 6px;
   }
 
   .btn-book-hero,
   .btn-whatsapp-hero {
-    padding: 12px 16px;
-    font-size: 0.92rem;
+    padding: 9px 12px;
+    font-size: 0.84rem;
+    height: 40px;
   }
 
   /* Strict Single-Column Grids on Mobile (No 340px minmax horizontal overflow) */
