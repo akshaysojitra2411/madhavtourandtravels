@@ -1921,24 +1921,49 @@ img, svg {
   gap: 30px;
 }
 
+/* Staggered Entrance Animation for Fleet Cards */
+@keyframes fleetCardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fleet-grid .fleet-card {
+  animation: fleetCardFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.fleet-grid .fleet-card:nth-child(1) { animation-delay: 0.05s; }
+.fleet-grid .fleet-card:nth-child(2) { animation-delay: 0.12s; }
+.fleet-grid .fleet-card:nth-child(3) { animation-delay: 0.19s; }
+.fleet-grid .fleet-card:nth-child(4) { animation-delay: 0.26s; }
+.fleet-grid .fleet-card:nth-child(5) { animation-delay: 0.33s; }
+.fleet-grid .fleet-card:nth-child(6) { animation-delay: 0.40s; }
+
 .fleet-card {
   background: #FFFFFF;
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
-  transition: all var(--transition-normal);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
   display: flex;
   flex-direction: column;
+  position: relative;
+  will-change: transform, box-shadow;
 }
 
 .fleet-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(245, 158, 11, 0.4);
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 22px 45px -12px rgba(15, 23, 42, 0.18), 0 0 25px rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.35);
 }
 
-/* Card Photographic Header */
+/* Card Photographic Header with Shimmer Light Effect */
 .card-image-wrap {
   position: relative;
   height: 220px;
@@ -1947,15 +1972,33 @@ img, svg {
   overflow: hidden;
 }
 
+.card-image-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  transition: left 0.75s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fleet-card:hover .card-image-wrap::after {
+  left: 170%;
+}
+
 .car-cutout-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fleet-card:hover .car-cutout-img {
-  transform: scale(1.05);
+  transform: scale(1.08) translateY(-4px);
 }
 
 .card-tag {
@@ -1972,6 +2015,14 @@ img, svg {
   letter-spacing: 0.5px;
   z-index: 2;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fleet-card:hover .card-tag {
+  background: #DC2626;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
 }
 
 .card-rating-badge {
@@ -1990,6 +2041,12 @@ img, svg {
   font-weight: 800;
   border-radius: var(--radius-pill);
   z-index: 2;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.fleet-card:hover .card-rating-badge {
+  transform: translateY(-2px) scale(1.05);
+  background: rgba(15, 23, 42, 0.95);
 }
 
 .card-rating-badge svg {
@@ -2022,6 +2079,11 @@ img, svg {
   font-weight: 800;
   color: var(--color-navy-dark);
   margin-bottom: 6px;
+  transition: color 0.25s ease;
+}
+
+.fleet-card:hover .card-car-name {
+  color: #DC2626;
 }
 
 .card-highlight-text {
@@ -2032,7 +2094,7 @@ img, svg {
   min-height: 40px;
 }
 
-/* Specs Badges Grid */
+/* Specs Badges Grid with Hover Interaction */
 .card-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2041,6 +2103,7 @@ img, svg {
   background: var(--color-surface-soft);
   border-radius: var(--radius-md);
   margin-bottom: 20px;
+  transition: background 0.3s ease;
 }
 
 .spec-badge {
@@ -2049,12 +2112,27 @@ img, svg {
   align-items: center;
   text-align: center;
   gap: 3px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fleet-card:hover .spec-badge {
+  background-color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
 }
 
 .spec-badge svg {
   width: 18px;
   height: 18px;
   stroke: #475569;
+  transition: stroke 0.25s ease, transform 0.25s ease;
+}
+
+.fleet-card:hover .spec-badge svg {
+  stroke: #DC2626;
+  transform: scale(1.1);
 }
 
 .spec-badge-val {
@@ -2097,6 +2175,13 @@ img, svg {
   font-size: 1.7rem;
   font-weight: 900;
   color: var(--gold-dark);
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-block;
+}
+
+.fleet-card:hover .price-amount {
+  color: #DC2626;
+  transform: scale(1.05);
 }
 
 .price-unit {
@@ -2111,12 +2196,32 @@ img, svg {
   font-weight: 600;
 }
 
-/* Card Actions Row */
+/* Card Actions Row with Hover Transitions */
 .card-actions-row {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
   gap: 10px;
   margin-top: auto;
+}
+
+.fleet-card .btn-whatsapp {
+  transition: all 0.25s ease;
+}
+
+.fleet-card:hover .btn-whatsapp {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+}
+
+.fleet-card .btn-outline-dark {
+  transition: all 0.25s ease;
+}
+
+.fleet-card:hover .btn-outline-dark {
+  border-color: #0F172A;
+  background: #0F172A;
+  color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
 /* -------------------------------------------------------------
