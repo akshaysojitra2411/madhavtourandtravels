@@ -568,6 +568,19 @@ body.admin-body {
 }
 
 /* Real-time Notification Toast */
+.cancellation-fee-badge {
+  font-size: 0.72rem;
+  color: #EF4444;
+  font-weight: 700;
+  margin-top: 4px;
+  cursor: pointer;
+  display: block;
+}
+
+.cancellation-fee-badge.hidden {
+  display: none !important;
+}
+
 .admin-toast {
   background: #1E293B;
   border: 1.5px solid #F59E0B;

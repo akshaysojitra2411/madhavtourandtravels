@@ -158,12 +158,13 @@
           const feeEl = document.getElementById('cancellation-fee-' + id);
           if (feeEl) {
             if (data.overallStatus === 'Cancelled') {
-              feeEl.style.display = 'block';
+              feeEl.classList.remove('hidden');
               if (data.cancellation_charge) {
+                feeEl.dataset.fee = data.cancellation_charge;
                 feeEl.textContent = 'Doorstep Fee: ₹' + data.cancellation_charge.toLocaleString('en-IN') + ' ✏️';
               }
             } else {
-              feeEl.style.display = 'none';
+              feeEl.classList.add('hidden');
             }
           }
         }
@@ -197,13 +198,24 @@
       if (data.success) {
         const feeEl = document.getElementById('cancellation-fee-' + id);
         if (feeEl) {
+          feeEl.dataset.fee = data.cancellation_charge;
           feeEl.textContent = 'Doorstep Fee: ₹' + data.cancellation_charge.toLocaleString('en-IN') + ' ✏️';
-          feeEl.style.display = 'block';
+          feeEl.classList.remove('hidden');
         }
       }
     })
     .catch(err => console.log('Update fee error:', err));
   }
+
+  // Delegated click event for cancellation fee badge
+  document.addEventListener('click', (e) => {
+    const badge = e.target.closest('.cancellation-fee-badge');
+    if (badge) {
+      const id = badge.dataset.inquiryId;
+      const fee = Number(badge.dataset.fee) || 500;
+      promptCancellationFee(id, fee);
+    }
+  });
 
   // Update assigned staff member
   function updateInquiryAssignee(selectEl, id) {

@@ -156,8 +156,9 @@
                   <%= inq.status %>
                 </span>
                 <div id="cancellation-fee-<%= inq._id %>" 
-                     style="<%= inq.status === 'Cancelled' ? 'display: block;' : 'display: none;' %> font-size: 0.72rem; color: #EF4444; font-weight: 700; margin-top: 4px; cursor: pointer;" 
-                     onclick="promptCancellationFee('<%= inq._id %>', <%= inq.cancellation_charge || 500 %>)" 
+                     class="cancellation-fee-badge <%= inq.status === 'Cancelled' ? '' : 'hidden' %>"
+                     data-inquiry-id="<%= inq._id %>"
+                     data-fee="<%= inq.cancellation_charge || 500 %>"
                      title="Click to edit doorstep cancellation fee">
                   Doorstep Fee: ₹<%= (inq.cancellation_charge || 500).toLocaleString('en-IN') %> ✏️
                 </div>
