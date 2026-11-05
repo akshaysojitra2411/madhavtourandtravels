@@ -48,7 +48,9 @@
             <th>Date &amp; Vehicle</th>
             <th>Estimated Rate</th>
             <th>Trip Details &amp; Notes</th>
-            <th>Status (Person 1 &amp; 2)</th>
+            <th><%= (settings && settings.staff_person_1) || 'Person 1' %></th>
+            <th><%= (settings && settings.staff_person_2) || 'Person 2' %></th>
+            <th>Overall Status</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -102,39 +104,29 @@
                 <% } %>
               </td>
               <td>
-                <div style="display: flex; flex-direction: column; gap: 6px; min-width: 185px;">
-                  <!-- Overall Status Badge -->
-                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px;">
-                    <span style="font-size: 0.7rem; font-weight: 800; color: #94A3B8; text-transform: uppercase;">Overall:</span>
-                    <span class="status-pill <%= inq.status.toLowerCase() %>" id="overall-status-<%= inq._id %>" style="font-size: 0.72rem; padding: 2px 8px;">
-                      <%= inq.status %>
-                    </span>
-                  </div>
-                  <!-- Person 1 Status -->
-                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px;">
-                    <span style="font-size: 0.75rem; font-weight: 700; color: #94A3B8;"><%= (settings && settings.staff_person_1) || 'Person 1' %>:</span>
-                    <select class="admin-select status-pill <%= (inq.status_person1 || inq.status || 'Pending').toLowerCase() %>" 
-                            style="width: auto; padding: 3px 8px; font-size: 0.75rem;" 
-                            onchange="updateInquiryStatus(this, '<%= inq._id %>', 'p1')">
-                      <option value="Pending" <%= (inq.status_person1 || inq.status) === 'Pending' ? 'selected' : '' %>>Pending</option>
-                      <option value="Confirmed" <%= (inq.status_person1 || inq.status) === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
-                      <option value="Completed" <%= (inq.status_person1 || inq.status) === 'Completed' ? 'selected' : '' %>>Completed</option>
-                      <option value="Cancelled" <%= (inq.status_person1 || inq.status) === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
-                    </select>
-                  </div>
-                  <!-- Person 2 Status -->
-                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px;">
-                    <span style="font-size: 0.75rem; font-weight: 700; color: #94A3B8;"><%= (settings && settings.staff_person_2) || 'Person 2' %>:</span>
-                    <select class="admin-select status-pill <%= (inq.status_person2 || 'Pending').toLowerCase() %>" 
-                            style="width: auto; padding: 3px 8px; font-size: 0.75rem;" 
-                            onchange="updateInquiryStatus(this, '<%= inq._id %>', 'p2')">
-                      <option value="Pending" <%= (inq.status_person2 || 'Pending') === 'Pending' ? 'selected' : '' %>>Pending</option>
-                      <option value="Confirmed" <%= inq.status_person2 === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
-                      <option value="Completed" <%= inq.status_person2 === 'Completed' ? 'selected' : '' %>>Completed</option>
-                      <option value="Cancelled" <%= inq.status_person2 === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
-                    </select>
-                  </div>
-                </div>
+                <select class="admin-select status-pill <%= (inq.status_person1 || inq.status || 'Pending').toLowerCase() %>" 
+                        style="width: auto; padding: 5px 10px; font-size: 0.78rem;" 
+                        onchange="updateInquiryStatus(this, '<%= inq._id %>', 'p1')">
+                  <option value="Pending" <%= (inq.status_person1 || inq.status) === 'Pending' ? 'selected' : '' %>>Pending</option>
+                  <option value="Confirmed" <%= (inq.status_person1 || inq.status) === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+                  <option value="Completed" <%= (inq.status_person1 || inq.status) === 'Completed' ? 'selected' : '' %>>Completed</option>
+                  <option value="Cancelled" <%= (inq.status_person1 || inq.status) === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                </select>
+              </td>
+              <td>
+                <select class="admin-select status-pill <%= (inq.status_person2 || 'Pending').toLowerCase() %>" 
+                        style="width: auto; padding: 5px 10px; font-size: 0.78rem;" 
+                        onchange="updateInquiryStatus(this, '<%= inq._id %>', 'p2')">
+                  <option value="Pending" <%= (inq.status_person2 || 'Pending') === 'Pending' ? 'selected' : '' %>>Pending</option>
+                  <option value="Confirmed" <%= inq.status_person2 === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+                  <option value="Completed" <%= inq.status_person2 === 'Completed' ? 'selected' : '' %>>Completed</option>
+                  <option value="Cancelled" <%= inq.status_person2 === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                </select>
+              </td>
+              <td>
+                <span class="status-pill <%= inq.status.toLowerCase() %>" id="overall-status-<%= inq._id %>" style="font-size: 0.78rem; padding: 5px 10px;">
+                  <%= inq.status %>
+                </span>
               </td>
               <td>
                 <div style="display: flex; gap: 6px; align-items: center;">
