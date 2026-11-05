@@ -5,6 +5,8 @@
 
 const { Setting, Car, Package, Inquiry } = require("../models/db");
 const reviewsData = require("../data/reviewsData");
+const fleetData = require("../data/fleetData");
+const packagesData = require("../data/packagesData");
 
 // Default fallback company info
 const defaultCompany = {
@@ -109,8 +111,17 @@ async function getLiveCompanyInfo() {
 exports.renderHome = async (req, res) => {
   try {
     const company = await getLiveCompanyInfo();
-    const fleetRows = await Car.find({ is_available: true }).sort({ sort_order: 1, name: 1 });
-    const packageRows = await Package.find({ is_active: true }).sort({ sort_order: 1 });
+    let fleetRows = [];
+    let packageRows = [];
+    try {
+      fleetRows = await Car.find({ is_available: true }).sort({ sort_order: 1, name: 1 });
+      packageRows = await Package.find({ is_active: true }).sort({ sort_order: 1 });
+    } catch (dbErr) {
+      fleetRows = fleetData;
+      packageRows = packagesData;
+    }
+    if (!fleetRows || fleetRows.length === 0) fleetRows = fleetData;
+    if (!packageRows || packageRows.length === 0) packageRows = packagesData;
 
     const fleet = fleetRows.map(car => ({
       id: car.id,

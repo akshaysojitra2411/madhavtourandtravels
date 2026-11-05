@@ -3,6 +3,12 @@
  * Madhav Tour & Travels - Production Architecture
  */
 
+// Resolve IPv4 first to prevent ISP IPv6 handshake timeouts on Atlas
+const dns = require("dns");
+if (dns.setDefaultResultOrder) {
+  dns.setDefaultResultOrder("ipv4first");
+}
+
 require("dotenv").config();
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
@@ -25,13 +31,28 @@ if (MONGODB_URI.includes("<") && MONGODB_URI.includes(">")) {
 async function connectDB() {
   try {
     await mongoose.connect(MONGODB_URI, {
-      serverSelectionTimeoutMS: 5000
+      serverSelectionTimeoutMS: 5000,
+      connectTimeoutMS: 5000,
+      socketTimeoutMS: 45000,
+      maxPoolSize: 10
     });
     console.log("Connected to MongoDB successfully at:", MONGODB_URI.replace(/:([^:@]+)@/, ":****@"));
 
     await seedInitialData();
   } catch (err) {
     console.error("MongoDB Connection Error:", err.message);
+    if (MONGODB_URI.includes("mongodb.net")) {
+      console.log("Atlas connection timed out. Attempting local MongoDB fallback...");
+      try {
+        await mongoose.connect("mongodb://127.0.0.1:27017/madhav_tour_travels", {
+          serverSelectionTimeoutMS: 3000
+        });
+        console.log("Connected to local MongoDB successfully.");
+        await seedInitialData();
+      } catch (localErr) {
+        console.warn("Local MongoDB fallback also offline:", localErr.message);
+      }
+    }
   }
 }
 

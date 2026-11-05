@@ -3,6 +3,12 @@
  * Strictly: Node.js + Express.js + CSS + MongoDB (Mongoose) + EJS
  */
 
+// Resolve IPv4 first to prevent ISP IPv6 handshake timeouts on Atlas
+const dns = require("dns");
+if (dns.setDefaultResultOrder) {
+  dns.setDefaultResultOrder("ipv4first");
+}
+
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
