@@ -146,12 +146,24 @@ exports.renderInquiries = async (req, res) => {
   }
 };
 
-// Update Inquiry Status (Pending -> Confirmed -> Completed -> Cancelled)
+// Update Inquiry Status (Supports Person 1 and Person 2 status changes)
 exports.updateInquiryStatus = async (req, res) => {
   try {
     const { id } = req.params;
-    const { status } = req.body;
-    await Inquiry.findByIdAndUpdate(id, { status, updated_at: new Date() });
+    const { status, person } = req.body;
+    const updateData = { updated_at: new Date() };
+
+    if (person === "p1" || person === "person1") {
+      updateData.status_person1 = status;
+      updateData.status = status;
+    } else if (person === "p2" || person === "person2") {
+      updateData.status_person2 = status;
+    } else {
+      updateData.status = status;
+      updateData.status_person1 = status;
+    }
+
+    await Inquiry.findByIdAndUpdate(id, updateData);
 
     if (req.xhr || (req.headers.accept && req.headers.accept.indexOf("json") > -1)) {
       return res.json({ success: true, message: "Status updated successfully!" });

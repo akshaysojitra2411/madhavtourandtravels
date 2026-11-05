@@ -13,6 +13,8 @@ const inquirySchema = new mongoose.Schema({
   estimated_fare: { type: Number, default: 0 },
   message: { type: String, default: "" },
   status: { type: String, default: "Pending", enum: ["Pending", "Confirmed", "Completed", "Cancelled"] },
+  status_person1: { type: String, default: "Pending", enum: ["Pending", "Confirmed", "Completed", "Cancelled"] },
+  status_person2: { type: String, default: "Pending", enum: ["Pending", "Confirmed", "Completed", "Cancelled"] },
   assigned_to: { type: String, default: "Unassigned", trim: true },
   created_at: { type: Date, default: Date.now },
   updated_at: { type: Date, default: Date.now }

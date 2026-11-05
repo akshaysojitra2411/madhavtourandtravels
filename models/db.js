@@ -32,17 +32,29 @@ async function connectDB() {
 
 async function seedInitialData() {
   try {
-    // 1. Seed Default Admin User
-    const adminCount = await Admin.countDocuments();
-    if (adminCount === 0) {
+    // 1. Seed Default Admin Users (Person 1 and Person 2)
+    const admin1 = await Admin.findOne({ username: "admin" });
+    if (!admin1) {
       const passwordHash = bcrypt.hashSync("madhav@2026", 10);
       await Admin.create({
         username: "admin",
         password_hash: passwordHash,
-        full_name: "Madhav Operations Head",
+        full_name: "Madhav Head (Person 1)",
         role: "admin"
       });
-      console.log("Default Admin seeded: admin / madhav@2026");
+      console.log("Admin 1 seeded: admin / madhav@2026");
+    }
+
+    const admin2 = await Admin.findOne({ username: "person2" });
+    if (!admin2) {
+      const passwordHash = bcrypt.hashSync("madhav@2026", 10);
+      await Admin.create({
+        username: "person2",
+        password_hash: passwordHash,
+        full_name: "Madhav Dispatch (Person 2)",
+        role: "admin"
+      });
+      console.log("Admin 2 seeded: person2 / madhav@2026");
     }
 
     // 2. Seed Default Settings
