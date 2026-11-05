@@ -2846,46 +2846,187 @@ img, svg {
 }
 
 /* -------------------------------------------------------------
-   SITE FOOTER
+   SITE FOOTER (Modern Architectural Car Rental Footer)
    ------------------------------------------------------------- */
 .site-footer {
-  background: var(--color-midnight-dark);
+  background: #080C16;
   color: #CBD5E1;
-  padding: 72px 0 28px 0;
+  padding: 0 0 28px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
 }
 
+/* Pre-Footer Trust Ribbon */
+.footer-trust-ribbon {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 24px 0;
+  margin-bottom: 46px;
+}
+
+.footer-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.footer-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-trust-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #EF4444;
+  flex-shrink: 0;
+}
+
+.footer-trust-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-trust-title {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.footer-trust-desc {
+  font-size: 0.76rem;
+  color: #94A3B8;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+/* Main 4-Column Footer Grid */
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
-  gap: 48px;
-  margin-bottom: 56px;
+  grid-template-columns: 1.5fr 1fr 1.15fr 1.35fr;
+  gap: 44px;
+  margin-bottom: 48px;
 }
 
-.footer-brand p {
-  font-size: 0.9rem;
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand-logo-img {
+  height: 52px;
+  width: auto;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+}
+
+.footer-brand-desc {
+  font-size: 0.88rem;
   color: #94A3B8;
-  line-height: 1.65;
-  margin-top: 14px;
+  line-height: 1.68;
+  margin-bottom: 16px;
+}
+
+.footer-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FBBF24;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+
+.footer-rating-pill svg {
+  width: 14px;
+  height: 14px;
+  fill: #F59E0B;
+}
+
+.footer-social-links {
+  display: flex;
+  gap: 10px;
+}
+
+.footer-social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.footer-social-btn.wa {
+  background: rgba(37, 211, 102, 0.12);
+  color: #25D366;
+  border: 1px solid rgba(37, 211, 102, 0.25);
+}
+.footer-social-btn.wa:hover {
+  background: #25D366;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+}
+
+.footer-social-btn.call {
+  background: rgba(220, 38, 38, 0.12);
+  color: #EF4444;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+.footer-social-btn.call:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+}
+
+.footer-social-btn.mail {
+  background: rgba(255, 255, 255, 0.06);
+  color: #CBD5E1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.footer-social-btn.mail:hover {
+  background: #FFFFFF;
+  color: #0F172A;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
 }
 
 .footer-col-title {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 800;
   color: #FFFFFF;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   position: relative;
+  letter-spacing: -0.2px;
 }
 
 .footer-col-title::after {
   content: '';
   position: absolute;
-  bottom: -6px;
+  bottom: -8px;
   left: 0;
-  width: 28px;
-  height: 2px;
-  background: var(--gold-primary);
+  width: 30px;
+  height: 3px;
+  background: #DC2626;
   border-radius: 2px;
 }
 
@@ -2897,13 +3038,30 @@ img, svg {
 }
 
 .footer-links-list a {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #94A3B8;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links-list a::before {
+  content: '›';
+  font-size: 1.05rem;
+  color: #DC2626;
+  line-height: 0;
+  transition: transform 0.2s ease;
 }
 
 .footer-links-list a:hover {
-  color: var(--gold-light);
+  color: #FFFFFF;
   transform: translateX(4px);
+}
+
+.footer-links-list a:hover::before {
+  transform: translateX(2px);
 }
 
 .footer-contact-item {
@@ -2911,20 +3069,33 @@ img, svg {
   align-items: flex-start;
   gap: 12px;
   margin-bottom: 14px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #94A3B8;
 }
 
 .footer-contact-item svg {
   width: 18px;
   height: 18px;
-  stroke: var(--gold-primary);
+  stroke: #EF4444;
   flex-shrink: 0;
   margin-top: 3px;
 }
 
-.footer-contact-item strong {
+.footer-contact-link {
   color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.footer-contact-link:hover {
+  color: #EF4444;
+}
+
+.footer-contact-sub {
+  font-size: 0.78rem;
+  color: #64748B;
+  margin-top: 1px;
 }
 
 .footer-bottom {
@@ -2933,8 +3104,48 @@ img, svg {
   justify-content: space-between;
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   color: #64748B;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-bottom-badges {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #10B981;
+  font-weight: 600;
+}
+
+.footer-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: rgba(220, 38, 38, 0.1);
+  color: #FF6B6B;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.footer-admin-btn:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+  border-color: #DC2626;
 }
 
 /* -------------------------------------------------------------
