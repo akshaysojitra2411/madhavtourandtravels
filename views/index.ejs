@@ -408,7 +408,7 @@
       </div>
 
       <!-- 4 Core Service Pillars Grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; margin-bottom: 40px;">
+      <div class="service-pillars-grid">
         <!-- Service 1: One-Way Drop Taxi -->
         <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between;">
           <div>
@@ -666,26 +666,26 @@
   <!-- ============================================================
        SECTION 7: FAST ACTION BANNER
        ============================================================ -->
-  <section style="background: linear-gradient(135deg, #0A0F1D 0%, #111827 60%, #1E293B 100%); padding: 60px 0; color: #FFFFFF; border-top: 1px solid rgba(255,255,255,0.08);">
+  <section class="fast-action-section">
     <div class="container">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
-        <div>
-          <span style="background: rgba(220, 38, 38, 0.15); color: #FF4D4D; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">
+      <div class="fast-action-inner">
+        <div class="fast-action-content">
+          <span class="fast-action-badge">
             24/7 DOORSTEP CAB DISPATCH
           </span>
-          <h2 style="font-family: var(--font-heading); font-size: 2rem; font-weight: 800; margin: 10px 0 6px 0;">
+          <h2 class="fast-action-title">
             Planning an Outstation Trip or Airport Pickup?
           </h2>
-          <p style="color: #94A3B8; font-size: 0.98rem; margin: 0;">
+          <p class="fast-action-sub">
             Get an instant quotation on WhatsApp or speak directly with our 24/7 dispatch manager.
           </p>
         </div>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20would%20like%20to%20book%20a%20cab." target="_blank" class="btn" style="background: #25D366; color: #FFFFFF;">
+        <div class="fast-action-btns">
+          <a href="https://wa.me/<%= company.whatsapp %>?text=Hello%20Madhav%20Tour%20and%20Travels,%20I%20would%20like%20to%20book%20a%20cab." target="_blank" class="btn btn-action-wa">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
             Book on WhatsApp
           </a>
-          <a href="/contact" class="btn" style="background: #FFFFFF; color: #0A0F1D;">
+          <a href="/contact" class="btn btn-action-contact">
             Visit Contact Hub &rarr;
           </a>
         </div>

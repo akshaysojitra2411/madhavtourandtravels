@@ -18,6 +18,14 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+  position: relative;
 }
 
 :root {
@@ -3311,8 +3319,185 @@ img, svg {
 }
 
 /* -------------------------------------------------------------
-   RESPONSIVE MEDIA QUERIES
+   4 CORE SERVICE PILLARS COMPONENT
    ------------------------------------------------------------- */
+.service-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.service-pillar-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+}
+
+.service-pillar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.service-pillar-icon.red { background: rgba(220, 38, 38, 0.1); color: #DC2626; }
+.service-pillar-icon.green { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+.service-pillar-icon.blue { background: rgba(2, 132, 199, 0.1); color: #0284C7; }
+.service-pillar-icon.amber { background: rgba(217, 119, 6, 0.1); color: #D97706; }
+
+.service-pillar-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.service-pillar-badge.red { color: #DC2626; }
+.service-pillar-badge.green { color: #10B981; }
+.service-pillar-badge.blue { color: #0284C7; }
+.service-pillar-badge.amber { color: #D97706; }
+
+.service-pillar-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 6px 0 10px 0;
+  color: #0F172A;
+}
+
+.service-pillar-desc {
+  font-size: 0.9rem;
+  color: #64748B;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.service-pillar-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.service-pillar-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.service-pillar-btn {
+  width: 100%;
+  text-align: center;
+  justify-content: center;
+}
+
+/* -------------------------------------------------------------
+   FAST ACTION BANNER COMPONENT
+   ------------------------------------------------------------- */
+.fast-action-section {
+  background: linear-gradient(135deg, #0A0F1D 0%, #111827 60%, #1E293B 100%);
+  padding: 56px 0;
+  color: #FFFFFF;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fast-action-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.fast-action-badge {
+  background: rgba(220, 38, 38, 0.15);
+  color: #FF4D4D;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.fast-action-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 10px 0 6px 0;
+}
+
+.fast-action-sub {
+  color: #94A3B8;
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+.fast-action-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-action-wa {
+  background: #25D366;
+  color: #FFFFFF !important;
+}
+
+.btn-action-wa:hover {
+  background: #1EBE5D;
+}
+
+.btn-action-contact {
+  background: #FFFFFF;
+  color: #0A0F1D !important;
+}
+
+.btn-action-contact:hover {
+  background: #F1F5F9;
+}
+
+/* Contact Page Form Row */
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* -------------------------------------------------------------
+   RESPONSIVE MEDIA QUERIES (COMPREHENSIVE MULTI-SCREEN OPTIMIZATION)
+   ------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .nav-menu {
+    display: none;
+  }
+
+  .menu-toggle-btn {
+    display: flex;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -3329,49 +3514,420 @@ img, svg {
   }
 }
 
-@media (max-width: 1080px) {
-  .nav-menu {
-    display: none;
-  }
-
-  .menu-toggle-btn {
-    display: flex;
-  }
-}
-
+/* Tablet & Mobile Screens (<= 768px) */
 @media (max-width: 768px) {
+  /* Prevent horizontal scroll */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Safe Container Padding */
+  .container, .container-wide {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .section-padding {
+    padding: 44px 0;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+    line-height: 1.22;
+  }
+
+  .section-subtitle {
+    font-size: 0.88rem;
+    margin-bottom: 24px;
+  }
+
+  /* Navigation bar */
   .top-bar {
     display: none;
+  }
+
+  .main-navbar {
+    height: 64px;
+  }
+
+  .brand-logo-img {
+    height: 38px;
+    max-width: 160px;
   }
 
   .btn-nayak-outline {
     display: none;
   }
 
+  .btn-nayak-yellow {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
   .btn-nayak-yellow span {
+    display: none; /* Hide phone text, keep icon to save space */
+  }
+
+  /* Hero Section */
+  .nayak-hero-section {
+    padding: 42px 0 64px 0;
+    min-height: auto;
+  }
+
+  .nayak-hero-headline {
+    font-size: clamp(2rem, 6.8vw, 2.65rem);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .nayak-hero-sub {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+
+  .nayak-hero-ctas {
+    gap: 12px;
+  }
+
+  .btn-nayak-blue-pill,
+  .btn-nayak-yellow-pill {
+    padding: 12px 20px;
+    font-size: 0.92rem;
+  }
+
+  /* Feature cards strip directly below hero */
+  .nayak-features-bar {
+    margin-top: -22px;
+    margin-bottom: 28px;
+  }
+
+  .nayak-features-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .nayak-feature-card {
+    padding: 14px 18px;
+  }
+
+  /* Booking Card on Mobile */
+  .hero-booking-card {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  .booking-card-title {
+    font-size: 1.35rem;
+  }
+
+  .booking-card-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .booking-tabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .booking-tab {
+    padding: 8px 4px;
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+
+  .booking-tab svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Google Maps Location Pickers with Rotating Swap Button */
+  .location-picker-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .swap-locations-wrapper {
+    align-self: center;
+    margin: -4px 0;
+    z-index: 10;
+  }
+
+  .btn-swap-locations {
+    transform: rotate(90deg);
+    width: 32px;
+    height: 32px;
+  }
+
+  .quick-routes-wrap {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .quick-routes-wrap::-webkit-scrollbar {
     display: none;
   }
 
-  .btn-nayak-yellow {
-    padding: 9px 12px;
+  .route-chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.76rem;
+    padding: 4px 10px;
   }
 
-  .brand-logo-img {
-    height: 42px;
-    max-width: 170px;
-  }
-
-  .main-navbar {
-    height: 70px;
-  }
-
-  .stats-grid {
+  .form-group-row {
     grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Fare Estimation Boarding Pass Card */
+  .hero-fare-ticket-card {
+    padding: 14px 12px;
+  }
+
+  .ticket-header-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .ticket-route-badge {
+    font-size: 0.95rem;
+  }
+
+  .ticket-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .ticket-fare-box {
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+  }
+
+  .fare-box-amount {
+    font-size: 1.65rem;
+  }
+
+  .booking-actions-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .btn-book-hero,
+  .btn-whatsapp-hero {
+    padding: 12px 16px;
+    font-size: 0.92rem;
+  }
+
+  /* Strict Single-Column Grids on Mobile (No 340px minmax horizontal overflow) */
+  .fleet-grid,
+  .dedicated-fleet-grid,
+  .packages-grid,
+  .dedicated-packages-grid,
+  .service-pillars-grid,
+  .why-us-grid,
+  .policy-cards-grid,
+  .about-pillars-grid {
+    grid-template-columns: 1fr !important;
     gap: 20px;
   }
 
-  .stat-box {
-    border-right: none;
+  .fleet-card {
+    padding: 16px;
+  }
+
+  .card-image-wrap {
+    height: 180px;
+  }
+
+  .car-cutout-img {
+    max-height: 160px;
+  }
+
+  .card-specs-grid {
+    gap: 6px;
+  }
+
+  .spec-badge {
+    padding: 6px 8px;
+  }
+
+  .spec-badge-val {
+    font-size: 0.82rem;
+  }
+
+  .spec-badge-lbl {
+    font-size: 0.68rem;
+  }
+
+  /* Reviews Section on Mobile */
+  .reviews-compact-section {
+    padding: 40px 0 44px 0;
+  }
+
+  .reviews-compact-title {
+    font-size: 1.4rem;
+  }
+
+  .compact-review-card {
+    padding: 18px 16px;
+    min-height: 180px;
+  }
+
+  .compact-review-quote {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  /* Fast Action Section */
+  .fast-action-section {
+    padding: 42px 0;
+  }
+
+  .fast-action-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .fast-action-title {
+    font-size: 1.55rem;
+  }
+
+  .fast-action-btns {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .fast-action-btns .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Pre-Footer Ribbon on Mobile */
+  .footer-trust-ribbon {
+    padding: 18px 0;
+    margin-bottom: 32px;
+  }
+
+  .footer-trust-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+
+  .footer-trust-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .footer-trust-title {
+    font-size: 0.88rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .footer-bottom-badges {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Subpages */
+  .page-hero-banner {
+    padding: 95px 0 38px 0;
+  }
+
+  .page-hero-title {
+    font-size: 1.85rem;
+  }
+
+  .page-hero-sub {
+    font-size: 0.92rem;
+  }
+
+  .service-card-expanded {
+    padding: 20px 16px !important;
+  }
+
+  .contact-card-box {
+    padding: 22px 16px;
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .about-stats-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 20px 14px;
+    margin-top: 20px;
+  }
+
+  .about-stat-number {
+    font-size: 1.6rem;
+  }
+
+  .tariff-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Modals on Mobile */
+  .modal-dialog {
+    padding: 20px 16px;
+    margin: 12px;
+    max-height: 92vh;
+    border-radius: 16px;
+  }
+
+  .modal-close-btn {
+    top: 14px;
+    right: 14px;
+  }
+
+  /* Mobile Sticky Quick-Call Bar Bottom Padding */
+  body {
+    padding-bottom: 68px;
+  }
+}
+
+/* Extra-small screens (iPhone SE, Galaxy Fold, 320px - 440px) */
+@media (max-width: 480px) {
+  .nayak-hero-ctas {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .btn-nayak-blue-pill,
+  .btn-nayak-yellow-pill {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
   }
 
   .booking-tabs {
@@ -3382,28 +3938,24 @@ img, svg {
     grid-template-columns: 1fr;
   }
 
-  .footer-grid {
+  .ticket-fare-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .about-stats-strip {
     grid-template-columns: 1fr;
-    gap: 32px;
   }
 
-  .mobile-sticky-bar {
-    display: block;
+  .about-stat-item {
+    border-right: none;
+    border-bottom: 1px solid #F1F5F9;
+    padding-bottom: 12px;
   }
 
-  .floating-whatsapp {
-    bottom: 74px;
-    right: 18px;
-    padding: 10px 14px;
-    font-size: 0;
-  }
-
-  .floating-whatsapp svg {
-    margin: 0;
-  }
-
-  .section-padding {
-    padding: 64px 0;
+  .about-stat-item:last-child {
+    border-bottom: none;
   }
 }
 
