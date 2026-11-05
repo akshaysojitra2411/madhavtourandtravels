@@ -380,8 +380,167 @@ function initFarePreview() {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    executeCheckRatesAction();
+    submitHeroBookingInquiry(e);
   });
+}
+
+async function submitHeroBookingInquiry(e) {
+  if (e) e.preventDefault();
+  const form = document.getElementById("hero-booking-form");
+  if (!form) return;
+
+  const nameInput = document.getElementById("hero-name");
+  const phoneInput = document.getElementById("hero-phone");
+  const pickupInput = document.getElementById("hero-pickup");
+  const dropInput = document.getElementById("hero-dropoff");
+  const dateInput = document.getElementById("hero-date");
+  const timeInput = document.getElementById("hero-time");
+  const returnDateInput = document.getElementById("hero-return-date");
+  const carSelect = document.getElementById("hero-car-select");
+  const alertBox = document.getElementById("hero-booking-alert");
+  const submitBtn = document.getElementById("btn-hero-submit");
+  const fareDisplay = document.getElementById("hero-fare-amount");
+
+  const name = nameInput ? nameInput.value.trim() : "";
+  const phone = phoneInput ? phoneInput.value.trim() : "";
+  const pickup = pickupInput ? pickupInput.value.trim() : "Surat";
+  const drop = dropInput ? dropInput.value.trim() : "Ahmedabad";
+  const travelDate = dateInput ? dateInput.value : "";
+  const travelTime = timeInput ? timeInput.value : "08:00";
+  const returnDate = returnDateInput && currentTripType === "round" ? returnDateInput.value : "";
+  const carType = carSelect ? carSelect.options[carSelect.selectedIndex].text.split("•")[0].trim() : "Any Available";
+
+  let estimatedFare = 0;
+  if (fareDisplay) {
+    const cleaned = fareDisplay.textContent.replace(/[^\d]/g, "");
+    estimatedFare = parseInt(cleaned, 10) || 0;
+  }
+
+  // Validate Name
+  if (!name) {
+    if (nameInput) {
+      nameInput.focus();
+      nameInput.style.borderColor = "#DC2626";
+    }
+    if (alertBox) {
+      alertBox.style.display = "block";
+      alertBox.style.background = "rgba(239, 68, 68, 0.12)";
+      alertBox.style.color = "#DC2626";
+      alertBox.style.border = "1.5px solid rgba(239, 68, 68, 0.3)";
+      alertBox.textContent = "Please enter your Full Name.";
+    }
+    return;
+  }
+
+  // Validate Phone
+  const cleanPhone = phone.replace(/\D/g, "");
+  if (cleanPhone.length < 10) {
+    if (phoneInput) {
+      phoneInput.focus();
+      phoneInput.style.borderColor = "#DC2626";
+    }
+    if (alertBox) {
+      alertBox.style.display = "block";
+      alertBox.style.background = "rgba(239, 68, 68, 0.12)";
+      alertBox.style.color = "#DC2626";
+      alertBox.style.border = "1.5px solid rgba(239, 68, 68, 0.3)";
+      alertBox.textContent = "Please enter a valid 10-digit mobile number.";
+    }
+    return;
+  }
+
+  if (nameInput) nameInput.style.borderColor = "";
+  if (phoneInput) phoneInput.style.borderColor = "";
+
+  let tripTypeLabel = "One-Way";
+  if (currentTripType === "round") tripTypeLabel = "Round-Trip" + (returnDate ? ` (Return: ${returnDate})` : "");
+  if (currentTripType === "airport") tripTypeLabel = "Airport Transfer";
+  if (currentTripType === "local") tripTypeLabel = "Local City (8h/80km)";
+
+  const origBtnContent = submitBtn ? submitBtn.innerHTML : "";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<span>Saving Booking Inquiry...</span>`;
+  }
+
+  try {
+    const res = await fetch("/api/inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        phone: cleanPhone,
+        pickup,
+        drop: currentTripType === "local" ? "Local City Rental" : drop,
+        travelDate,
+        travelTime,
+        carType,
+        tripType: tripTypeLabel,
+        estimatedFare,
+        message: `Pickup Time: ${travelTime || "08:00 AM"}, Estimated Fare: ₹${estimatedFare.toLocaleString('en-IN')}`
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      if (alertBox) {
+        alertBox.style.display = "block";
+        alertBox.style.background = "rgba(16, 185, 129, 0.12)";
+        alertBox.style.color = "#047857";
+        alertBox.style.border = "1.5px solid rgba(16, 185, 129, 0.35)";
+        alertBox.innerHTML = `
+          <div style="font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Inquiry Saved in System! Reference: <code style="background:#FFFFFF; padding:2px 8px; border-radius:4px; font-size:1rem; color:#047857;">${data.reference}</code>
+          </div>
+          <div style="font-size: 0.9rem; color: #065F46; line-height: 1.5;">
+            Thank you <strong>${name}</strong>! Your inquiry for <strong>${carType}</strong> (${pickup} &rarr; ${drop || "Local"}) has been received. Our Surat dispatch team will call you within 5 minutes.
+          </div>
+          <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="${data.whatsappUrl}" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; background: #25D366; color: #FFFFFF; padding: 8px 16px; border-radius: 8px; font-size: 0.88rem; text-decoration: none; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+              Confirm on WhatsApp &rarr;
+            </a>
+          </div>
+        `;
+      }
+
+      const directWa = document.getElementById("hero-direct-wa-btn");
+      if (directWa && data.whatsappUrl) {
+        directWa.href = data.whatsappUrl;
+      }
+
+      // Open breakdown modal with reference banner
+      const lastEst = form.dataset.lastEstimate ? JSON.parse(form.dataset.lastEstimate) : null;
+      if (lastEst) {
+        lastEst.inquiryReference = data.reference;
+        lastEst.whatsappUrl = data.whatsappUrl;
+        openFareResultModal(lastEst);
+      }
+    } else {
+      if (alertBox) {
+        alertBox.style.display = "block";
+        alertBox.style.background = "rgba(239, 68, 68, 0.12)";
+        alertBox.style.color = "#DC2626";
+        alertBox.style.border = "1.5px solid rgba(239, 68, 68, 0.3)";
+        alertBox.textContent = data.message || "Failed to submit inquiry. Please call directly.";
+      }
+    }
+  } catch (err) {
+    console.error("Inquiry submission error:", err);
+    if (alertBox) {
+      alertBox.style.display = "block";
+      alertBox.style.background = "rgba(239, 68, 68, 0.12)";
+      alertBox.style.color = "#DC2626";
+      alertBox.style.border = "1.5px solid rgba(239, 68, 68, 0.3)";
+      alertBox.textContent = "Network error. Please call our 24/7 hotline directly.";
+    }
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = origBtnContent;
+    }
+  }
 }
 
 function updateLiveHeroFare() {
@@ -594,11 +753,105 @@ function openFareResultModal(data) {
   if (waBtn && data.whatsappUrl) waBtn.href = data.whatsappUrl;
   if (callBtn && data.callToBook) callBtn.href = data.callToBook;
 
+  const refBanner = document.getElementById("result-modal-ref-banner");
+  const refCode = document.getElementById("result-modal-ref-code");
+  if (refBanner && refCode) {
+    if (data.inquiryReference) {
+      refCode.textContent = data.inquiryReference;
+      refBanner.style.display = "block";
+    } else {
+      refBanner.style.display = "none";
+    }
+  }
+
   openModal(modal);
 
   const closeBtn = modal.querySelector(".modal-close-btn");
   if (closeBtn) closeBtn.onclick = () => closeModal(modal);
   modal.onclick = (e) => { if (e.target === modal) closeModal(modal); };
+}
+
+async function submitModalQuickInquiry(e) {
+  if (e) e.preventDefault();
+  const nameEl = document.getElementById("modal-quick-name");
+  const phoneEl = document.getElementById("modal-quick-phone");
+  const pickupEl = document.getElementById("modal-quick-pickup");
+  const dropEl = document.getElementById("modal-quick-drop");
+  const dateEl = document.getElementById("modal-quick-date");
+  const carEl = document.getElementById("modal-quick-car");
+  const alertEl = document.getElementById("modal-quick-alert");
+  const submitBtn = document.getElementById("modal-quick-submit-btn");
+
+  const name = nameEl ? nameEl.value.trim() : "";
+  const phone = phoneEl ? phoneEl.value.trim() : "";
+  const pickup = pickupEl ? pickupEl.value.trim() : "Surat";
+  const drop = dropEl ? dropEl.value.trim() : "Ahmedabad";
+  const travelDate = dateEl ? dateEl.value : "";
+  const carType = carEl ? carEl.value : "Any Available";
+
+  const cleanPhone = phone.replace(/\D/g, "");
+  if (!name || cleanPhone.length < 10) {
+    if (alertEl) {
+      alertEl.style.display = "block";
+      alertEl.style.background = "rgba(239, 68, 68, 0.15)";
+      alertEl.style.color = "#DC2626";
+      alertEl.textContent = "Please enter your Name and a valid 10-digit mobile number.";
+    }
+    return;
+  }
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Saving to Dispatch...";
+  }
+
+  try {
+    const res = await fetch("/api/inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        phone: cleanPhone,
+        pickup,
+        drop,
+        travelDate,
+        carType,
+        tripType: "Outstation",
+        message: "Submitted via Express Quick Modal"
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      if (alertEl) {
+        alertEl.style.display = "block";
+        alertEl.style.background = "rgba(16, 185, 129, 0.15)";
+        alertEl.style.color = "#047857";
+        alertEl.innerHTML = `✓ Inquiry Saved! Ref: <code>${data.reference}</code><br>We will call you in 5 minutes. <a href="${data.whatsappUrl}" target="_blank" style="color:#047857; text-decoration:underline; font-weight:700;">Confirm on WhatsApp &rarr;</a>`;
+      }
+      setTimeout(() => {
+        window.open(data.whatsappUrl, "_blank");
+      }, 1200);
+    } else {
+      if (alertEl) {
+        alertEl.style.display = "block";
+        alertEl.style.background = "rgba(239, 68, 68, 0.15)";
+        alertEl.style.color = "#DC2626";
+        alertEl.textContent = data.message || "Failed to submit inquiry.";
+      }
+    }
+  } catch (err) {
+    if (alertEl) {
+      alertEl.style.display = "block";
+      alertEl.style.background = "rgba(239, 68, 68, 0.15)";
+      alertEl.style.color = "#DC2626";
+      alertEl.textContent = "Network error. Please call directly.";
+    }
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit Inquiry to Dispatch";
+    }
+  }
 }
 
 function initQuickInquiryModal() {

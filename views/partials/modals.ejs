@@ -63,69 +63,65 @@
           <p style="font-size: 0.88rem; color: var(--color-slate-600);">Fill your travel details below. Our fleet team will reply within 3 minutes.</p>
         </div>
 
-        <form action="/api/inquiry" method="POST" id="modal-quick-form" onsubmit="event.preventDefault(); document.getElementById('main-inquiry-form').dispatchEvent(new Event('submit')); closeModal(document.getElementById('quick-inquiry-modal'));">
+        <form id="modal-quick-form" onsubmit="submitModalQuickInquiry(event)">
           <div class="booking-form">
+            <div id="modal-quick-alert" style="display: none; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 600;"></div>
+
             <div class="form-group-row">
               <div class="input-field-group">
-                <label class="input-label">Full Name *</label>
+                <label class="input-label" for="modal-quick-name">Full Name *</label>
                 <div class="input-wrapper">
-                  <input type="text" class="form-input" placeholder="e.g. Rahul Sharma" required oninput="document.getElementById('form-name').value = this.value;">
+                  <input type="text" id="modal-quick-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
                 </div>
               </div>
               <div class="input-field-group">
-                <label class="input-label">Mobile Number *</label>
+                <label class="input-label" for="modal-quick-phone">Mobile Number *</label>
                 <div class="input-wrapper">
-                  <input type="tel" class="form-input" placeholder="10-digit phone" required oninput="document.getElementById('form-phone').value = this.value;">
+                  <input type="tel" id="modal-quick-phone" class="form-input" placeholder="10-digit phone" required pattern="[0-9]{10}">
                 </div>
               </div>
             </div>
 
             <div class="form-group-row">
               <div class="input-field-group">
-                <label class="input-label">Pickup Location</label>
+                <label class="input-label" for="modal-quick-pickup">Pickup Location</label>
                 <div class="input-wrapper">
-                  <input type="text" class="form-input" placeholder="e.g. Delhi / Airport / Noida" oninput="document.getElementById('form-pickup').value = this.value;">
+                  <input type="text" id="modal-quick-pickup" class="form-input" placeholder="e.g. Surat / Airport" value="Surat">
                 </div>
               </div>
               <div class="input-field-group">
-                <label class="input-label">Drop Destination</label>
+                <label class="input-label" for="modal-quick-drop">Drop Destination</label>
                 <div class="input-wrapper">
-                  <input type="text" class="form-input" placeholder="e.g. Agra / Jaipur / Manali" oninput="document.getElementById('form-drop').value = this.value;">
+                  <input type="text" id="modal-quick-drop" class="form-input" placeholder="e.g. Ahmedabad / Mumbai" value="Ahmedabad">
                 </div>
               </div>
             </div>
 
             <div class="form-group-row">
               <div class="input-field-group">
-                <label class="input-label">Travel Date</label>
+                <label class="input-label" for="modal-quick-date">Travel Date</label>
                 <div class="input-wrapper">
-                  <input type="date" class="form-input" onchange="document.getElementById('form-travel-date').value = this.value;">
+                  <input type="date" id="modal-quick-date" class="form-input">
                 </div>
               </div>
               <div class="input-field-group">
-                <label class="input-label">Vehicle Preferred</label>
+                <label class="input-label" for="modal-quick-car">Vehicle Preferred</label>
                 <div class="input-wrapper">
-                  <select class="form-select" onchange="document.getElementById('form-car-type').value = this.value;">
-                    <option value="Maruti Dzire">Maruti Suzuki Dzire (Economy)</option>
+                  <select id="modal-quick-car" class="form-select">
+                    <option value="Maruti Suzuki Dzire">Maruti Suzuki Dzire (Economy)</option>
                     <option value="Toyota Etios">Toyota Etios (Spacious)</option>
                     <option value="Honda City">Honda City (Luxury Sedan)</option>
+                    <option value="Mercedes CLA 200D">Mercedes CLA 200D (VIP Luxury)</option>
                     <option value="Toyota Innova Crysta" selected>Toyota Innova Crysta (7-Seater)</option>
-                    <option value="Toyota Fortuner">Toyota Fortuner 4x4 (VIP)</option>
-                    <option value="Tempo Traveller">Force Tempo Traveller (12/17 Seater)</option>
+                    <option value="Force Tempo Traveller">Force Tempo Traveller (12/17 Seater)</option>
                   </select>
                 </div>
               </div>
             </div>
 
             <div style="margin-top: 10px;">
-              <button type="button" class="btn btn-primary btn-lg" style="width: 100%;" onclick="
-                const name = document.querySelector('#quick-inquiry-modal input[type=text]').value || 'Traveler';
-                const phone = document.querySelector('#quick-inquiry-modal input[type=tel]').value || '';
-                const waMsg = encodeURIComponent('Hello Madhav Tour & Travels, I need a quick quote for ' + name + ' (' + phone + '). Please share rates.');
-                window.open('https://wa.me/<%= company.whatsapp %>?text=' + waMsg, '_blank');
-                closeModal(document.getElementById('quick-inquiry-modal'));
-              ">
-                Send Direct Quote Request
+              <button type="submit" id="modal-quick-submit-btn" class="btn btn-primary btn-lg" style="width: 100%;">
+                Submit Inquiry to Dispatch
               </button>
             </div>
           </div>
@@ -141,10 +137,14 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
       <div class="modal-body">
-        <div style="margin-bottom: 20px; text-align: center;">
+        <div style="margin-bottom: 16px; text-align: center;">
           <span class="section-pill" style="margin-bottom: 8px;">Official Rate Estimate</span>
           <h3 class="section-title" id="result-modal-title" style="font-size: 1.8rem; margin-bottom: 6px;">Estimated Fare Breakdown</h3>
           <p style="font-size: 0.92rem; color: var(--color-slate-600);" id="result-modal-car">Selected Vehicle</p>
+        </div>
+
+        <div id="result-modal-ref-banner" style="display: none; background: rgba(16, 185, 129, 0.15); border: 1.5px solid #10B981; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; font-size: 0.9rem; color: #065F46; font-weight: 700; text-align: center;">
+          ✓ Inquiry Saved to Dispatch System! Reference: <code id="result-modal-ref-code" style="background:#FFFFFF; padding:3px 8px; border-radius:4px; color:#047857; font-size: 0.95rem;"></code>
         </div>
 
         <div style="background: #12151B; border-radius: var(--radius-lg); padding: 24px; text-align: center; color: #FFFFFF; margin-bottom: 24px; border: 1.5px solid rgba(230, 57, 70, 0.45);">

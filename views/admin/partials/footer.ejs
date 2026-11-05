@@ -1,10 +1,12 @@
   </main>
 </div>
 
-<!-- Simple script for status updates and toggles -->
+<!-- Status update and fast action script -->
 <script>
   function updateInquiryStatus(selectEl, id) {
     const newStatus = selectEl.value;
+    selectEl.style.opacity = '0.5';
+
     fetch('/admin/inquiries/' + id + '/status', {
       method: 'POST',
       headers: {
@@ -15,12 +17,20 @@
     })
     .then(r => r.json())
     .then(data => {
+      selectEl.style.opacity = '1';
       if (data.success) {
-        // Update badge styling
         selectEl.className = 'admin-select status-pill ' + newStatus.toLowerCase();
+        selectEl.style.outline = '2px solid #10B981';
+        setTimeout(() => { selectEl.style.outline = 'none'; }, 800);
+      } else {
+        alert(data.message || 'Failed to update status.');
       }
     })
-    .catch(err => console.error(err));
+    .catch(err => {
+      selectEl.style.opacity = '1';
+      console.error(err);
+      alert('Error updating status.');
+    });
   }
 </script>
 </body>

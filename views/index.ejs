@@ -189,6 +189,31 @@
               <button type="button" class="route-chip" data-from="Surat (Doorstep)" data-to="Surat International Airport (STV)" data-route-key="surat-airport">Surat Airport Pickup</button>
             </div>
 
+            <!-- Customer Details (Name & Phone Number) -->
+            <div class="form-group-row">
+              <div class="input-field-group">
+                <label class="input-label" for="hero-name">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  Your Name *
+                </label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  <input type="text" id="hero-name" name="name" class="form-input" placeholder="e.g. Rajesh Patel" required>
+                </div>
+              </div>
+
+              <div class="input-field-group">
+                <label class="input-label" for="hero-phone">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  Phone Number *
+                </label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <input type="tel" id="hero-phone" name="phone" class="form-input" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+                </div>
+              </div>
+            </div>
+
             <!-- Date, Time & Return Date Row -->
             <div class="form-group-row">
               <div class="input-field-group">
@@ -283,10 +308,13 @@
               </div>
             </div>
 
-            <!-- Action Buttons: Primary Booking Modal + Direct WhatsApp CTA -->
+            <!-- Booking Inquiry Feedback Alert -->
+            <div id="hero-booking-alert" style="display: none; padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 0.92rem; font-weight: 600; text-align: left; line-height: 1.5; transition: all 0.3s;"></div>
+
+            <!-- Action Buttons: Primary Booking Submission + Direct WhatsApp CTA -->
             <div class="booking-actions-row">
               <button type="submit" class="btn btn-primary btn-lg btn-book-hero" id="btn-hero-submit">
-                <span>Check Rates &amp; Book Taxi</span>
+                <span>Book Taxi &amp; Submit Inquiry</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
               </button>
 

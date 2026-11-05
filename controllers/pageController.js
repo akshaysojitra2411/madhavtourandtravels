@@ -605,12 +605,10 @@ exports.estimateFareApi = async (req, res) => {
   }
 };
 
-/**
- * Handle Contact & Inquiry Submissions — Saved directly into MongoDB!
- */
+/* Save incoming trip booking inquiry directly into MongoDB */
 exports.submitInquiryApi = async (req, res) => {
   try {
-    const { name, phone, email, pickup, drop, travelDate, carType, tripType, message } = req.body;
+    const { name, phone, email, pickup, drop, travelDate, travelTime, carType, tripType, message, estimatedFare } = req.body;
 
     if (!name || !phone) {
       return res.status(400).json({
@@ -628,41 +626,45 @@ exports.submitInquiryApi = async (req, res) => {
     }
 
     const inquiryRef = "MTT-" + Math.floor(100000 + Math.random() * 900000);
+    const finalDate = travelDate ? (travelTime ? `${travelDate} at ${travelTime}` : travelDate) : "Immediate";
+    const fareNumber = Number(estimatedFare) || 0;
 
     // Save directly into MongoDB
-    await Inquiry.create({
+    const inquiry = await Inquiry.create({
       reference: inquiryRef,
       name: name.trim(),
       phone: cleanPhone,
       email: email ? email.trim() : "",
       pickup: pickup ? pickup.trim() : "Not specified",
       drop_location: drop ? drop.trim() : "Not specified",
-      travel_date: travelDate || "Immediate",
+      travel_date: finalDate,
       car_type: carType || "Any Available",
       trip_type: tripType || "Outstation",
-      estimated_fare: 0,
-      message: message ? message.trim() : "",
+      estimated_fare: fareNumber,
+      message: message ? message.trim() : (fareNumber > 0 ? `Estimated Fare: ₹${fareNumber.toLocaleString('en-IN')}` : ""),
       status: "Pending"
     });
 
     const company = await getLiveCompanyInfo();
     const waText = encodeURIComponent(
-      `*New Inquiry Booking [${inquiryRef}]*\n` +
-      `👤 Name: ${name}\n` +
-      `📞 Phone: ${phone}\n` +
+      `*New Booking Inquiry [${inquiryRef}]*\n` +
+      `👤 Name: ${name.trim()}\n` +
+      `📞 Phone: ${cleanPhone}\n` +
       `📍 Route: ${pickup || "Not specified"} to ${drop || "Not specified"}\n` +
-      `📅 Travel Date: ${travelDate || "Immediate"}\n` +
-      `🚗 Vehicle: ${carType || "Any"}\n` +
+      `📅 Travel Date: ${finalDate}\n` +
+      `🚗 Vehicle: ${carType || "Any Available"}\n` +
       `🛣️ Trip: ${tripType || "Outstation"}\n` +
-      (message ? `📝 Notes: ${message}\n` : "") +
-      `Please provide best rate quotation.`
+      (fareNumber > 0 ? `💰 Estimated Fare: ₹${fareNumber.toLocaleString('en-IN')}\n` : "") +
+      (message ? `📝 Notes: ${message.trim()}\n` : "") +
+      `Please confirm car dispatch.`
     );
     const whatsappUrl = `https://wa.me/${company.whatsapp}?text=${waText}`;
 
     return res.json({
       success: true,
       reference: inquiryRef,
-      message: "Thank you! Your trip inquiry has been received and saved. Our dispatch manager will contact you within 5 minutes.",
+      inquiry,
+      message: `Booking inquiry [${inquiryRef}] submitted successfully! Our dispatch manager will contact you within 5 minutes.`,
       whatsappUrl
     });
   } catch (error) {
