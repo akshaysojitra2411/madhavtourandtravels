@@ -3,6 +3,7 @@
  * Madhav Tour & Travels - Production Architecture
  */
 
+require("dotenv").config();
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
@@ -15,14 +16,18 @@ const Setting = require("./Setting");
 const fleetData = require("../data/fleetData");
 const packagesData = require("../data/packagesData");
 
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/madhav_tour_travels";
+let MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/madhav_tour_travels";
+if (MONGODB_URI.includes("<") && MONGODB_URI.includes(">")) {
+  console.log("Notice: MONGODB_URI in .env contains a placeholder (<YOUR_PASSWORD>). Using local MongoDB until password is set.");
+  MONGODB_URI = "mongodb://127.0.0.1:27017/madhav_tour_travels";
+}
 
 async function connectDB() {
   try {
     await mongoose.connect(MONGODB_URI, {
       serverSelectionTimeoutMS: 5000
     });
-    console.log("Connected to MongoDB successfully at:", MONGODB_URI);
+    console.log("Connected to MongoDB successfully at:", MONGODB_URI.replace(/:([^:@]+)@/, ":****@"));
 
     await seedInitialData();
   } catch (err) {
