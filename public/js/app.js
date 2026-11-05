@@ -23,7 +23,7 @@ function initNavbarScroll() {
   const header = document.querySelector(".site-header");
   if (!header) return;
   const handleScroll = () => {
-    if (window.scrollY > 40) header.classList.add("scrolled");
+    if (window.scrollY > 20) header.classList.add("scrolled");
     else header.classList.remove("scrolled");
   };
   window.addEventListener("scroll", handleScroll, { passive: true });

@@ -18,14 +18,15 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   position: relative;
+  padding-top: 82px;
 }
 
 :root {
@@ -334,10 +335,13 @@ img, svg {
    SITE HEADER & NAVIGATION
    ------------------------------------------------------------- */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
   width: 100%;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Top Notification Strip */
@@ -410,10 +414,10 @@ img, svg {
 }
 
 .site-header.scrolled .main-navbar {
-  height: 72px;
+  height: 70px;
   background: rgba(8, 11, 20, 0.98);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
 .navbar-inner {
@@ -443,7 +447,7 @@ img, svg {
 }
 
 .site-header.scrolled .brand-logo-img {
-  height: 46px;
+  height: 44px;
 }
 
 .brand-identity:hover .brand-logo-img {
@@ -3663,6 +3667,10 @@ img, svg {
   }
 
   /* Navigation bar */
+  body {
+    padding-top: 64px;
+  }
+
   .top-bar {
     display: none;
   }
@@ -3671,9 +3679,17 @@ img, svg {
     height: 64px;
   }
 
+  .site-header.scrolled .main-navbar {
+    height: 56px;
+  }
+
   .brand-logo-img {
     height: 38px;
     max-width: 160px;
+  }
+
+  .site-header.scrolled .brand-logo-img {
+    height: 32px;
   }
 
   .btn-nayak-outline {
