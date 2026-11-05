@@ -2426,50 +2426,56 @@ img, svg {
   line-height: 1.6;
 }
 
+#book-taxi,
+.booking-engine-section {
+  scroll-margin-top: 85px;
+}
+
 /* -------------------------------------------------------------
    SECTION 8: CUSTOMER REVIEWS (Compact & Smooth Auto-Slide Carousel)
    ------------------------------------------------------------- */
 .reviews-compact-section {
   background: #F8FAFC;
-  padding: 38px 0 44px 0;
+  padding: 52px 0 56px 0;
   border-top: 1px solid #EDF2F7;
   border-bottom: 1px solid #EDF2F7;
+  scroll-margin-top: 85px;
 }
 
 .reviews-compact-header {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .reviews-compact-title {
   font-family: var(--font-heading);
-  font-size: 1.55rem;
+  font-size: 1.65rem;
   font-weight: 800;
   color: #0F172A;
-  margin: 8px 0 4px 0;
+  margin: 8px 0 6px 0;
   letter-spacing: -0.4px;
 }
 
 .reviews-compact-sub {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: #64748B;
-  max-width: 520px;
+  max-width: 540px;
   margin: 0 auto;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .reviews-compact-container {
-  max-width: 660px;
+  max-width: 680px;
   margin: 0 auto;
   position: relative;
 }
 
 .reviews-compact-viewport {
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 18px;
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
   position: relative;
   user-select: none;
 }
@@ -2484,9 +2490,11 @@ img, svg {
   flex: 0 0 100%;
   min-width: 100%;
   box-sizing: border-box;
-  padding: 22px 26px;
+  padding: 24px 30px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
 }
 
 .review-card-top {
@@ -2522,10 +2530,10 @@ img, svg {
 }
 
 .compact-review-quote {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-style: italic;
   color: #1E293B;
-  line-height: 1.6;
+  line-height: 1.62;
   margin: 0 0 14px 0;
   font-weight: 500;
 }
@@ -2580,13 +2588,13 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-top: 14px;
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .btn-compact-arrow {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: #FFFFFF;
   border: 1.5px solid #CBD5E1;
@@ -2627,6 +2635,87 @@ img, svg {
   width: 22px;
   background: #DC2626;
   border-radius: 4px;
+}
+
+/* -------------------------------------------------------------
+   MOBILE-ONLY STICKY BOTTOM CONVERSION BAR
+   ------------------------------------------------------------- */
+.mobile-sticky-bottom-bar {
+  display: none !important; /* Strictly hidden on desktop */
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-bottom-bar {
+    display: block !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: #FFFFFF;
+    padding: 10px 14px;
+    border-top: 1px solid #E2E8F0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .mobile-bar-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .btn-mobile-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #DC2626;
+    color: #FFFFFF !important;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+    transition: background 0.2s;
+  }
+
+  .btn-mobile-call:hover {
+    background: #B91C1C;
+  }
+
+  .btn-mobile-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #25D366;
+    color: #FFFFFF !important;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+    transition: background 0.2s;
+  }
+
+  .btn-mobile-wa:hover {
+    background: #1EBE5D;
+  }
+
+  /* Prevent duplicate floating WhatsApp pill on mobile screens */
+  .floating-whatsapp-nayak {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 65px;
+  }
 }
 
 /* Legacy Support for Grid Reviews in /about */
