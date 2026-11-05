@@ -4,12 +4,12 @@
 <div class="admin-card" style="padding: 20px 26px; margin-bottom: 24px;">
   <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
     <div>
-      <h2 style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF;">Tour Packages (ટૂર પેકેજ લિસ્ટ)</h2>
+      <h2 style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF;">Tour Packages</h2>
       <p style="font-size: 0.84rem; color: var(--admin-text-muted);">Manage your outstation circuits, durations, pricing, and itinerary highlights.</p>
     </div>
     <button type="button" class="admin-btn admin-btn-primary" onclick="toggleAddPkgForm()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-      Add Tour Package (નવું પેકેજ ઉમેરો)
+      Add Tour Package
     </button>
   </div>
 </div>
@@ -20,19 +20,19 @@
   <form action="/admin/packages/new" method="POST">
     <div class="admin-form-row">
       <div class="admin-form-group">
-        <label class="admin-label">Package Title * (પેકેજ શીર્ષક)</label>
+        <label class="admin-label">Package Title *</label>
         <input type="text" name="title" class="admin-input" placeholder="e.g. Same Day Agra Taj Mahal Tour" required>
       </div>
 
       <div class="admin-form-group">
-        <label class="admin-label">Category (શ્રેણી)</label>
+        <label class="admin-label">Category</label>
         <input type="text" name="category" class="admin-input" placeholder="e.g. Heritage Circuit / Weekend Getaway" required>
       </div>
     </div>
 
     <div class="admin-form-row">
       <div class="admin-form-group">
-        <label class="admin-label">Duration (સમયગાળો) *</label>
+        <label class="admin-label">Duration *</label>
         <input type="text" name="duration" class="admin-input" placeholder="e.g. 1 Day (12-14 Hours) or 3 Days / 2 Nights" required>
       </div>
 
@@ -43,7 +43,7 @@
     </div>
 
     <div class="admin-form-group">
-      <label class="admin-label">Route Summary (રસ્તો)</label>
+      <label class="admin-label">Route Summary</label>
       <input type="text" name="route" class="admin-input" placeholder="e.g. Delhi → Yamuna Expressway → Agra → Delhi" required>
     </div>
 
@@ -53,17 +53,17 @@
     </div>
 
     <div class="admin-form-group">
-      <label class="admin-label">Key Highlights (એક લીટી દીઠ એક - One per line)</label>
+      <label class="admin-label">Key Highlights (One per line)</label>
       <textarea name="highlights" class="admin-textarea" rows="3" placeholder="Taj Mahal Sunrise Visit&#10;Agra Fort UNESCO Site&#10;Yamuna Expressway Fast Transit"></textarea>
     </div>
 
     <div class="admin-form-group">
-      <label class="admin-label">Inclusions (એક લીટી દીઠ એક - One per line)</label>
+      <label class="admin-label">Inclusions (One per line)</label>
       <textarea name="inclusions" class="admin-textarea" rows="3" placeholder="AC Chauffeur Driven Taxi with Fuel&#10;All Highway Tolls & State Taxes Included&#10;Doorstep Pickup & Drop"></textarea>
     </div>
 
     <div style="display: flex; gap: 10px; margin-top: 18px;">
-      <button type="submit" class="admin-btn admin-btn-primary">Publish Package (સેવ કરો)</button>
+      <button type="submit" class="admin-btn admin-btn-primary">Publish Package</button>
       <button type="button" class="admin-btn admin-btn-outline" onclick="toggleAddPkgForm()">Cancel</button>
     </div>
   </form>
@@ -110,7 +110,7 @@
             <td>
               <div style="display: flex; gap: 8px;">
                 <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="openEditPkgModal('<%= pkg.id %>')">
-                  Edit (સુધારો)
+                  Edit
                 </button>
                 <form action="/admin/packages/<%= pkg.id %>/delete" method="POST" onsubmit="return confirm('Delete package <%= pkg.title %>?');" style="margin: 0;">
                   <button type="submit" class="admin-btn admin-btn-danger admin-btn-sm">

@@ -39,9 +39,7 @@ body.admin-body {
   min-height: 100vh;
 }
 
-/* -------------------------------------------------------------
-   Admin Layout Structure
-   ------------------------------------------------------------- */
+/* Admin Layout Structure */
 .admin-layout {
   display: flex;
   min-height: 100vh;
@@ -201,9 +199,7 @@ body.admin-body {
   gap: 12px;
 }
 
-/* -------------------------------------------------------------
-   Stat Metric Cards
-   ------------------------------------------------------------- */
+/* Stat Metric Cards */
 .stats-overview-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -270,9 +266,7 @@ body.admin-body {
   color: #3B82F6;
 }
 
-/* -------------------------------------------------------------
-   Cards & Tables
-   ------------------------------------------------------------- */
+/* Cards & Tables */
 .admin-card {
   background: var(--admin-card);
   border: 1px solid var(--admin-border);

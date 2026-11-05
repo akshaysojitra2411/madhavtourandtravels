@@ -17,7 +17,7 @@
       Client Admin Portal
     </h2>
     <p style="font-size: 0.88rem; color: var(--admin-text-muted); margin-bottom: 24px;">
-      મેનેજમેન્ટ એડમિન પેનલ લોગિન
+      Management Admin Panel Sign In
     </p>
 
     <% if (error) { %>
@@ -34,12 +34,12 @@
 
     <form action="/admin/login" method="POST" style="text-align: left;">
       <div class="admin-form-group">
-        <label class="admin-label" for="username">Username (વપરાશકર્તા નામ)</label>
+        <label class="admin-label" for="username">Username</label>
         <input type="text" id="username" name="username" class="admin-input" placeholder="e.g. admin" required autofocus value="admin">
       </div>
 
       <div class="admin-form-group">
-        <label class="admin-label" for="password">Password (પાસવર્ડ)</label>
+        <label class="admin-label" for="password">Password</label>
         <input type="password" id="password" name="password" class="admin-input" placeholder="Enter password" required value="madhav@2026">
       </div>
 
@@ -49,7 +49,7 @@
       </div>
 
       <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%; padding: 13px; font-size: 0.95rem;">
-        Sign In to Admin Panel (લોગિન કરો)
+        Sign In to Admin Panel
       </button>
 
       <div style="text-align: center; margin-top: 20px;">

@@ -5,9 +5,7 @@
  */
 
 const INDIA_LOCATIONS = [
-  // ==========================================
   // GUJARAT - Key Hubs, Pilgrimage & Tourism
-  // ==========================================
   { name: "Ahmedabad", state: "Gujarat", type: "city", tag: "Major Hub", lat: 23.0225, lng: 72.5714 },
   { name: "Sardar Vallabhbhai Patel International Airport (AMD)", state: "Ahmedabad, Gujarat", type: "airport", tag: "Airport", lat: 23.0734, lng: 72.6347 },
   { name: "Surat", state: "Gujarat", type: "city", tag: "Major Hub", lat: 21.1702, lng: 72.8311 },
@@ -50,9 +48,7 @@ const INDIA_LOCATIONS = [
   { name: "Daman", state: "Daman and Diu", type: "tourist", tag: "Coastal Getaway", lat: 20.3974, lng: 72.8328 },
   { name: "Silvassa", state: "Dadra and Nagar Haveli", type: "tourist", tag: "Nature Hub", lat: 20.2763, lng: 73.0083 },
 
-  // ==========================================
   // MAHARASHTRA
-  // ==========================================
   { name: "Mumbai (All Areas / Doorstep)", state: "Maharashtra", type: "city", tag: "Financial Capital", lat: 19.0760, lng: 72.8777 },
   { name: "Chhatrapati Shivaji Maharaj International Airport (BOM T1/T2)", state: "Mumbai, Maharashtra", type: "airport", tag: "International Airport", lat: 19.0896, lng: 72.8656 },
   { name: "Thane", state: "Maharashtra", type: "city", tag: "City of Lakes", lat: 19.2183, lng: 72.9781 },
@@ -72,9 +68,7 @@ const INDIA_LOCATIONS = [
   { name: "Matheran", state: "Raigad, Maharashtra", type: "tourist", tag: "Eco Hill Station", lat: 18.9866, lng: 73.2675 },
   { name: "Lavasa", state: "Pune, Maharashtra", type: "tourist", tag: "Hill Resort", lat: 18.4093, lng: 73.5073 },
 
-  // ==========================================
   // RAJASTHAN
-  // ==========================================
   { name: "Jaipur (Pink City)", state: "Rajasthan", type: "city", tag: "Heritage Capital", lat: 26.9124, lng: 75.7873 },
   { name: "Jaipur International Airport (JAI)", state: "Jaipur, Rajasthan", type: "airport", tag: "Airport", lat: 26.8242, lng: 75.8122 },
   { name: "Udaipur (City of Lakes)", state: "Rajasthan", type: "tourist", tag: "Romantic Heritage Hub", lat: 24.5854, lng: 73.7125 },
@@ -93,9 +87,7 @@ const INDIA_LOCATIONS = [
   { name: "Kota", state: "Rajasthan", type: "city", tag: "Chambal Valley & Education", lat: 25.2138, lng: 75.8648 },
   { name: "Kumbhalgarh", state: "Rajsamand, Rajasthan", type: "tourist", tag: "Great Wall of India", lat: 25.1528, lng: 73.5872 },
 
-  // ==========================================
   // DELHI NCR & NORTH INDIA
-  // ==========================================
   { name: "New Delhi (Delhi NCR)", state: "Delhi", type: "city", tag: "National Capital", lat: 28.6139, lng: 77.2090 },
   { name: "Indira Gandhi International Airport (DEL T1/T2/T3)", state: "New Delhi", type: "airport", tag: "International Gateway", lat: 28.5562, lng: 77.1000 },
   { name: "Gurgaon (Gurugram)", state: "Haryana (NCR)", type: "city", tag: "Cyber City & Corporate Hub", lat: 28.4595, lng: 77.0266 },
@@ -120,9 +112,7 @@ const INDIA_LOCATIONS = [
   { name: "Dharamshala & McLeodGanj", state: "Himachal Pradesh", type: "tourist", tag: "Kangra Valley", lat: 32.2190, lng: 76.3234 },
   { name: "Dalhousie & Khajjiar", state: "Himachal Pradesh", type: "tourist", tag: "Mini Switzerland", lat: 32.5387, lng: 75.9710 },
 
-  // ==========================================
   // UTTAR PRADESH & BIHAR
-  // ==========================================
   { name: "Lucknow", state: "Uttar Pradesh", type: "city", tag: "City of Nawabs", lat: 26.8467, lng: 80.9462 },
   { name: "Varanasi (Kashi Vishwanath)", state: "Uttar Pradesh", type: "pilgrimage", tag: "Oldest Living City", lat: 25.3176, lng: 82.9739 },
   { name: "Ayodhya (Shri Ram Janmabhoomi Mandir)", state: "Uttar Pradesh", type: "pilgrimage", tag: "Ram Mandir Dham", lat: 26.7922, lng: 82.1998 },
@@ -132,9 +122,7 @@ const INDIA_LOCATIONS = [
   { name: "Patna", state: "Bihar", type: "city", tag: "State Capital", lat: 25.5941, lng: 85.1376 },
   { name: "Bodh Gaya (Mahabodhi Temple)", state: "Gaya, Bihar", type: "pilgrimage", tag: "UNESCO Buddhist Holy Site", lat: 24.6961, lng: 84.9913 },
 
-  // ==========================================
   // MADHYA PRADESH & GOA
-  // ==========================================
   { name: "Indore", state: "Madhya Pradesh", type: "city", tag: "Cleanest City & Food Hub", lat: 22.7196, lng: 75.8577 },
   { name: "Devi Ahilyabai Holkar Airport (IDR)", state: "Indore, Madhya Pradesh", type: "airport", tag: "Airport", lat: 22.7217, lng: 75.8011 },
   { name: "Ujjain (Mahakaleshwar Jyotirlinga)", state: "Madhya Pradesh", type: "pilgrimage", tag: "Bhasma Aarti Dham", lat: 23.1765, lng: 75.7885 },
@@ -148,9 +136,7 @@ const INDIA_LOCATIONS = [
   { name: "Manohar International Airport, MOPA (GOX)", state: "North Goa, Goa", type: "airport", tag: "New International Airport", lat: 15.7289, lng: 73.8647 },
   { name: "Dabolim Airport (GOI)", state: "South Goa, Goa", type: "airport", tag: "Airport", lat: 15.3808, lng: 73.8314 },
 
-  // ==========================================
   // SOUTH INDIA METROS & PILGRIMAGES
-  // ==========================================
   { name: "Bengaluru (Bangalore)", state: "Karnataka", type: "city", tag: "Silicon Valley of India", lat: 12.9716, lng: 77.5946 },
   { name: "Kempegowda International Airport (BLR T1/T2)", state: "Bengaluru, Karnataka", type: "airport", tag: "International Airport", lat: 13.1986, lng: 77.7066 },
   { name: "Mysuru (Mysore Palace)", state: "Karnataka", type: "tourist", tag: "Heritage City", lat: 12.2958, lng: 76.6394 },
@@ -164,9 +150,7 @@ const INDIA_LOCATIONS = [
   { name: "Kochi (Cochin)", state: "Kerala", type: "city", tag: "Queen of Arabian Sea", lat: 9.9312, lng: 76.2673 },
   { name: "Munnar", state: "Kerala", type: "tourist", tag: "Tea Garden Hill Station", lat: 10.0889, lng: 77.0595 },
 
-  // ==========================================
   // EAST & ODISHA
-  // ==========================================
   { name: "Kolkata", state: "West Bengal", type: "city", tag: "City of Joy", lat: 22.5726, lng: 88.3639 },
   { name: "Netaji Subhash Chandra Bose Airport (CCU)", state: "Kolkata, West Bengal", type: "airport", tag: "Airport", lat: 22.6547, lng: 88.4467 },
   { name: "Bhubaneswar", state: "Odisha", type: "city", tag: "Temple City", lat: 20.2961, lng: 85.8245 },

@@ -4,35 +4,35 @@
 <div class="admin-card" style="padding: 20px 26px; margin-bottom: 24px;">
   <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
     <div>
-      <h2 style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF;">Rental Fleet Inventory (વાહનોની યાદી)</h2>
+      <h2 style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF;">Rental Fleet Inventory</h2>
       <p style="font-size: 0.84rem; color: var(--admin-text-muted);">Manage per-km rates, seating, luggage capacity, and availability across your car fleet.</p>
     </div>
     <button type="button" class="admin-btn admin-btn-primary" onclick="toggleAddCarForm()">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-      Add New Vehicle (નવી ગાડી ઉમેરો)
+      Add New Vehicle
     </button>
   </div>
 </div>
 
 <!-- Add Car Form (Collapsible) -->
 <div id="addCarContainer" class="admin-card" style="display: none; border-color: var(--admin-primary);">
-  <h3 class="card-title" style="margin-bottom: 16px; color: var(--admin-primary);">Add New Car to Fleet (નવું વાહન ઉમેરો)</h3>
+  <h3 class="card-title" style="margin-bottom: 16px; color: var(--admin-primary);">Add New Car to Fleet</h3>
   <form action="/admin/fleet/new" method="POST">
     <div class="admin-form-row">
       <div class="admin-form-group">
-        <label class="admin-label">Vehicle Model Name * (ગાડીનું નામ)</label>
+        <label class="admin-label">Vehicle Model Name *</label>
         <input type="text" name="name" class="admin-input" placeholder="e.g. Maruti Suzuki Dzire" required>
       </div>
 
       <div class="admin-form-group">
-        <label class="admin-label">Unique Slug ID (ઓટો અથવા કસ્ટમ)</label>
+        <label class="admin-label">Unique Slug ID</label>
         <input type="text" name="id" class="admin-input" placeholder="e.g. maruti-dzire">
       </div>
     </div>
 
     <div class="admin-form-row">
       <div class="admin-form-group">
-        <label class="admin-label">Category (કેટેગરી) *</label>
+        <label class="admin-label">Category *</label>
         <select name="category" class="admin-select" required>
           <option value="economy">Economy Sedan</option>
           <option value="sedan">Premium Sedan</option>
@@ -73,18 +73,18 @@
 
     <div class="admin-form-row">
       <div class="admin-form-group">
-        <label class="admin-label">Passenger Capacity (સીટો)</label>
+        <label class="admin-label">Passenger Capacity</label>
         <input type="number" name="passengers" class="admin-input" value="4">
       </div>
 
       <div class="admin-form-group">
-        <label class="admin-label">Luggage Bag Capacity (બેગ)</label>
+        <label class="admin-label">Luggage Bag Capacity</label>
         <input type="number" name="luggage" class="admin-input" value="2">
       </div>
     </div>
 
     <div class="admin-form-group">
-      <label class="admin-label">Key Features (અલ્પવિરામથી અલગ કરો - Comma separated)</label>
+      <label class="admin-label">Key Features (Comma separated)</label>
       <input type="text" name="features" class="admin-input" value="Chilled Dual AC, GPS Tracking, Pushback Seats, USB Chargers">
     </div>
 
@@ -94,7 +94,7 @@
     </div>
 
     <div style="display: flex; gap: 10px; margin-top: 20px;">
-      <button type="submit" class="admin-btn admin-btn-primary">Save Vehicle (સાચવો)</button>
+      <button type="submit" class="admin-btn admin-btn-primary">Save Vehicle</button>
       <button type="button" class="admin-btn admin-btn-outline" onclick="toggleAddCarForm()">Cancel</button>
     </div>
   </form>
@@ -149,7 +149,7 @@
             <td>
               <div style="display: flex; gap: 8px;">
                 <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="openEditCarModal('<%= car.id %>')">
-                  Edit (સુધારો)
+                  Edit
                 </button>
                 <form action="/admin/fleet/<%= car.id %>/delete" method="POST" onsubmit="return confirm('Delete <%= car.name %>?');" style="margin: 0;">
                   <button type="submit" class="admin-btn admin-btn-danger admin-btn-sm">

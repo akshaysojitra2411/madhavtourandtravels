@@ -15,7 +15,7 @@ const defaultCompany = {
   phoneRaw: "919876543210",
   whatsapp: "919876543210",
   email: "booking@madhavtourtravels.com",
-  address: "Madhav Hub, Near Airport Expressway, Ahmedabad / New Delhi",
+  address: "Madhav Tour & Travels, Ring Road, Surat, Gujarat - 395002",
   workingHours: "24 Hours / 7 Days a Week (365 Days)",
   stats: {
     experienceYears: 16,
@@ -31,16 +31,17 @@ const defaultCompany = {
 const { calculateHighwayKm, findLocationByName } = require("../public/js/citiesData");
 
 const routeDistances = {
+  "surat-ahmedabad": { from: "Surat", to: "Ahmedabad", distanceKm: 260, tolls: 420 },
+  "surat-mumbai": { from: "Surat", to: "Mumbai", distanceKm: 280, tolls: 460 },
+  "surat-vadodara": { from: "Surat", to: "Vadodara", distanceKm: 150, tolls: 240 },
+  "surat-statue-of-unity": { from: "Surat", to: "Statue of Unity (Ekta Nagar)", distanceKm: 155, tolls: 250 },
+  "surat-somnath": { from: "Surat", to: "Somnath", distanceKm: 560, tolls: 780 },
+  "surat-shirdi": { from: "Surat", to: "Shirdi", distanceKm: 320, tolls: 510 },
+  "surat-saputara": { from: "Surat", to: "Saputara", distanceKm: 160, tolls: 150 },
+  "surat-airport": { from: "Surat (Doorstep)", to: "Surat Airport (STV)", distanceKm: 20, tolls: 0 },
   "delhi-agra": { from: "Delhi / NCR", to: "Agra (Taj Mahal)", distanceKm: 230, tolls: 450 },
   "delhi-jaipur": { from: "Delhi / NCR", to: "Jaipur (Pink City)", distanceKm: 280, tolls: 520 },
-  "delhi-chandigarh": { from: "Delhi / NCR", to: "Chandigarh", distanceKm: 250, tolls: 430 },
-  "delhi-haridwar": { from: "Delhi / NCR", to: "Haridwar", distanceKm: 215, tolls: 380 },
-  "delhi-rishikesh": { from: "Delhi / NCR", to: "Rishikesh", distanceKm: 245, tolls: 410 },
-  "delhi-dehradun": { from: "Delhi / NCR", to: "Dehradun", distanceKm: 255, tolls: 420 },
-  "delhi-shimla": { from: "Delhi / NCR", to: "Shimla", distanceKm: 350, tolls: 580 },
-  "delhi-manali": { from: "Delhi / NCR", to: "Manali", distanceKm: 530, tolls: 750 },
   "ahmedabad-surat": { from: "Ahmedabad", to: "Surat", distanceKm: 260, tolls: 420 },
-  "ahmedabad-somnath": { from: "Ahmedabad", to: "Somnath Temple", distanceKm: 410, tolls: 580 },
   "airport-transfer": { from: "Doorstep Pickup", to: "Airport T1/T2/T3", distanceKm: 45, tolls: 150 }
 };
 
@@ -214,11 +215,11 @@ exports.renderServicesPage = async (req, res) => {
           "Over 2,500+ active intercity routes across India"
         ],
         sampleRoutes: [
-          { route: "Ahmedabad ➔ Surat", dist: "~260 km", fare: "From ₹3,480" },
-          { route: "Ahmedabad ➔ Vadodara", dist: "~115 km", fare: "From ₹1,850" },
-          { route: "Ahmedabad ➔ Rajkot", dist: "~215 km", fare: "From ₹2,950" },
-          { route: "Mumbai ➔ Pune Expressway", dist: "~155 km", fare: "From ₹2,650" },
-          { route: "Delhi ➔ Agra Expressway", dist: "~230 km", fare: "From ₹3,100" }
+          { route: "Surat ➔ Ahmedabad", dist: "~260 km", fare: "From ₹3,480" },
+          { route: "Surat ➔ Mumbai", dist: "~280 km", fare: "From ₹3,650" },
+          { route: "Surat ➔ Vadodara", dist: "~150 km", fare: "From ₹2,100" },
+          { route: "Surat ➔ Statue of Unity", dist: "~155 km", fare: "From ₹2,200" },
+          { route: "Surat ➔ Shirdi Saibaba", dist: "~320 km", fare: "From ₹4,100" }
         ]
       },
       {

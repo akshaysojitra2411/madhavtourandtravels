@@ -29,11 +29,7 @@ body {
 }
 
 :root {
-  /* ========================================================
-     Madhav Tour & Travels Official Luxury Brand Palette
-     Deep Onyx Black + Vibrant Automotive Crimson Red + Crisp White
-     100% Surgically aligned to official client logo identity
-     ======================================================== */
+  /* Madhav Tour & Travels Official Luxury Brand Palette */
   --color-midnight:       #080A0F;
   --color-midnight-dark:  #05060A;
   --color-navy-dark:      #0E121B;
@@ -708,9 +704,7 @@ img, svg {
   visibility: visible;
 }
 
-/* =============================================================
-   SECTION 1: NAYAK TOURS STYLE CINEMATIC LUXURY HERO SECTION
-   ============================================================= */
+/* Hero Section */
 .nayak-hero-section {
   position: relative;
   min-height: 680px;
@@ -1146,9 +1140,7 @@ img, svg {
   margin-top: 4px;
 }
 
-/* =============================================================
-   HERO BOOKING CARD: GOOGLE MAPS SEARCH & HIGHWAY FARE ESTIMATOR
-   ============================================================= */
+/* Hero Booking Card & Fare Estimator */
 .hero-booking-card {
   background: #FFFFFF;
   color: #0F172A;
@@ -3960,10 +3952,7 @@ img, svg {
 }
 
 
-/* =============================================================
-   DEDICATED SUBPAGES STYLING (Fleet, Packages, Rates, About, Contact)
-   Executive Modern Design Architecture
-   ============================================================= */
+/* Dedicated Subpages Styling */
 
 /* Page Hero Header Banner */
 .page-hero-banner {

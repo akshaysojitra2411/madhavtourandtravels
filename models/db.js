@@ -53,7 +53,7 @@ async function seedInitialData() {
       { key: "secondary_phone", value: "+91 98111 22334" },
       { key: "whatsapp", value: "+91 98765 43210" },
       { key: "email", value: "booking@madhavtourtravels.com" },
-      { key: "address", value: "Madhav Hub, Near Airport Expressway, Ahmedabad / New Delhi" },
+      { key: "address", value: "Madhav Tour & Travels, Ring Road, Surat, Gujarat - 395002" },
       { key: "working_hours", value: "24 Hours / 7 Days a Week (365 Days)" }
     ];
 
