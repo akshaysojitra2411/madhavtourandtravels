@@ -122,47 +122,51 @@
           </tr>
 
           <!-- Inline Edit Modal/Box -->
-          <div id="editPkgModal_<%= pkg.id %>" class="admin-card" style="display: none; border-color: var(--admin-accent-gold); margin-top: 10px; margin-bottom: 20px;">
-            <h4 style="color: var(--admin-accent-gold); margin-bottom: 14px;">Edit <%= pkg.title %></h4>
-            <form action="/admin/packages/<%= pkg.id %>/edit" method="POST">
-              <div class="admin-form-row">
-                <div class="admin-form-group">
-                  <label class="admin-label">Title</label>
-                  <input type="text" name="title" class="admin-input" value="<%= pkg.title %>" required>
-                </div>
-                <div class="admin-form-group">
-                  <label class="admin-label">Category</label>
-                  <input type="text" name="category" class="admin-input" value="<%= pkg.category %>" required>
-                </div>
-              </div>
+          <tr id="editPkgModal_<%= pkg.id %>" style="display: none;">
+            <td colspan="6" style="padding: 16px 20px; background: rgba(255, 183, 3, 0.03);">
+              <div class="admin-card" style="border-color: var(--admin-accent-gold); margin-bottom: 0;">
+                <h4 style="color: var(--admin-accent-gold); margin-bottom: 14px;">Edit <%= pkg.title %></h4>
+                <form action="/admin/packages/<%= pkg.id %>/edit" method="POST">
+                  <div class="admin-form-row">
+                    <div class="admin-form-group">
+                      <label class="admin-label">Title</label>
+                      <input type="text" name="title" class="admin-input" value="<%= pkg.title %>" required>
+                    </div>
+                    <div class="admin-form-group">
+                      <label class="admin-label">Category</label>
+                      <input type="text" name="category" class="admin-input" value="<%= pkg.category %>" required>
+                    </div>
+                  </div>
 
-              <div class="admin-form-row">
-                <div class="admin-form-group">
-                  <label class="admin-label">Duration</label>
-                  <input type="text" name="duration" class="admin-input" value="<%= pkg.duration %>" required>
-                </div>
-                <div class="admin-form-group">
-                  <label class="admin-label">Starting Price (&rupee;)</label>
-                  <input type="number" name="starting_price" class="admin-input" value="<%= pkg.starting_price %>" required>
-                </div>
-              </div>
+                  <div class="admin-form-row">
+                    <div class="admin-form-group">
+                      <label class="admin-label">Duration</label>
+                      <input type="text" name="duration" class="admin-input" value="<%= pkg.duration %>" required>
+                    </div>
+                    <div class="admin-form-group">
+                      <label class="admin-label">Starting Price (&rupee;)</label>
+                      <input type="number" name="starting_price" class="admin-input" value="<%= pkg.starting_price %>" required>
+                    </div>
+                  </div>
 
-              <div class="admin-form-group">
-                <label class="admin-label">Route</label>
-                <input type="text" name="route" class="admin-input" value="<%= pkg.route %>" required>
-              </div>
+                  <div class="admin-form-group">
+                    <label class="admin-label">Route</label>
+                    <input type="text" name="route" class="admin-input" value="<%= pkg.route %>" required>
+                  </div>
 
-              <div class="admin-form-group">
-                <label class="admin-label">Badge</label>
-                <input type="text" name="badge" class="admin-input" value="<%= pkg.badge %>">
-              </div>
+                  <div class="admin-form-group">
+                    <label class="admin-label">Badge</label>
+                    <input type="text" name="badge" class="admin-input" value="<%= pkg.badge %>">
+                  </div>
 
-              <div style="display: flex; gap: 8px; margin-top: 14px;">
-                <button type="submit" class="admin-btn admin-btn-primary admin-btn-sm">Save Changes</button>
-                <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="closeEditPkgModal('<%= pkg.id %>')">Cancel</button>
+                  <div style="display: flex; gap: 8px; margin-top: 14px;">
+                    <button type="submit" class="admin-btn admin-btn-primary admin-btn-sm">Save Changes</button>
+                    <button type="button" class="admin-btn admin-btn-outline admin-btn-sm" onclick="closeEditPkgModal('<%= pkg.id %>')">Cancel</button>
+                  </div>
+                </form>
               </div>
-            </form>
-          </div>
+            </td>
+          </tr>
         <% }) %>
       </tbody>
     </table>
@@ -176,7 +180,7 @@
   }
   function openEditPkgModal(id) {
     const el = document.getElementById('editPkgModal_' + id);
-    if (el) el.style.display = 'block';
+    if (el) el.style.display = 'table-row';
   }
   function closeEditPkgModal(id) {
     const el = document.getElementById('editPkgModal_' + id);

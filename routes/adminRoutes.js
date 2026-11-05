@@ -1,7 +1,44 @@
 const express = require("express");
 const router = express.Router();
+const path = require("path");
+const fs = require("fs");
+const multer = require("multer");
 const adminController = require("../controllers/adminController");
 const { requireAdmin } = require("../middleware/authMiddleware");
+
+// Ensure vehicle uploads directory exists
+const carUploadDir = path.join(__dirname, "../public/images/cars");
+if (!fs.existsSync(carUploadDir)) {
+  fs.mkdirSync(carUploadDir, { recursive: true });
+}
+
+// Multer storage engine for vehicle photos
+const carStorage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, carUploadDir);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const rawName = (req.body.id || req.body.name || "vehicle").toLowerCase();
+    const cleanSlug = rawName.replace(/[^a-z0-9]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+    cb(null, `${cleanSlug || "car"}-${Date.now()}${ext}`);
+  }
+});
+
+// Multer file upload instance with 5MB size limit
+const uploadCar = multer({
+  storage: carStorage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const allowed = /jpeg|jpg|png|webp|svg/;
+    const ext = allowed.test(path.extname(file.originalname).toLowerCase());
+    const mime = allowed.test(file.mimetype);
+    if (ext || mime) {
+      return cb(null, true);
+    }
+    cb(new Error("Only image files are allowed."));
+  }
+});
 
 // Authentication Routes (Unprotected)
 router.get("/login", adminController.renderLogin);
@@ -23,10 +60,10 @@ router.post("/inquiries/:id/cancellation-charge", adminController.updateCancella
 router.post("/inquiries/:id/delete", adminController.deleteInquiry);
 router.get("/api/notifications/poll", adminController.pollNotifications);
 
-// Fleet CRUD Management
+// Fleet CRUD Management with photo upload support
 router.get("/fleet", adminController.renderFleet);
-router.post("/fleet/new", adminController.createCar);
-router.post("/fleet/:id/edit", adminController.updateCar);
+router.post("/fleet/new", uploadCar.single("car_image"), adminController.createCar);
+router.post("/fleet/:id/edit", uploadCar.single("car_image"), adminController.updateCar);
 router.post("/fleet/:id/delete", adminController.deleteCar);
 
 // Tour Packages CRUD Management

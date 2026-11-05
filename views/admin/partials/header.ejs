@@ -10,6 +10,9 @@
 <body class="admin-body">
 
 <div class="admin-layout">
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  <div class="admin-sidebar-overlay" id="adminSidebarOverlay"></div>
+
   <!-- Sidebar Navigation -->
   <aside class="admin-sidebar" id="adminSidebar">
     <div>
@@ -17,6 +20,9 @@
         <a href="/admin/dashboard" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
           <img src="/images/madhav-logo.png" alt="Madhav Tour and Travel" style="height: 48px; width: auto; object-fit: contain;">
         </a>
+        <button type="button" class="admin-sidebar-close-btn" id="adminSidebarCloseBtn" aria-label="Close sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
 
       <ul class="sidebar-nav">
@@ -76,11 +82,23 @@
   <!-- Main Content Area -->
   <main class="admin-main">
     <div class="admin-top-header">
-      <div>
-        <h1 class="page-title"><%= title.split('|')[0].trim() %></h1>
-        <p class="page-subtitle">Madhav Tour &amp; Travels &bull; Real-Time Database Management Console</p>
+      <div class="admin-header-title-bar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <!-- Mobile Menu Toggle Button -->
+          <button type="button" class="admin-mobile-menu-btn" id="adminMobileMenuBtn" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title"><%= title.split('|')[0].trim() %></h1>
+            <p class="page-subtitle">Madhav Tour &amp; Travels &bull; Real-Time Database Management Console</p>
+          </div>
+        </div>
       </div>
-      <div class="admin-top-actions" style="display: flex; align-items: center; gap: 10px;">
+      <div class="admin-top-actions">
         <!-- Live Notifications Button -->
         <button type="button" id="admin-notify-btn" class="admin-btn admin-btn-outline" style="position: relative;" title="Live Inquiries Audio &amp; Alert Notifications">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

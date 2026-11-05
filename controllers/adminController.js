@@ -313,7 +313,7 @@ exports.createCar = async (req, res) => {
     const {
       id, name, category, category_label, tag, highlight, per_km,
       local_package, outstation_min_km, driver_allowance, passengers,
-      luggage, ac_type, features, ideal_for, image_type
+      luggage, ac_type, features, ideal_for, image_type, image_url
     } = req.body;
 
     const carId = id ? id.trim().toLowerCase().replace(/\s+/g, "-") : name.toLowerCase().replace(/[^a-z0-9]/g, "-");
@@ -323,6 +323,16 @@ exports.createCar = async (req, res) => {
     ];
 
     const carCount = await Car.countDocuments();
+
+    // Determine car image path from uploaded file, image_url, or fallback
+    let carImagePath = "";
+    if (req.file) {
+      carImagePath = `/images/cars/${req.file.filename}`;
+    } else if (image_url && image_url.trim()) {
+      carImagePath = image_url.trim();
+    } else {
+      carImagePath = `/images/cars/${(image_type || "sedan-dzire").replace(/^(sedan-|muv-|suv-|tempo-)/, "")}.jpg`;
+    }
 
     await Car.create({
       id: carId,
@@ -342,7 +352,7 @@ exports.createCar = async (req, res) => {
       ideal_for: ideal_for || "Outstation & City travel",
       rating: 4.9,
       image_type: image_type || "sedan-dzire",
-      image: `/images/cars/${(image_type || "sedan-dzire").replace(/^(sedan-|muv-|suv-|tempo-)/, "")}.jpg`,
+      image: carImagePath,
       sort_order: carCount + 1,
       is_available: true
     });
@@ -361,31 +371,37 @@ exports.updateCar = async (req, res) => {
     const {
       name, category, category_label, tag, highlight, per_km,
       local_package, outstation_min_km, driver_allowance, passengers,
-      luggage, ac_type, features, ideal_for, is_available
+      luggage, ac_type, features, ideal_for, is_available, image_url
     } = req.body;
 
     const featuresList = features ? features.split(",").map(f => f.trim()).filter(Boolean) : [];
 
-    await Car.findOneAndUpdate(
-      { id },
-      {
-        name,
-        category,
-        category_label,
-        tag,
-        highlight,
-        per_km: parseFloat(per_km),
-        local_package: parseFloat(local_package),
-        outstation_min_km: parseInt(outstation_min_km),
-        driver_allowance: parseFloat(driver_allowance),
-        passengers: parseInt(passengers),
-        luggage: parseInt(luggage),
-        ac_type,
-        features: featuresList,
-        ideal_for,
-        is_available: is_available === "1"
-      }
-    );
+    const updateData = {
+      name,
+      category,
+      category_label,
+      tag,
+      highlight,
+      per_km: parseFloat(per_km),
+      local_package: parseFloat(local_package),
+      outstation_min_km: parseInt(outstation_min_km),
+      driver_allowance: parseFloat(driver_allowance),
+      passengers: parseInt(passengers),
+      luggage: parseInt(luggage),
+      ac_type,
+      features: featuresList,
+      ideal_for,
+      is_available: is_available === "1"
+    };
+
+    // Update image if file was uploaded or custom URL was entered
+    if (req.file) {
+      updateData.image = `/images/cars/${req.file.filename}`;
+    } else if (image_url && image_url.trim()) {
+      updateData.image = image_url.trim();
+    }
+
+    await Car.findOneAndUpdate({ id }, updateData);
 
     res.redirect("/admin/fleet");
   } catch (err) {
