@@ -160,12 +160,160 @@ const INDIA_LOCATIONS = [
   { name: "Guwahati (Kamakhya Temple)", state: "Assam", type: "pilgrimage", tag: "Gateway to North East", lat: 26.1445, lng: 91.7362 }
 ];
 
-/**
- * Approximate driving road distance using Haversine formula
- * calibrated with 1.26x Indian National Highway curvature coefficient
- */
+// Predefined Highway Road Distances (Verified Google Maps By-Road Navigation)
+const KNOWN_HIGHWAY_ROUTES = {
+  "surat-somnath": { distanceKm: 560, tolls: 780 },
+  "somnath-surat": { distanceKm: 560, tolls: 780 },
+  "surat-veraval": { distanceKm: 555, tolls: 770 },
+  "veraval-surat": { distanceKm: 555, tolls: 770 },
+  "surat-dwarka": { distanceKm: 660, tolls: 890 },
+  "dwarka-surat": { distanceKm: 660, tolls: 890 },
+  "surat-rajkot": { distanceKm: 440, tolls: 620 },
+  "rajkot-surat": { distanceKm: 440, tolls: 620 },
+  "surat-bhavnagar": { distanceKm: 360, tolls: 520 },
+  "bhavnagar-surat": { distanceKm: 360, tolls: 520 },
+  "surat-junagadh": { distanceKm: 510, tolls: 720 },
+  "junagadh-surat": { distanceKm: 510, tolls: 720 },
+  "surat-sasan-gir": { distanceKm: 540, tolls: 750 },
+  "sasan-gir-surat": { distanceKm: 540, tolls: 750 },
+  "surat-diu": { distanceKm: 560, tolls: 780 },
+  "diu-surat": { distanceKm: 560, tolls: 780 },
+  "surat-jamnagar": { distanceKm: 525, tolls: 740 },
+  "jamnagar-surat": { distanceKm: 525, tolls: 740 },
+  "surat-porbandar": { distanceKm: 595, tolls: 820 },
+  "porbandar-surat": { distanceKm: 595, tolls: 820 },
+  "surat-palitana": { distanceKm: 390, tolls: 560 },
+  "palitana-surat": { distanceKm: 390, tolls: 560 },
+  "surat-bhuj": { distanceKm: 580, tolls: 800 },
+  "bhuj-surat": { distanceKm: 580, tolls: 800 },
+  "surat-ahmedabad": { distanceKm: 260, tolls: 420 },
+  "ahmedabad-surat": { distanceKm: 260, tolls: 420 },
+  "surat-mumbai": { distanceKm: 280, tolls: 460 },
+  "mumbai-surat": { distanceKm: 280, tolls: 460 },
+  "surat-vadodara": { distanceKm: 150, tolls: 240 },
+  "vadodara-surat": { distanceKm: 150, tolls: 240 },
+  "surat-statue-of-unity": { distanceKm: 155, tolls: 250 },
+  "statue-of-unity-surat": { distanceKm: 155, tolls: 250 },
+  "surat-shirdi": { distanceKm: 320, tolls: 510 },
+  "shirdi-surat": { distanceKm: 320, tolls: 510 },
+  "surat-saputara": { distanceKm: 160, tolls: 150 },
+  "saputara-surat": { distanceKm: 160, tolls: 150 },
+  "surat-nashik": { distanceKm: 240, tolls: 360 },
+  "nashik-surat": { distanceKm: 240, tolls: 360 },
+  "surat-pune": { distanceKm: 420, tolls: 650 },
+  "pune-surat": { distanceKm: 420, tolls: 650 },
+  "surat-udaipur": { distanceKm: 500, tolls: 750 },
+  "udaipur-surat": { distanceKm: 500, tolls: 750 },
+  "surat-jaipur": { distanceKm: 890, tolls: 1250 },
+  "jaipur-surat": { distanceKm: 890, tolls: 1250 },
+  "surat-mount-abu": { distanceKm: 480, tolls: 680 },
+  "mount-abu-surat": { distanceKm: 480, tolls: 680 },
+  "surat-daman": { distanceKm: 120, tolls: 180 },
+  "daman-surat": { distanceKm: 120, tolls: 180 },
+  "surat-vapi": { distanceKm: 115, tolls: 180 },
+  "vapi-surat": { distanceKm: 115, tolls: 180 },
+  "surat-valsad": { distanceKm: 90, tolls: 140 },
+  "valsad-surat": { distanceKm: 90, tolls: 140 },
+  "surat-navsari": { distanceKm: 40, tolls: 60 },
+  "navsari-surat": { distanceKm: 40, tolls: 60 },
+  "surat-airport": { distanceKm: 20, tolls: 0 },
+  "ahmedabad-somnath": { distanceKm: 410, tolls: 580 },
+  "somnath-ahmedabad": { distanceKm: 410, tolls: 580 },
+  "ahmedabad-dwarka": { distanceKm: 440, tolls: 620 },
+  "dwarka-ahmedabad": { distanceKm: 440, tolls: 620 },
+  "ahmedabad-statue-of-unity": { distanceKm: 200, tolls: 300 },
+  "statue-of-unity-ahmedabad": { distanceKm: 200, tolls: 300 },
+  "mumbai-somnath": { distanceKm: 840, tolls: 1240 },
+  "somnath-mumbai": { distanceKm: 840, tolls: 1240 },
+  "mumbai-dwarka": { distanceKm: 940, tolls: 1350 },
+  "dwarka-mumbai": { distanceKm: 940, tolls: 1350 },
+  "mumbai-bhavnagar": { distanceKm: 640, tolls: 980 },
+  "bhavnagar-mumbai": { distanceKm: 640, tolls: 980 },
+  "delhi-agra": { distanceKm: 230, tolls: 450 },
+  "agra-delhi": { distanceKm: 230, tolls: 450 },
+  "delhi-jaipur": { distanceKm: 280, tolls: 520 },
+  "jaipur-delhi": { distanceKm: 280, tolls: 520 },
+  "airport-transfer": { distanceKm: 45, tolls: 150 }
+};
+
+// Match location query string to canonical route key
+function getRouteKey(from, to) {
+  if (!from || !to) return null;
+  const f = from.toLowerCase();
+  const t = to.toLowerCase();
+
+  const matchCity = (s) => {
+    if (s.includes("somnath") || s.includes("veraval")) return "somnath";
+    if (s.includes("dwarka")) return "dwarka";
+    if (s.includes("statue") || s.includes("ekta nagar") || s.includes("kevadia")) return "statue-of-unity";
+    if (s.includes("ahmedabad") || s.includes("amd")) return "ahmedabad";
+    if (s.includes("mumbai") || s.includes("bom")) return "mumbai";
+    if (s.includes("vadodara") || s.includes("baroda") || s.includes("bdq")) return "vadodara";
+    if (s.includes("surat") || s.includes("stv")) return "surat";
+    if (s.includes("shirdi")) return "shirdi";
+    if (s.includes("rajkot")) return "rajkot";
+    if (s.includes("bhavnagar")) return "bhavnagar";
+    if (s.includes("junagadh") || s.includes("girnar")) return "junagadh";
+    if (s.includes("sasan") || s.includes("gir")) return "sasan-gir";
+    if (s.includes("diu")) return "diu";
+    if (s.includes("jamnagar")) return "jamnagar";
+    if (s.includes("porbandar")) return "porbandar";
+    if (s.includes("palitana")) return "palitana";
+    if (s.includes("saputara")) return "saputara";
+    if (s.includes("bhuj") || s.includes("kutch")) return "bhuj";
+    if (s.includes("udaipur")) return "udaipur";
+    if (s.includes("jaipur")) return "jaipur";
+    if (s.includes("delhi")) return "delhi";
+    if (s.includes("agra")) return "agra";
+    if (s.includes("pune")) return "pune";
+    if (s.includes("nashik")) return "nashik";
+    return null;
+  };
+
+  const c1 = matchCity(f);
+  const c2 = matchCity(t);
+  if (c1 && c2 && c1 !== c2) {
+    return `${c1}-${c2}`;
+  }
+  return null;
+}
+
+// Calculate Haversine straight-line distance in kilometers
+function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371; // Earth radius in km
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+// Determine if location is in South Gujarat or Maharashtra (East of Gulf of Khambhat)
+function isEastOfGulf(lat, lng) {
+  return lat <= 22.1 && lng >= 72.65;
+}
+
+// Determine if location is in Saurashtra or Diu (West of Gulf of Khambhat)
+function isSaurashtra(lat, lng) {
+  return lat <= 22.5 && lng <= 72.3;
+}
+
+// Driving road distance in km (Bypasses sea bodies like Gulf of Khambhat via land highways)
 function calculateHighwayKm(loc1, loc2) {
   if (!loc1 || !loc2) return 250;
+
+  // 1. Check known highway route matrix first
+  const n1 = loc1.name || loc1;
+  const n2 = loc2.name || loc2;
+  if (typeof n1 === "string" && typeof n2 === "string") {
+    const key = getRouteKey(n1, n2);
+    if (key && KNOWN_HIGHWAY_ROUTES[key]) {
+      return KNOWN_HIGHWAY_ROUTES[key].distanceKm;
+    }
+  }
+
   const lat1 = typeof loc1.lat === "number" ? loc1.lat : parseFloat(loc1.lat);
   const lon1 = typeof loc1.lng === "number" ? loc1.lng : parseFloat(loc1.lng || loc1.lon);
   const lat2 = typeof loc2.lat === "number" ? loc2.lat : parseFloat(loc2.lat);
@@ -175,16 +323,21 @@ function calculateHighwayKm(loc1, loc2) {
     return 250;
   }
 
-  const R = 6371; // Earth radius in km
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-            Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  const straightKm = R * c;
+  // 2. Check if route crosses the Gulf of Khambhat sea (Ro-Ro ferry water route)
+  const crossesGulf = (isEastOfGulf(lat1, lon1) && isSaurashtra(lat2, lon2)) ||
+                      (isSaurashtra(lat1, lon1) && isEastOfGulf(lat2, lon2));
 
-  // Multiplier for Indian highway curvature and tollway bypasses
+  if (crossesGulf) {
+    // Land highway bridgehead via Tarapur / Bagodara junction (NH48 / NH47 corridor)
+    const wpLat = 22.50;
+    const wpLon = 72.65;
+    const leg1 = calculateHaversineKm(lat1, lon1, wpLat, wpLon) * 1.25;
+    const leg2 = calculateHaversineKm(wpLat, wpLon, lat2, lon2) * 1.25;
+    return Math.max(250, Math.round(leg1 + leg2));
+  }
+
+  // 3. Standard highway curvature multiplier
+  const straightKm = calculateHaversineKm(lat1, lon1, lat2, lon2);
   return Math.max(30, Math.round(straightKm * 1.26));
 }
 
@@ -264,6 +417,8 @@ function findLocationByName(name) {
 // Attach to window object for frontend scripts
 if (typeof window !== "undefined") {
   window.INDIA_LOCATIONS = INDIA_LOCATIONS;
+  window.KNOWN_HIGHWAY_ROUTES = KNOWN_HIGHWAY_ROUTES;
+  window.getRouteKey = getRouteKey;
   window.calculateHighwayKm = calculateHighwayKm;
   window.searchIndianLocations = searchIndianLocations;
   window.findLocationByName = findLocationByName;
@@ -273,6 +428,8 @@ if (typeof window !== "undefined") {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     INDIA_LOCATIONS,
+    KNOWN_HIGHWAY_ROUTES,
+    getRouteKey,
     calculateHighwayKm,
     searchIndianLocations,
     findLocationByName

@@ -563,9 +563,15 @@ function updateLiveHeroFare() {
   const pickup = pickupInput ? pickupInput.value.trim() : "Ahmedabad";
   const drop = dropInput ? dropInput.value.trim() : "Surat";
 
-  // Calculate highway km client-side if coords available
+  // Calculate highway km client-side using verified route matrix or road bypass engine
   let customDistance = 0;
-  if (typeof window.calculateHighwayKm === "function") {
+  if (typeof window.getRouteKey === "function" && typeof window.KNOWN_HIGHWAY_ROUTES === "object") {
+    const key = routeKey || window.getRouteKey(pickup, drop);
+    if (key && window.KNOWN_HIGHWAY_ROUTES[key]) {
+      customDistance = window.KNOWN_HIGHWAY_ROUTES[key].distanceKm;
+    }
+  }
+  if (!customDistance && typeof window.calculateHighwayKm === "function") {
     let loc1 = selectedPickupLocation || (window.findLocationByName ? window.findLocationByName(pickup) : null);
     let loc2 = selectedDropoffLocation || (window.findLocationByName ? window.findLocationByName(drop) : null);
     if (loc1 && loc2) {

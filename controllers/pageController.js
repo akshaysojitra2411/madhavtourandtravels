@@ -28,20 +28,56 @@ const defaultCompany = {
 };
 
 // Route distances matrix & Indian Locations helper
-const { calculateHighwayKm, findLocationByName } = require("../public/js/citiesData");
+const { 
+  calculateHighwayKm, 
+  findLocationByName, 
+  KNOWN_HIGHWAY_ROUTES, 
+  getRouteKey 
+} = require("../public/js/citiesData");
 
 const routeDistances = {
+  ...KNOWN_HIGHWAY_ROUTES,
   "surat-ahmedabad": { from: "Surat", to: "Ahmedabad", distanceKm: 260, tolls: 420 },
+  "ahmedabad-surat": { from: "Ahmedabad", to: "Surat", distanceKm: 260, tolls: 420 },
   "surat-mumbai": { from: "Surat", to: "Mumbai", distanceKm: 280, tolls: 460 },
+  "mumbai-surat": { from: "Mumbai", to: "Surat", distanceKm: 280, tolls: 460 },
   "surat-vadodara": { from: "Surat", to: "Vadodara", distanceKm: 150, tolls: 240 },
+  "vadodara-surat": { from: "Vadodara", to: "Surat", distanceKm: 150, tolls: 240 },
   "surat-statue-of-unity": { from: "Surat", to: "Statue of Unity (Ekta Nagar)", distanceKm: 155, tolls: 250 },
+  "statue-of-unity-surat": { from: "Statue of Unity (Ekta Nagar)", to: "Surat", distanceKm: 155, tolls: 250 },
   "surat-somnath": { from: "Surat", to: "Somnath", distanceKm: 560, tolls: 780 },
+  "somnath-surat": { from: "Somnath", to: "Surat", distanceKm: 560, tolls: 780 },
+  "surat-veraval": { from: "Surat", to: "Veraval", distanceKm: 555, tolls: 770 },
+  "veraval-surat": { from: "Veraval", to: "Surat", distanceKm: 555, tolls: 770 },
+  "surat-dwarka": { from: "Surat", to: "Dwarka", distanceKm: 660, tolls: 890 },
+  "dwarka-surat": { from: "Dwarka", to: "Surat", distanceKm: 660, tolls: 890 },
   "surat-shirdi": { from: "Surat", to: "Shirdi", distanceKm: 320, tolls: 510 },
+  "shirdi-surat": { from: "Shirdi", to: "Surat", distanceKm: 320, tolls: 510 },
+  "surat-rajkot": { from: "Surat", to: "Rajkot", distanceKm: 440, tolls: 620 },
+  "rajkot-surat": { from: "Rajkot", to: "Surat", distanceKm: 440, tolls: 620 },
+  "surat-bhavnagar": { from: "Surat", to: "Bhavnagar", distanceKm: 360, tolls: 520 },
+  "bhavnagar-surat": { from: "Bhavnagar", to: "Surat", distanceKm: 360, tolls: 520 },
+  "surat-junagadh": { from: "Surat", to: "Junagadh", distanceKm: 510, tolls: 720 },
+  "junagadh-surat": { from: "Junagadh", to: "Surat", distanceKm: 510, tolls: 720 },
+  "surat-sasan-gir": { from: "Surat", to: "Sasan Gir", distanceKm: 540, tolls: 750 },
+  "sasan-gir-surat": { from: "Sasan Gir", to: "Surat", distanceKm: 540, tolls: 750 },
+  "surat-diu": { from: "Surat", to: "Diu", distanceKm: 560, tolls: 780 },
+  "diu-surat": { from: "Diu", to: "Surat", distanceKm: 560, tolls: 780 },
+  "surat-jamnagar": { from: "Surat", to: "Jamnagar", distanceKm: 525, tolls: 740 },
+  "jamnagar-surat": { from: "Jamnagar", to: "Surat", distanceKm: 525, tolls: 740 },
+  "surat-porbandar": { from: "Surat", to: "Porbandar", distanceKm: 595, tolls: 820 },
+  "porbandar-surat": { from: "Porbandar", to: "Surat", distanceKm: 595, tolls: 820 },
+  "surat-palitana": { from: "Surat", to: "Palitana", distanceKm: 390, tolls: 560 },
+  "palitana-surat": { from: "Palitana", to: "Surat", distanceKm: 390, tolls: 560 },
+  "surat-bhuj": { from: "Surat", to: "Bhuj", distanceKm: 580, tolls: 800 },
+  "bhuj-surat": { from: "Bhuj", to: "Surat", distanceKm: 580, tolls: 800 },
   "surat-saputara": { from: "Surat", to: "Saputara", distanceKm: 160, tolls: 150 },
+  "saputara-surat": { from: "Saputara", to: "Surat", distanceKm: 160, tolls: 150 },
   "surat-airport": { from: "Surat (Doorstep)", to: "Surat Airport (STV)", distanceKm: 20, tolls: 0 },
   "delhi-agra": { from: "Delhi / NCR", to: "Agra (Taj Mahal)", distanceKm: 230, tolls: 450 },
+  "agra-delhi": { from: "Agra (Taj Mahal)", to: "Delhi / NCR", distanceKm: 230, tolls: 450 },
   "delhi-jaipur": { from: "Delhi / NCR", to: "Jaipur (Pink City)", distanceKm: 280, tolls: 520 },
-  "ahmedabad-surat": { from: "Ahmedabad", to: "Surat", distanceKm: 260, tolls: 420 },
+  "jaipur-delhi": { from: "Jaipur (Pink City)", to: "Delhi / NCR", distanceKm: 280, tolls: 520 },
   "airport-transfer": { from: "Doorstep Pickup", to: "Airport T1/T2/T3", distanceKm: 45, tolls: 150 }
 };
 
@@ -526,12 +562,14 @@ exports.estimateFareApi = async (req, res) => {
         tollParking: `₹${tollEstimate} (Estimated Terminal Tolls)`
       };
     } else {
-      if (customDistance && parseInt(customDistance) > 0) {
+      // 1. First check known highway route key or canonical match from city names
+      const autoKey = routeKey || (typeof getRouteKey === "function" ? getRouteKey(pickup, drop) : null);
+      if (autoKey && routeDistances[autoKey]) {
+        distanceKm = routeDistances[autoKey].distanceKm;
+        tollEstimate = routeDistances[autoKey].tolls;
+      } else if (customDistance && parseInt(customDistance) > 0) {
         distanceKm = parseInt(customDistance);
         tollEstimate = Math.round(distanceKm * 1.5);
-      } else if (routeKey && routeDistances[routeKey]) {
-        distanceKm = routeDistances[routeKey].distanceKm;
-        tollEstimate = routeDistances[routeKey].tolls;
       } else {
         const loc1 = findLocationByName(pickup);
         const loc2 = findLocationByName(drop);
