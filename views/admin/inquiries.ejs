@@ -103,6 +103,13 @@
               </td>
               <td>
                 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 185px;">
+                  <!-- Overall Status Badge -->
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px;">
+                    <span style="font-size: 0.7rem; font-weight: 800; color: #94A3B8; text-transform: uppercase;">Overall:</span>
+                    <span class="status-pill <%= inq.status.toLowerCase() %>" id="overall-status-<%= inq._id %>" style="font-size: 0.72rem; padding: 2px 8px;">
+                      <%= inq.status %>
+                    </span>
+                  </div>
                   <!-- Person 1 Status -->
                   <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px;">
                     <span style="font-size: 0.75rem; font-weight: 700; color: #94A3B8;"><%= (settings && settings.staff_person_1) || 'Person 1' %>:</span>

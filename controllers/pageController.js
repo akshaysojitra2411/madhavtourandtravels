@@ -642,7 +642,9 @@ exports.submitInquiryApi = async (req, res) => {
       trip_type: tripType || "Outstation",
       estimated_fare: fareNumber,
       message: message ? message.trim() : (fareNumber > 0 ? `Estimated Fare: ₹${fareNumber.toLocaleString('en-IN')}` : ""),
-      status: "Pending"
+      status: "Pending",
+      status_person1: "Pending",
+      status_person2: "Pending"
     });
 
     const company = await getLiveCompanyInfo();

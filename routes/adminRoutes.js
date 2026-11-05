@@ -20,6 +20,7 @@ router.get("/inquiries", adminController.renderInquiries);
 router.post("/inquiries/:id/status", adminController.updateInquiryStatus);
 router.post("/inquiries/:id/assign", adminController.updateInquiryAssignee);
 router.post("/inquiries/:id/delete", adminController.deleteInquiry);
+router.get("/api/notifications/poll", adminController.pollNotifications);
 
 // Fleet CRUD Management
 router.get("/fleet", adminController.renderFleet);

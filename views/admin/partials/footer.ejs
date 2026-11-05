@@ -1,8 +1,130 @@
   </main>
 </div>
 
-<!-- Status update and fast action script -->
+<!-- Floating Toast Container for Real-time Inquiries -->
+<div id="admin-toast-container" style="position: fixed; top: 24px; right: 24px; z-index: 99999; display: flex; flex-direction: column; gap: 12px; max-width: 380px; width: 100%; pointer-events: none;"></div>
+
+<!-- Fast action and real-time inquiry notification scripts -->
 <script>
+  let soundEnabled = true;
+  let lastPollTimestamp = Date.now();
+  let knownInquiryIds = new Set();
+
+  // Play melodic 2-tone notification chime using Web Audio API
+  function playNotificationChime() {
+    if (!soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.type = 'sine';
+      const now = ctx.currentTime;
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.15);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+      osc.start(now);
+      osc.stop(now + 0.85);
+    } catch (e) {
+      console.log('Audio chime error:', e);
+    }
+  }
+
+  // Request browser desktop notification permission
+  function requestDesktopNotifyPermission() {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }
+
+  // Show floating visual toast notification for new booking inquiry
+  function showInquiryToast(inq) {
+    const container = document.getElementById('admin-toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = 'admin-toast';
+    toast.style.pointerEvents = 'auto';
+
+    const fareText = inq.estimated_fare > 0 ? '₹' + inq.estimated_fare.toLocaleString('en-IN') : 'Custom Quote';
+    const waUrl = 'https://wa.me/91' + inq.phone.replace(/\\D/g, '') + '?text=' + encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + ']. We are pleased to confirm car availability!');
+
+    toast.innerHTML = `
+      <div class="admin-toast-header">
+        <div class="admin-toast-title">
+          <span>🔔 New Booking Inquiry!</span>
+          <span style="font-family: monospace; font-size: 0.8rem; background: rgba(245,158,11,0.2); padding: 2px 6px; border-radius: 4px;">${inq.reference}</span>
+        </div>
+        <button type="button" class="admin-toast-close" onclick="this.closest('.admin-toast').remove()">&times;</button>
+      </div>
+      <div class="admin-toast-body">
+        <div style="font-weight: 700; color: #FFFFFF;">${inq.name} &bull; ${inq.phone}</div>
+        <div style="font-size: 0.82rem; color: #94A3B8; margin-top: 2px;">
+          📍 ${inq.pickup} &rarr; ${inq.drop_location}
+        </div>
+        <div style="font-size: 0.82rem; color: var(--admin-accent-gold); font-weight: 700; margin-top: 2px;">
+          🚗 ${inq.car_type} &bull; ${fareText}
+        </div>
+      </div>
+      <div class="admin-toast-footer">
+        <a href="/admin/inquiries?search=${encodeURIComponent(inq.reference)}" class="admin-btn admin-btn-primary admin-btn-sm" style="font-size: 0.78rem; padding: 4px 10px;">
+          View / Confirm
+        </a>
+        <a href="${waUrl}" target="_blank" class="admin-btn admin-btn-wa admin-btn-sm" style="font-size: 0.78rem; padding: 4px 10px;">
+          WhatsApp
+        </a>
+      </div>
+    `;
+
+    container.appendChild(toast);
+    setTimeout(() => { if (toast.parentNode) toast.remove(); }, 12000);
+
+    // Desktop system notification banner
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification('New Booking Inquiry: ' + inq.reference, {
+          body: inq.name + ' (' + inq.pickup + ' → ' + inq.drop_location + ') Fare: ' + fareText,
+          icon: '/images/madhav-logo.png'
+        });
+      } catch (err) {
+        console.log('Desktop notification error:', err);
+      }
+    }
+  }
+
+  // Poll for incoming booking inquiries every 5 seconds
+  function pollInquiries() {
+    fetch('/admin/api/notifications/poll?since=' + lastPollTimestamp)
+      .then(r => r.json())
+      .then(data => {
+        if (!data || !data.success) return;
+        lastPollTimestamp = data.timestamp;
+
+        if (data.inquiries && data.inquiries.length > 0) {
+          data.inquiries.forEach(inq => {
+            if (!knownInquiryIds.has(inq._id)) {
+              knownInquiryIds.add(inq._id);
+              playNotificationChime();
+              showInquiryToast(inq);
+            }
+          });
+
+          // Update header notification badge count
+          const badge = document.getElementById('notify-badge');
+          if (badge) {
+            badge.textContent = data.inquiries.length;
+            badge.style.display = 'inline-block';
+          }
+        }
+      })
+      .catch(err => console.log('Poll notification error:', err));
+  }
+
+  // Update inquiry status by Person 1 or Person 2
   function updateInquiryStatus(selectEl, id, person = 'p1') {
     const newStatus = selectEl.value;
     selectEl.style.opacity = '0.5';
@@ -22,6 +144,17 @@
         selectEl.className = 'admin-select status-pill ' + newStatus.toLowerCase();
         selectEl.style.outline = '2px solid #10B981';
         setTimeout(() => { selectEl.style.outline = 'none'; }, 800);
+
+        // Update overall confirmation badge if either person confirms
+        if (data.overallStatus) {
+          const overallEl = document.getElementById('overall-status-' + id);
+          if (overallEl) {
+            overallEl.textContent = data.overallStatus;
+            overallEl.className = 'status-pill ' + data.overallStatus.toLowerCase();
+            overallEl.style.outline = '2px solid #10B981';
+            setTimeout(() => { overallEl.style.outline = 'none'; }, 1000);
+          }
+        }
       } else {
         alert(data.message || 'Failed to update status.');
       }
@@ -33,6 +166,7 @@
     });
   }
 
+  // Update assigned staff member
   function updateInquiryAssignee(selectEl, id) {
     const newPerson = selectEl.value;
     selectEl.style.opacity = '0.5';
@@ -61,6 +195,28 @@
       alert('Error updating assigned person.');
     });
   }
+
+  // Initialize live alerts on user interaction
+  document.addEventListener('DOMContentLoaded', () => {
+    const notifyBtn = document.getElementById('admin-notify-btn');
+    if (notifyBtn) {
+      notifyBtn.addEventListener('click', () => {
+        requestDesktopNotifyPermission();
+        playNotificationChime();
+        soundEnabled = !soundEnabled;
+        notifyBtn.style.color = soundEnabled ? '#10B981' : '#94A3B8';
+        alert(soundEnabled ? 'Live Audio Alerts Enabled! Chime will play when new bookings arrive.' : 'Live Audio Alerts Muted.');
+      });
+    }
+
+    // Request desktop permission on first click anywhere in admin
+    document.body.addEventListener('click', () => {
+      requestDesktopNotifyPermission();
+    }, { once: true });
+
+    // Start background poll every 5 seconds
+    setInterval(pollInquiries, 5000);
+  });
 </script>
 </body>
 </html>

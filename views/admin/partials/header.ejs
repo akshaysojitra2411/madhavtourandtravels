@@ -80,7 +80,17 @@
         <h1 class="page-title"><%= title.split('|')[0].trim() %></h1>
         <p class="page-subtitle">Madhav Tour &amp; Travels &bull; Real-Time Database Management Console</p>
       </div>
-      <div class="admin-top-actions">
+      <div class="admin-top-actions" style="display: flex; align-items: center; gap: 10px;">
+        <!-- Live Notifications Button -->
+        <button type="button" id="admin-notify-btn" class="admin-btn admin-btn-outline" style="position: relative;" title="Live Inquiries Audio &amp; Alert Notifications">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notify-badge" style="display: none; position: absolute; top: -6px; right: -6px; background: #EF4444; color: #FFFFFF; font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);">0</span>
+          <span>Live Alerts</span>
+        </button>
+
         <a href="/" target="_blank" class="admin-btn admin-btn-outline">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
           View Live Website

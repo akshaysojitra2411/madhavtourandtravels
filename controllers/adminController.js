@@ -146,32 +146,93 @@ exports.renderInquiries = async (req, res) => {
   }
 };
 
-// Update Inquiry Status (Supports Person 1 and Person 2 status changes)
+// Update Inquiry Status (Person 1 or Person 2 confirmation marks booking as Confirmed)
 exports.updateInquiryStatus = async (req, res) => {
   try {
     const { id } = req.params;
     const { status, person } = req.body;
-    const updateData = { updated_at: new Date() };
-
-    if (person === "p1" || person === "person1") {
-      updateData.status_person1 = status;
-      updateData.status = status;
-    } else if (person === "p2" || person === "person2") {
-      updateData.status_person2 = status;
-    } else {
-      updateData.status = status;
-      updateData.status_person1 = status;
+    const currentInquiry = await Inquiry.findById(id);
+    if (!currentInquiry) {
+      return res.status(404).json({ success: false, message: "Inquiry not found." });
     }
 
-    await Inquiry.findByIdAndUpdate(id, updateData);
+    let newP1 = currentInquiry.status_person1 || currentInquiry.status || "Pending";
+    let newP2 = currentInquiry.status_person2 || "Pending";
+
+    if (person === "p1" || person === "person1") {
+      newP1 = status;
+    } else if (person === "p2" || person === "person2") {
+      newP2 = status;
+    } else {
+      newP1 = status;
+      newP2 = status;
+    }
+
+    // If either Person 1 or Person 2 confirms, overall booking status becomes Confirmed
+    let overallStatus = "Pending";
+    if (newP1 === "Confirmed" || newP2 === "Confirmed") {
+      overallStatus = "Confirmed";
+    } else if (newP1 === "Completed" && newP2 === "Completed") {
+      overallStatus = "Completed";
+    } else if (newP1 === "Completed" || newP2 === "Completed") {
+      overallStatus = "Completed";
+    } else if (newP1 === "Cancelled" && newP2 === "Cancelled") {
+      overallStatus = "Cancelled";
+    } else if (newP1 === "Cancelled" || newP2 === "Cancelled") {
+      overallStatus = "Pending";
+    }
+
+    const updated = await Inquiry.findByIdAndUpdate(
+      id,
+      {
+        status_person1: newP1,
+        status_person2: newP2,
+        status: overallStatus,
+        updated_at: new Date()
+      },
+      { new: true }
+    );
 
     if (req.xhr || (req.headers.accept && req.headers.accept.indexOf("json") > -1)) {
-      return res.json({ success: true, message: "Status updated successfully!" });
+      return res.json({
+        success: true,
+        message: "Status updated successfully!",
+        overallStatus: updated.status,
+        status_person1: updated.status_person1,
+        status_person2: updated.status_person2
+      });
     }
     res.redirect("/admin/inquiries");
   } catch (err) {
     console.error("Update status error:", err);
     res.status(500).json({ success: false, message: "Failed to update status." });
+  }
+};
+
+// Poll for real-time booking notifications
+exports.pollNotifications = async (req, res) => {
+  try {
+    const sinceTimestamp = req.query.since ? Number(req.query.since) : (Date.now() - 10000);
+    const sinceDate = new Date(sinceTimestamp);
+
+    const newInquiries = await Inquiry.find({
+      created_at: { $gt: sinceDate }
+    }).sort({ created_at: -1 });
+
+    const pendingCount = await Inquiry.countDocuments({ status: "Pending" });
+    const confirmedCount = await Inquiry.countDocuments({ status: "Confirmed" });
+
+    res.json({
+      success: true,
+      timestamp: Date.now(),
+      newCount: newInquiries.length,
+      inquiries: newInquiries,
+      pendingCount,
+      confirmedCount
+    });
+  } catch (err) {
+    console.error("Notification polling error:", err);
+    res.status(500).json({ success: false, error: err.message });
   }
 };
 
