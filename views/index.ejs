@@ -599,51 +599,64 @@
   </section>
 
   <!-- ============================================================
-       SECTION 6: VERIFIED CUSTOMER REVIEWS
+       SECTION 6: VERIFIED CUSTOMER REVIEWS (Compact Auto-Slider)
        ============================================================ -->
-  <section class="section-padding section-bg-light" id="reviews">
+  <section class="reviews-compact-section" id="reviews">
     <div class="container">
-      <div class="section-header">
+      <div class="reviews-compact-header">
         <span class="section-pill">TRAVELER TESTIMONIALS</span>
-        <h2 class="section-title">Verified Customer Experiences</h2>
-        <p class="section-subtitle">
-          Over 2,400+ authentic reviews with 4.9/5 stars across Google, TripAdvisor, and corporate travel desks.
+        <h2 class="reviews-compact-title">Verified Customer Experiences</h2>
+        <p class="reviews-compact-sub">
+          2,400+ authentic reviews with 4.9/5 stars across Google &amp; corporate travel desks.
         </p>
       </div>
 
-      <div class="reviews-slider-wrap">
-        <% reviews.forEach((rev, idx) => { %>
-          <article class="review-card" style="<%= idx === 0 ? 'display: block;' : 'display: none;' %>" data-review-index="<%= idx %>">
-            <div class="review-stars">
-              <% for(let s=0; s<rev.rating; s++) { %>
-                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <% } %>
-            </div>
+      <div class="reviews-compact-container">
+        <!-- Compact Viewport with Smooth Sliding Track -->
+        <div class="reviews-compact-viewport">
+          <div class="reviews-compact-track" id="reviews-track">
+            <% reviews.forEach((rev, idx) => { %>
+              <article class="compact-review-card" data-review-index="<%= idx %>">
+                <div class="review-card-top">
+                  <div class="review-stars-row">
+                    <% for(let s=0; s<rev.rating; s++) { %>
+                      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    <% } %>
+                  </div>
+                  <span class="review-verified-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Verified Trip
+                  </span>
+                </div>
 
-            <p class="review-quote">&ldquo;<%= rev.review %>&rdquo;</p>
+                <p class="compact-review-quote">&ldquo;<%= rev.review %>&rdquo;</p>
 
-            <div class="review-author-wrap">
-              <div class="author-avatar"><%= rev.avatar %></div>
-              <div>
-                <div class="author-name"><%= rev.name %></div>
-                <div class="author-route"><%= rev.route %> &bull; <%= rev.carBooked %> &bull; <%= rev.date %></div>
-              </div>
-            </div>
-          </article>
-        <% }) %>
-
-        <!-- Carousel Navigation Controls -->
-        <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 28px;">
-          <button type="button" class="btn btn-outline-dark btn-sm carousel-prev-btn" aria-label="Previous review">
-            &larr; Previous
-          </button>
-          <div class="carousel-dots" style="display: flex; gap: 8px;">
-            <% reviews.forEach((_, idx) => { %>
-              <span class="carousel-dot" data-index="<%= idx %>" style="width: 10px; height: 10px; border-radius: 50%; background: <%= idx === 0 ? '#DC2626' : '#CBD5E1' %>; cursor: pointer; display: inline-block;"></span>
+                <div class="compact-author-wrap">
+                  <div class="compact-author-avatar"><%= rev.avatar %></div>
+                  <div class="compact-author-info">
+                    <div class="compact-author-name"><%= rev.name %></div>
+                    <div class="compact-author-meta"><%= rev.route %> &bull; <%= rev.carBooked %> &bull; <%= rev.date %></div>
+                  </div>
+                </div>
+              </article>
             <% }) %>
           </div>
-          <button type="button" class="btn btn-outline-dark btn-sm carousel-next-btn" aria-label="Next review">
-            Next &rarr;
+        </div>
+
+        <!-- Carousel Navigation Controls & Expanding Pill Dots -->
+        <div class="reviews-compact-controls">
+          <button type="button" class="btn-compact-arrow carousel-prev-btn" aria-label="Previous review">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+
+          <div class="reviews-pill-dots">
+            <% reviews.forEach((_, idx) => { %>
+              <button type="button" class="carousel-dot <%= idx === 0 ? 'active' : '' %>" data-index="<%= idx %>" aria-label="Go to review slide <%= idx + 1 %>"></button>
+            <% }) %>
+          </div>
+
+          <button type="button" class="btn-compact-arrow carousel-next-btn" aria-label="Next review">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
       </div>

@@ -689,33 +689,141 @@ function initFareCalculatorSlider() {
 }
 
 function initReviewsCarousel() {
-  const cards = document.querySelectorAll(".review-card");
+  const track = document.getElementById("reviews-track");
+  const cards = document.querySelectorAll(".compact-review-card");
   const prevBtn = document.querySelector(".carousel-prev-btn");
   const nextBtn = document.querySelector(".carousel-next-btn");
-  const dots = document.querySelectorAll(".carousel-dot");
+  const dots = document.querySelectorAll(".reviews-pill-dots .carousel-dot");
+  const container = document.querySelector(".reviews-compact-container");
+
+  // Fallback for legacy review-card if ever used
+  if (!track) {
+    const legacyCards = document.querySelectorAll(".review-card");
+    if (!legacyCards.length) return;
+    let curr = 0;
+    setInterval(() => {
+      legacyCards.forEach(c => c.style.display = "none");
+      curr = (curr + 1) % legacyCards.length;
+      legacyCards[curr].style.display = "block";
+    }, 4000);
+    return;
+  }
+
   if (cards.length === 0) return;
 
   let currentIndex = 0;
-  let timer = null;
+  let autoSlideTimer = null;
+  const AUTO_INTERVAL = 3600; // Auto slide every 3.6 seconds
+  let isPaused = false;
 
-  const show = (idx) => {
-    cards.forEach(c => c.classList.remove("active"));
-    dots.forEach(d => d.classList.remove("active"));
+  const showSlide = (idx) => {
     currentIndex = (idx + cards.length) % cards.length;
-    cards[currentIndex].classList.add("active");
-    if (dots[currentIndex]) dots[currentIndex].classList.add("active");
+    // Hardware accelerated smooth slide
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    // Update active dot with expanding pill animation
+    dots.forEach((dot, i) => {
+      if (i === currentIndex) {
+        dot.classList.add("active");
+      } else {
+        dot.classList.remove("active");
+      }
+    });
   };
 
-  const next = () => show(currentIndex + 1);
-  const prev = () => show(currentIndex - 1);
+  const nextSlide = () => showSlide(currentIndex + 1);
+  const prevSlide = () => showSlide(currentIndex - 1);
 
-  if (nextBtn) nextBtn.onclick = () => { next(); reset(); };
-  if (prevBtn) prevBtn.onclick = () => { prev(); reset(); };
-  dots.forEach((dot, i) => dot.onclick = () => { show(i); reset(); });
+  const startAutoSlide = () => {
+    stopAutoSlide();
+    autoSlideTimer = setInterval(() => {
+      if (!isPaused) {
+        nextSlide();
+      }
+    }, AUTO_INTERVAL);
+  };
 
-  const start = () => { timer = setInterval(next, 6000); };
-  const reset = () => { clearInterval(timer); start(); };
-  start();
+  const stopAutoSlide = () => {
+    if (autoSlideTimer) {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  };
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      startAutoSlide();
+    });
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      startAutoSlide();
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener("click", () => {
+      showSlide(idx);
+      startAutoSlide();
+    });
+  });
+
+  // Pause auto-sliding on hover so user can read peacefully
+  if (container) {
+    container.addEventListener("mouseenter", () => {
+      isPaused = true;
+    });
+    container.addEventListener("mouseleave", () => {
+      isPaused = false;
+    });
+
+    // Touch swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+    container.addEventListener("touchstart", (e) => {
+      isPaused = true;
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchStartX = e.changedTouches[0].screenX;
+      }
+    }, { passive: true });
+
+    container.addEventListener("touchend", (e) => {
+      isPaused = false;
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (diff > 40) {
+          nextSlide();
+          startAutoSlide();
+        } else if (diff < -40) {
+          prevSlide();
+          startAutoSlide();
+        }
+      }
+    }, { passive: true });
+  }
+
+  // Keyboard navigation when user is near the section
+  document.addEventListener("keydown", (e) => {
+    const rect = track.getBoundingClientRect();
+    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+    if (isVisible) {
+      if (e.key === "ArrowLeft") {
+        prevSlide();
+        startAutoSlide();
+      } else if (e.key === "ArrowRight") {
+        nextSlide();
+        startAutoSlide();
+      }
+    }
+  });
+
+  // Start initial auto slide
+  showSlide(0);
+  startAutoSlide();
 }
 
 function initAnimatedCounters() {
