@@ -65,6 +65,12 @@
         </div>
       </div>
 
+      <div class="admin-form-group">
+        <label class="admin-label">Doorstep Dispatch Cancellation Fee (₹)</label>
+        <input type="number" name="doorstep_cancellation_fee" class="admin-input" value="<%= settings.doorstep_cancellation_fee || '500' %>" placeholder="500">
+        <div style="font-size: 0.76rem; color: var(--admin-text-muted); margin-top: 4px;">Applied when cab reaches doorstep for pickup and trip is cancelled.</div>
+      </div>
+
       <button type="submit" class="admin-btn admin-btn-primary" style="margin-top: 10px;">
         Save Contact Settings
       </button>

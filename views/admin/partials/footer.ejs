@@ -154,6 +154,18 @@
             overallEl.style.outline = '2px solid #10B981';
             setTimeout(() => { overallEl.style.outline = 'none'; }, 1000);
           }
+
+          const feeEl = document.getElementById('cancellation-fee-' + id);
+          if (feeEl) {
+            if (data.overallStatus === 'Cancelled') {
+              feeEl.style.display = 'block';
+              if (data.cancellation_charge) {
+                feeEl.textContent = 'Doorstep Fee: ₹' + data.cancellation_charge.toLocaleString('en-IN') + ' ✏️';
+              }
+            } else {
+              feeEl.style.display = 'none';
+            }
+          }
         }
       } else {
         alert(data.message || 'Failed to update status.');
@@ -164,6 +176,33 @@
       console.error(err);
       alert('Error updating status.');
     });
+  }
+
+  // Prompt admin to adjust or record cancellation charge
+  function promptCancellationFee(id, currentFee) {
+    const input = prompt('Enter Doorstep Cancellation Charge for this trip (₹):', currentFee || 500);
+    if (input === null) return;
+    const charge = Number(input.replace(/\D/g, '')) || 0;
+
+    fetch('/admin/inquiries/' + id + '/cancellation-charge', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ cancellation_charge: charge })
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.success) {
+        const feeEl = document.getElementById('cancellation-fee-' + id);
+        if (feeEl) {
+          feeEl.textContent = 'Doorstep Fee: ₹' + data.cancellation_charge.toLocaleString('en-IN') + ' ✏️';
+          feeEl.style.display = 'block';
+        }
+      }
+    })
+    .catch(err => console.log('Update fee error:', err));
   }
 
   // Update assigned staff member

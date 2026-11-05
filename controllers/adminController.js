@@ -182,16 +182,21 @@ exports.updateInquiryStatus = async (req, res) => {
       overallStatus = "Pending";
     }
 
-    const updated = await Inquiry.findByIdAndUpdate(
-      id,
-      {
-        status_person1: newP1,
-        status_person2: newP2,
-        status: overallStatus,
-        updated_at: new Date()
-      },
-      { new: true }
-    );
+    const updateFields = {
+      status_person1: newP1,
+      status_person2: newP2,
+      status: overallStatus,
+      updated_at: new Date()
+    };
+
+    if (req.body.cancellation_charge !== undefined) {
+      updateFields.cancellation_charge = Number(req.body.cancellation_charge) || 0;
+    } else if (overallStatus === "Cancelled" && (!currentInquiry.cancellation_charge || currentInquiry.cancellation_charge === 0)) {
+      const defaultSetting = await Setting.findOne({ key: "doorstep_cancellation_fee" });
+      updateFields.cancellation_charge = defaultSetting ? (Number(defaultSetting.value) || 500) : 500;
+    }
+
+    const updated = await Inquiry.findByIdAndUpdate(id, updateFields, { new: true });
 
     if (req.xhr || (req.headers.accept && req.headers.accept.indexOf("json") > -1)) {
       return res.json({
@@ -199,13 +204,35 @@ exports.updateInquiryStatus = async (req, res) => {
         message: "Status updated successfully!",
         overallStatus: updated.status,
         status_person1: updated.status_person1,
-        status_person2: updated.status_person2
+        status_person2: updated.status_person2,
+        cancellation_charge: updated.cancellation_charge
       });
     }
     res.redirect("/admin/inquiries");
   } catch (err) {
     console.error("Update status error:", err);
     res.status(500).json({ success: false, message: "Failed to update status." });
+  }
+};
+
+// Update Cancellation Charge
+exports.updateCancellationCharge = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { cancellation_charge } = req.body;
+    const charge = Number(cancellation_charge) || 0;
+    const updated = await Inquiry.findByIdAndUpdate(
+      id,
+      { cancellation_charge: charge, updated_at: new Date() },
+      { new: true }
+    );
+    if (req.xhr || (req.headers.accept && req.headers.accept.indexOf("json") > -1)) {
+      return res.json({ success: true, cancellation_charge: updated.cancellation_charge });
+    }
+    res.redirect("/admin/inquiries");
+  } catch (err) {
+    console.error("Update cancellation charge error:", err);
+    res.status(500).json({ success: false, message: "Failed to update cancellation charge." });
   }
 };
 
@@ -495,7 +522,7 @@ exports.renderSettings = async (req, res) => {
 // Update Settings
 exports.updateSettings = async (req, res) => {
   try {
-    const keys = ["company_name", "phone", "secondary_phone", "whatsapp", "email", "address", "tagline", "staff_person_1", "staff_person_2"];
+    const keys = ["company_name", "phone", "secondary_phone", "whatsapp", "email", "address", "tagline", "staff_person_1", "staff_person_2", "doorstep_cancellation_fee"];
     for (const k of keys) {
       if (req.body[k] !== undefined) {
         await Setting.findOneAndUpdate(

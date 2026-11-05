@@ -68,7 +68,8 @@ async function seedInitialData() {
       { key: "address", value: "Madhav Tour & Travels, Ring Road, Surat, Gujarat - 395002" },
       { key: "working_hours", value: "24 Hours / 7 Days a Week (365 Days)" },
       { key: "staff_person_1", value: "Person 1" },
-      { key: "staff_person_2", value: "Person 2" }
+      { key: "staff_person_2", value: "Person 2" },
+      { key: "doorstep_cancellation_fee", value: "500" }
     ];
 
     for (const setting of defaultSettings) {
