@@ -31,6 +31,16 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Database connection middleware for serverless requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+  } catch (err) {
+    // Continue with request
+  }
+  next();
+});
+
 // Session Management for Client Admin
 app.use(session({
   secret: process.env.SESSION_SECRET || "madhav-tour-travels-secret-2026-key",
@@ -88,13 +98,17 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`\n======================================================`);
-  console.log(`  🚗 MADHAV TOUR & TRAVELS SERVER ONLINE`);
-  console.log(`  🌐 Public Website:  http://localhost:${PORT}`);
-  console.log(`  🔐 Admin Dashboard: http://localhost:${PORT}/admin`);
-  console.log(`  🔑 Default Login:   admin / madhav@2026`);
-  console.log(`======================================================\n`);
-});
+// Start server locally or export for Vercel Serverless
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n======================================================`);
+    console.log(`  🚗 MADHAV TOUR & TRAVELS SERVER ONLINE`);
+    console.log(`  🌐 Public Website:  http://localhost:${PORT}`);
+    console.log(`  🔐 Admin Dashboard: http://localhost:${PORT}/admin`);
+    console.log(`  🔑 Default Login:   admin / madhav@2026`);
+    console.log(`======================================================\n`);
+  });
+}
+
+module.exports = app;
 

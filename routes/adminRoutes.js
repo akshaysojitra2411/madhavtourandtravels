@@ -6,24 +6,38 @@ const multer = require("multer");
 const adminController = require("../controllers/adminController");
 const { requireAdmin } = require("../middleware/authMiddleware");
 
-// Ensure vehicle uploads directory exists
+// Ensure vehicle uploads directory exists safely
 const carUploadDir = path.join(__dirname, "../public/images/cars");
-if (!fs.existsSync(carUploadDir)) {
-  fs.mkdirSync(carUploadDir, { recursive: true });
-}
+let carStorage;
 
-// Multer storage engine for vehicle photos
-const carStorage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, carUploadDir);
-  },
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const rawName = (req.body.id || req.body.name || "vehicle").toLowerCase();
-    const cleanSlug = rawName.replace(/[^a-z0-9]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
-    cb(null, `${cleanSlug || "car"}-${Date.now()}${ext}`);
+try {
+  if (!fs.existsSync(carUploadDir)) {
+    fs.mkdirSync(carUploadDir, { recursive: true });
   }
-});
+  carStorage = multer.diskStorage({
+    destination: (req, file, cb) => {
+      cb(null, carUploadDir);
+    },
+    filename: (req, file, cb) => {
+      const ext = path.extname(file.originalname).toLowerCase();
+      const rawName = (req.body.id || req.body.name || "vehicle").toLowerCase();
+      const cleanSlug = rawName.replace(/[^a-z0-9]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+      cb(null, `${cleanSlug || "car"}-${Date.now()}${ext}`);
+    }
+  });
+} catch (e) {
+  // Read-only filesystem fallback for Vercel serverless
+  const tmpDir = "/tmp";
+  carStorage = multer.diskStorage({
+    destination: (req, file, cb) => {
+      cb(null, tmpDir);
+    },
+    filename: (req, file, cb) => {
+      const ext = path.extname(file.originalname).toLowerCase();
+      cb(null, `car-${Date.now()}${ext}`);
+    }
+  });
+}
 
 // Multer file upload instance with 5MB size limit
 const uploadCar = multer({

@@ -22,13 +22,18 @@ const Setting = require("./Setting");
 const fleetData = require("../data/fleetData");
 const packagesData = require("../data/packagesData");
 
-let MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/madhav_tour_travels";
+const DEFAULT_ATLAS_URI = "mongodb+srv://madhavtourandtravel1_db_user:08St0gVuNssbLa7q@madhavtourandtravel.clgwuza.mongodb.net/madhav_tour_travels?retryWrites=true&w=majority";
+let MONGODB_URI = process.env.MONGODB_URI || DEFAULT_ATLAS_URI;
 if (MONGODB_URI.includes("<") && MONGODB_URI.includes(">")) {
   console.log("Notice: MONGODB_URI in .env contains a placeholder (<YOUR_PASSWORD>). Using local MongoDB until password is set.");
   MONGODB_URI = "mongodb://127.0.0.1:27017/madhav_tour_travels";
 }
 
 async function connectDB() {
+  // Reuse existing database connection in serverless environments
+  if (mongoose.connection.readyState === 1 || mongoose.connection.readyState === 2) {
+    return;
+  }
   try {
     await mongoose.connect(MONGODB_URI, {
       serverSelectionTimeoutMS: 5000,
