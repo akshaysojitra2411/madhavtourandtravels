@@ -88,16 +88,20 @@ async function getLiveCompanyInfo() {
     const settingsRows = await Setting.find({});
     const info = { ...defaultCompany };
     settingsRows.forEach(r => {
-      if (r.key === "company_name") info.name = r.value;
-      if (r.key === "phone") {
+      if (r.key === "company_name" && r.value) info.name = r.value;
+      if (r.key === "phone" && r.value && !r.value.includes("98765")) {
         info.phone = r.value;
         info.phoneRaw = r.value.replace(/\D/g, "");
       }
-      if (r.key === "secondary_phone") info.secondaryPhone = r.value;
-      if (r.key === "whatsapp") info.whatsapp = r.value.replace(/\D/g, "");
-      if (r.key === "email") info.email = r.value;
-      if (r.key === "address") info.address = r.value;
-      if (r.key === "tagline") info.tagline = r.value;
+      if (r.key === "secondary_phone" && r.value && !r.value.includes("98111")) {
+        info.secondaryPhone = r.value;
+      }
+      if (r.key === "whatsapp" && r.value && !r.value.includes("98765")) {
+        info.whatsapp = r.value.replace(/\D/g, "");
+      }
+      if (r.key === "email" && r.value) info.email = r.value;
+      if (r.key === "address" && r.value) info.address = r.value;
+      if (r.key === "tagline" && r.value) info.tagline = r.value;
     });
     return info;
   } catch (e) {

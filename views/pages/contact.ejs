@@ -68,12 +68,15 @@
                 <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px;">Preferred Vehicle</label>
                 <select id="contact-car" name="carType" style="width: 100%; padding: 12px 14px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 0.95rem; font-family: inherit; background: #FFFFFF;">
                   <option value="Any Available Vehicle">Any Available Cab</option>
-                  <option value="Mercedes CLA 200D (VIP Luxury)">Mercedes CLA 200D (VIP Luxury)</option>
-                  <option value="Maruti Dzire (Sedan)">Maruti Dzire (Sedan)</option>
-                  <option value="Maruti Ertiga (MUV)">Maruti Ertiga (MUV 6+1)</option>
-                  <option value="Toyota Innova Crysta (Luxury SUV)">Toyota Innova Crysta (Luxury SUV)</option>
-                  <option value="Toyota Innova Hycross">Toyota Innova Hycross (Hybrid)</option>
-                  <option value="Tempo Traveller (12-26 Seater)">Tempo Traveller (12-26 Seater)</option>
+                  <option value="Maruti Suzuki Swift Dzire">Maruti Suzuki Swift Dzire (Sedan)</option>
+                  <option value="Hyundai Aura">Hyundai Aura (Sedan)</option>
+                  <option value="Maruti Suzuki Ertiga">Maruti Suzuki Ertiga (MUV)</option>
+                  <option value="Kia Carens">Kia Carens (MUV)</option>
+                  <option value="Toyota Innova Crysta">Toyota Innova Crysta (SUV)</option>
+                  <option value="Kia Carnival">Kia Carnival (Luxury MUV)</option>
+                  <option value="Tata Winger Maxi Van">Tata Winger Maxi Van</option>
+                  <option value="Force Tempo Traveller">Force Tempo Traveller (17 Seater)</option>
+                  <option value="Force Urbania">Force Urbania (Luxury Coach)</option>
                 </select>
               </div>
             </div>
@@ -120,13 +123,17 @@
               </div>
               <div>
                 <div style="font-size: 0.8rem; font-weight: 700; color: #64748B; text-transform: uppercase;">24/7 CALL HELPLINE</div>
-                <div style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 4px 0 2px 0;">
+                <div style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 4px 0 2px 0; display: flex; flex-direction: column; gap: 4px;">
                   <a href="tel:<%= company.phoneRaw %>"><%= company.phone %></a>
+                  <% if (company.secondaryPhone) { %>
+                    <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>"><%= company.secondaryPhone %></a>
+                  <% } %>
                 </div>
-                <div style="font-size: 0.85rem; color: #64748B; margin-top: 4px;">VIP Desk: <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>" style="color: #0A0F1D; font-weight: 700;"><%= company.secondaryPhone %></a></div>
                 <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
                   <a href="tel:<%= company.phoneRaw %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #0A0F1D; color: #FFFFFF; border-radius: var(--radius-pill);">Call Line 1</a>
-                  <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #FFB703; color: #0A0F1D; font-weight: 700; border-radius: var(--radius-pill);">Call Line 2</a>
+                  <% if (company.secondaryPhone) { %>
+                    <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #FFB703; color: #0A0F1D; font-weight: 700; border-radius: var(--radius-pill);">Call Line 2</a>
+                  <% } %>
                 </div>
               </div>
             </div>
