@@ -126,13 +126,13 @@
                 <div style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 4px 0 2px 0; display: flex; flex-direction: column; gap: 4px;">
                   <a href="tel:<%= company.phoneRaw %>"><%= company.phone %></a>
                   <% if (company.secondaryPhone) { %>
-                    <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>"><%= company.secondaryPhone %></a>
+                    <a href="tel:<%= company.secondaryPhoneRaw || '+917600030050' %>"><%= company.secondaryPhone %></a>
                   <% } %>
                 </div>
                 <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
                   <a href="tel:<%= company.phoneRaw %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #0A0F1D; color: #FFFFFF; border-radius: var(--radius-pill);">Call <%= company.phone %></a>
                   <% if (company.secondaryPhone) { %>
-                    <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #FFB703; color: #0A0F1D; font-weight: 700; border-radius: var(--radius-pill);">Call <%= company.secondaryPhone %></a>
+                    <a href="tel:<%= company.secondaryPhoneRaw || '+917600030050' %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #FFB703; color: #0A0F1D; font-weight: 700; border-radius: var(--radius-pill);">Call <%= company.secondaryPhone %></a>
                   <% } %>
                 </div>
               </div>

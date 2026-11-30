@@ -68,7 +68,7 @@
               <td>
                 <div style="font-weight: 700; color: #FFFFFF; font-size: 0.95rem;"><%= inq.name %></div>
                 <div style="font-size: 0.85rem; color: var(--admin-text-muted);">
-                  <a href="tel:<%= inq.phone %>" style="color: inherit; text-decoration: none;">📞 <%= inq.phone %></a>
+                  <a href="tel:+91<%= inq.phone.replace(/\D/g, '').slice(-10) %>" style="color: inherit; text-decoration: none;">📞 <%= inq.phone %></a>
                 </div>
                 <% if (inq.email) { %>
                   <div style="font-size: 0.75rem; color: var(--admin-text-muted);"><%= inq.email %></div>
@@ -138,7 +138,7 @@
               <td>
                 <div style="display: flex; gap: 6px; align-items: center;">
                   <!-- WhatsApp Customer Action -->
-                  <a href="https://wa.me/91<%= inq.phone.replace(/\D/g, '') %>?text=<%= encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + '] for ' + inq.pickup + ' to ' + inq.drop_location + ' on ' + inq.travel_date + ' with ' + inq.car_type + (inq.estimated_fare ? ' (Estimated Fare: ₹' + inq.estimated_fare.toLocaleString('en-IN') + ')' : '') + '. We are pleased to confirm car availability. Please let us know if you have any questions!') %>" 
+                  <a href="https://wa.me/91<%= inq.phone.replace(/\D/g, '').slice(-10) %>?text=<%= encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + '] for ' + inq.pickup + ' to ' + inq.drop_location + ' on ' + inq.travel_date + ' with ' + inq.car_type + (inq.estimated_fare ? ' (Estimated Fare: ₹' + inq.estimated_fare.toLocaleString('en-IN') + ')' : '') + '. We are pleased to confirm car availability. Please let us know if you have any questions!') %>" 
                      target="_blank" 
                      class="admin-btn admin-btn-wa admin-btn-sm" 
                      title="Chat with Customer on WhatsApp">
@@ -146,7 +146,7 @@
                   </a>
 
                   <!-- Call Action -->
-                  <a href="tel:<%= inq.phone %>" class="admin-btn admin-btn-outline admin-btn-sm" title="Call">
+                  <a href="tel:+91<%= inq.phone.replace(/\D/g, '').slice(-10) %>" class="admin-btn admin-btn-outline admin-btn-sm" title="Call">
                     Call
                   </a>
 

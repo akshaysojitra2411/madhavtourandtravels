@@ -166,14 +166,14 @@
               <td>
                 <div style="display: flex; gap: 6px;">
                   <!-- WhatsApp Customer Reply Button -->
-                  <a href="https://wa.me/91<%= inq.phone.replace(/\D/g, '') %>?text=<%= encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + '] for ' + inq.pickup + ' to ' + inq.drop_location + ' on ' + inq.travel_date + ' with ' + inq.car_type + (inq.estimated_fare ? ' (Estimated Fare: ₹' + inq.estimated_fare.toLocaleString('en-IN') + ')' : '') + '. We are pleased to confirm car availability. Please let us know if you have any questions!') %>" 
+                  <a href="https://wa.me/91<%= inq.phone.replace(/\D/g, '').slice(-10) %>?text=<%= encodeURIComponent('Hello ' + inq.name + ', Greetings from Madhav Tour & Travels. Regarding your booking request [' + inq.reference + '] for ' + inq.pickup + ' to ' + inq.drop_location + ' on ' + inq.travel_date + ' with ' + inq.car_type + (inq.estimated_fare ? ' (Estimated Fare: ₹' + inq.estimated_fare.toLocaleString('en-IN') + ')' : '') + '. We are pleased to confirm car availability. Please let us know if you have any questions!') %>" 
                      target="_blank" 
                      class="admin-btn admin-btn-wa admin-btn-sm" 
                      title="Chat with Customer on WhatsApp">
                     WhatsApp
                   </a>
                   <!-- Direct Call Button -->
-                  <a href="tel:<%= inq.phone %>" class="admin-btn admin-btn-outline admin-btn-sm" title="Call Customer">
+                  <a href="tel:+91<%= inq.phone.replace(/\D/g, '').slice(-10) %>" class="admin-btn admin-btn-outline admin-btn-sm" title="Call Customer">
                     Call
                   </a>
                 </div>

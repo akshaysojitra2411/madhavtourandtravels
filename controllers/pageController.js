@@ -15,7 +15,8 @@ const defaultCompany = {
   tagline: "Experience the Journey, Enjoy the Destination",
   phone: "+91 76000 30010",
   secondaryPhone: "+91 76000 30050",
-  phoneRaw: "917600030010",
+  phoneRaw: "+917600030010",
+  secondaryPhoneRaw: "+917600030050",
   whatsapp: "917600030010",
   email: "booking@madhavtourtravels.com",
   address: "Madhav Tour & Travels, Ring Road, Surat, Gujarat - 395002",
@@ -96,7 +97,11 @@ async function getLiveCompanyInfo() {
           val = "+91 " + val.replace(/^\+?91\s*/, "");
         }
         info.phone = val;
-        info.phoneRaw = r.value.replace(/\D/g, "");
+        let digits = val.replace(/\D/g, "");
+        if (!digits.startsWith("91") && digits.length === 10) {
+          digits = "91" + digits;
+        }
+        info.phoneRaw = "+" + digits;
       }
       if (r.key === "secondary_phone" && r.value && !r.value.includes("98111")) {
         let val = r.value.trim();
@@ -104,6 +109,11 @@ async function getLiveCompanyInfo() {
           val = "+91 " + val.replace(/^\+?91\s*/, "");
         }
         info.secondaryPhone = val;
+        let digits = val.replace(/\D/g, "");
+        if (!digits.startsWith("91") && digits.length === 10) {
+          digits = "91" + digits;
+        }
+        info.secondaryPhoneRaw = "+" + digits;
       }
       if (r.key === "whatsapp" && r.value && !r.value.includes("98765")) {
         info.whatsapp = r.value.replace(/\D/g, "");

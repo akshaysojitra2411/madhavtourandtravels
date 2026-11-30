@@ -128,7 +128,7 @@
               <div style="display: flex; flex-direction: column; gap: 4px;">
                 <a href="tel:<%= company.phoneRaw %>" class="footer-contact-link"><%= company.phone %></a>
                 <% if (company.secondaryPhone) { %>
-                  <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>" class="footer-contact-link"><%= company.secondaryPhone %></a>
+                  <a href="tel:<%= company.secondaryPhoneRaw || '+917600030050' %>" class="footer-contact-link"><%= company.secondaryPhone %></a>
                 <% } %>
               </div>
               <div class="footer-contact-sub">24/7 Instant Cab Booking &amp; Dispatch</div>
