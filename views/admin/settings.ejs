@@ -105,6 +105,52 @@
       </button>
     </form>
   </div>
+
+  <!-- Right: Telegram Bot Instant Inquiry Notifications -->
+  <div class="admin-card" style="margin-top: 24px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+      <h3 class="card-title" style="margin-bottom: 0; display: flex; align-items: center; gap: 8px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#0088cc"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
+        Telegram Bot Alerts
+      </h3>
+      <span style="background: rgba(0, 136, 204, 0.15); color: #0088cc; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;">100% Free</span>
+    </div>
+    <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 16px;">
+      Receive real-time sound notifications on your phone whenever a customer submits an inquiry on the website.
+    </p>
+
+    <form action="/admin/settings" method="POST" style="margin-bottom: 14px;">
+      <div class="admin-form-group">
+        <label class="admin-label">Telegram Bot Token</label>
+        <input type="text" name="telegram_bot_token" class="admin-input" value="<%= settings.telegram_bot_token || '' %>" placeholder="e.g. 7123456789:AAFlkjhsdf897sdf_kjhsdf">
+        <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-top: 4px;">Get token by sending <code>/newbot</code> to @BotFather on Telegram.</div>
+      </div>
+
+      <div class="admin-form-group">
+        <label class="admin-label">Telegram Chat ID / Channel ID</label>
+        <input type="text" name="telegram_chat_id" class="admin-input" value="<%= settings.telegram_chat_id || '' %>" placeholder="e.g. 987654321 or -100123456789">
+        <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-top: 4px;">Send <code>/start</code> to @userinfobot to see your Chat ID.</div>
+      </div>
+
+      <div class="admin-form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+        <input type="checkbox" id="telegram_enabled" name="telegram_notifications_enabled" value="true" <%= settings.telegram_notifications_enabled !== 'false' ? 'checked' : '' %>>
+        <label for="telegram_enabled" style="font-size: 0.84rem; cursor: pointer; color: var(--admin-text);">Enable Realtime Telegram Inquiry Alerts</label>
+      </div>
+
+      <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%; margin-top: 8px;">
+        Save Telegram Settings
+      </button>
+    </form>
+
+    <!-- Test Notification Form -->
+    <form action="/admin/settings/test-telegram" method="POST">
+      <input type="hidden" name="telegram_bot_token" value="<%= settings.telegram_bot_token || '' %>">
+      <input type="hidden" name="telegram_chat_id" value="<%= settings.telegram_chat_id || '' %>">
+      <button type="submit" class="admin-btn admin-btn-outline" style="width: 100%; border-color: #0088cc; color: #0088cc;">
+        ⚡ Send Test Message to Phone
+      </button>
+    </form>
+  </div>
 </div>
 
 <%- include('partials/footer') %>

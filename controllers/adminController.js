@@ -5,6 +5,7 @@
 
 const { Admin, Inquiry, Car, Package, Setting } = require("../models/db");
 const bcrypt = require("bcryptjs");
+const telegramService = require("../services/telegramService");
 
 // Render Admin Login Page
 exports.renderLogin = (req, res) => {
@@ -538,7 +539,11 @@ exports.renderSettings = async (req, res) => {
 // Update Settings
 exports.updateSettings = async (req, res) => {
   try {
-    const keys = ["company_name", "phone", "secondary_phone", "whatsapp", "email", "address", "tagline", "staff_person_1", "staff_person_2", "doorstep_cancellation_fee"];
+    const keys = [
+      "company_name", "phone", "secondary_phone", "whatsapp", "email", "address", "tagline",
+      "staff_person_1", "staff_person_2", "doorstep_cancellation_fee",
+      "telegram_bot_token", "telegram_chat_id", "telegram_notifications_enabled"
+    ];
     for (const k of keys) {
       if (req.body[k] !== undefined) {
         await Setting.findOneAndUpdate(
@@ -553,6 +558,24 @@ exports.updateSettings = async (req, res) => {
   } catch (err) {
     console.error("Update settings error:", err);
     res.status(500).send("Error updating settings.");
+  }
+};
+
+// Test Telegram Bot Alert
+exports.testTelegramAlert = async (req, res) => {
+  try {
+    const botToken = req.body.telegram_bot_token ? req.body.telegram_bot_token.trim() : "";
+    const chatId = req.body.telegram_chat_id ? req.body.telegram_chat_id.trim() : "";
+    const result = await telegramService.sendTestNotification(botToken, chatId);
+    if (result.success) {
+      req.session.settingsMsg = "Success: Test alert sent to Telegram! Check your phone/app.";
+    } else {
+      req.session.settingsMsg = "Telegram Test Failed: " + (result.reason || "Check your Bot Token and Chat ID.");
+    }
+    res.redirect("/admin/settings");
+  } catch (err) {
+    req.session.settingsMsg = "Error sending Telegram test alert: " + err.message;
+    res.redirect("/admin/settings");
   }
 };
 

@@ -7,6 +7,7 @@ const { Setting, Car, Package, Inquiry } = require("../models/db");
 const reviewsData = require("../data/reviewsData");
 const fleetData = require("../data/fleetData");
 const packagesData = require("../data/packagesData");
+const telegramService = require("../services/telegramService");
 
 // Default fallback company info
 const defaultCompany = {
@@ -698,6 +699,22 @@ exports.submitInquiryApi = async (req, res) => {
       status: "Pending",
       status_person1: "Pending",
       status_person2: "Pending"
+    });
+
+    // Send instant real-time Telegram alert asynchronously
+    telegramService.sendInquiryNotification({
+      reference: inquiryRef,
+      name: name.trim(),
+      phone: cleanPhone,
+      pickup: pickup ? pickup.trim() : "Not specified",
+      drop: drop ? drop.trim() : "Not specified",
+      travelDate: finalDate,
+      carType: carType || "Any Available",
+      tripType: tripType || "Outstation",
+      estimatedFare: fareNumber,
+      message: message ? message.trim() : ""
+    }).catch(err => {
+      console.warn("[Telegram Notification Warning]", err.message);
     });
 
     const company = await getLiveCompanyInfo();
