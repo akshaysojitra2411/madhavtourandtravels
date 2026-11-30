@@ -110,9 +110,13 @@ async function seedInitialData() {
       }
     }
 
-    // 3. Seed Fleet Vehicles
+    // 3. Seed or Synchronize Fleet Vehicles
     const carCount = await Car.countDocuments();
-    if (carCount === 0) {
+    const fleetIds = fleetData.map(f => f.id);
+    const existingCars = await Car.find({ id: { $in: fleetIds } });
+
+    if (carCount !== fleetData.length || existingCars.length !== fleetData.length) {
+      await Car.deleteMany({});
       let order = 1;
       for (const f of fleetData) {
         await Car.create({
@@ -138,7 +142,7 @@ async function seedInitialData() {
           is_available: true
         });
       }
-      console.log(`Seeded ${fleetData.length} fleet vehicles into MongoDB.`);
+      console.log(`Synchronized ${fleetData.length} fleet vehicles into MongoDB.`);
     }
 
     // 4. Seed Tour Packages

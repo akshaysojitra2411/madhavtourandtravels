@@ -524,7 +524,7 @@ exports.estimateFareApi = async (req, res) => {
       pickup = "",
       drop = "",
       tripType = "one-way",
-      carId = "maruti-dzire",
+      carId = req.body.carType || "maruti-dzire",
       routeKey = "",
       customDistance = 0,
       days = 1,

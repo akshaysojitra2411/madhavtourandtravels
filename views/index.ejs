@@ -340,9 +340,9 @@
         </p>
       </div>
 
-      <!-- Top 6 Featured Vehicles Grid -->
+      <!-- Featured Vehicles Grid -->
       <div class="fleet-grid">
-        <% fleet.slice(0, 6).forEach(car => { %>
+        <% fleet.forEach(car => { %>
           <article class="fleet-card" data-category="<%= car.category %>" data-car-id="<%= car.id %>">
             <div class="card-image-wrap">
               <span class="card-tag"><%= car.tag || car.categoryLabel %></span>
