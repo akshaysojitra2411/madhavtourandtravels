@@ -150,6 +150,14 @@ async function seedInitialData() {
       console.log(`Synchronized ${fleetData.length} fleet vehicles into MongoDB.`);
     }
 
+    // Ensure all car image paths in MongoDB use official jpg format
+    for (const f of fleetData) {
+      await Car.updateOne(
+        { id: f.id },
+        { $set: { image: f.image } }
+      );
+    }
+
     // 4. Seed Tour Packages
     const pkgCount = await Package.countDocuments();
     if (pkgCount === 0) {

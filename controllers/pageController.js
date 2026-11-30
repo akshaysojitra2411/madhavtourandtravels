@@ -166,7 +166,7 @@ exports.renderHome = async (req, res) => {
       idealFor: car.ideal_for,
       rating: car.rating,
       imageType: car.image_type,
-      image: car.image || `/images/cars/${car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, "") : "dzire"}.jpg`
+      image: (car.image ? car.image.replace(/\.png$/i, ".jpg") : null) || `/images/cars/${car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, "") : "dzire"}.jpg`
     }));
 
     const packages = packageRows.map(pkg => ({
@@ -227,7 +227,7 @@ exports.renderFleetPage = async (req, res) => {
       idealFor: car.ideal_for,
       rating: car.rating,
       imageType: car.image_type,
-      image: car.image || `/images/cars/${car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, "") : "dzire"}.jpg`
+      image: (car.image ? car.image.replace(/\.png$/i, ".jpg") : null) || `/images/cars/${car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, "") : "dzire"}.jpg`
     }));
 
     res.render("pages/fleet", {
@@ -266,7 +266,7 @@ exports.renderServicesPage = async (req, res) => {
         luggage: car.luggage,
         ac: car.ac_type
       },
-      image: car.image || `/images/cars/${car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, "") : "dzire"}.jpg`
+      image: (car.image ? car.image.replace(/\.png$/i, ".jpg") : null) || `/images/cars/${car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, "") : "dzire"}.jpg`
     }));
 
     const services = [
@@ -450,7 +450,7 @@ exports.renderRatesPage = async (req, res) => {
         luggage: car.luggage,
         ac: car.ac_type
       },
-      image: car.image || `/images/cars/${car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, "") : "dzire"}.jpg`
+      image: (car.image ? car.image.replace(/\.png$/i, ".jpg") : null) || `/images/cars/${car.image_type ? car.image_type.replace(/^(sedan-|muv-|suv-|tempo-)/, "") : "dzire"}.jpg`
     }));
 
     res.render("pages/rates", {
