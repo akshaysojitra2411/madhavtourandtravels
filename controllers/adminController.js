@@ -546,9 +546,15 @@ exports.updateSettings = async (req, res) => {
     ];
     for (const k of keys) {
       if (req.body[k] !== undefined) {
+        let val = req.body[k].trim();
+        if ((k === "phone" || k === "secondary_phone") && val) {
+          if (!val.startsWith("+91")) {
+            val = "+91 " + val.replace(/^\+?91\s*/, "");
+          }
+        }
         await Setting.findOneAndUpdate(
           { key: k },
-          { key: k, value: req.body[k].trim() },
+          { key: k, value: val },
           { upsert: true, new: true }
         );
       }

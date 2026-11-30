@@ -130,9 +130,9 @@
                   <% } %>
                 </div>
                 <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
-                  <a href="tel:<%= company.phoneRaw %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #0A0F1D; color: #FFFFFF; border-radius: var(--radius-pill);">Call Line 1</a>
+                  <a href="tel:<%= company.phoneRaw %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #0A0F1D; color: #FFFFFF; border-radius: var(--radius-pill);">Call <%= company.phone %></a>
                   <% if (company.secondaryPhone) { %>
-                    <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #FFB703; color: #0A0F1D; font-weight: 700; border-radius: var(--radius-pill);">Call Line 2</a>
+                    <a href="tel:<%= company.secondaryPhone.replace(/\D/g, '') %>" class="btn" style="padding: 6px 14px; font-size: 0.82rem; background: #FFB703; color: #0A0F1D; font-weight: 700; border-radius: var(--radius-pill);">Call <%= company.secondaryPhone %></a>
                   <% } %>
                 </div>
               </div>

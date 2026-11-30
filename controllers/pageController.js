@@ -91,11 +91,19 @@ async function getLiveCompanyInfo() {
     settingsRows.forEach(r => {
       if (r.key === "company_name" && r.value) info.name = r.value;
       if (r.key === "phone" && r.value && !r.value.includes("98765")) {
-        info.phone = r.value;
+        let val = r.value.trim();
+        if (!val.startsWith("+91")) {
+          val = "+91 " + val.replace(/^\+?91\s*/, "");
+        }
+        info.phone = val;
         info.phoneRaw = r.value.replace(/\D/g, "");
       }
       if (r.key === "secondary_phone" && r.value && !r.value.includes("98111")) {
-        info.secondaryPhone = r.value;
+        let val = r.value.trim();
+        if (!val.startsWith("+91")) {
+          val = "+91 " + val.replace(/^\+?91\s*/, "");
+        }
+        info.secondaryPhone = val;
       }
       if (r.key === "whatsapp" && r.value && !r.value.includes("98765")) {
         info.whatsapp = r.value.replace(/\D/g, "");
