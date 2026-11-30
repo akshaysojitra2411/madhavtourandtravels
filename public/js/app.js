@@ -726,7 +726,7 @@ function populateCarModal(car) {
     const waText = encodeURIComponent(
       `Hello Madhav Tour & Travels, I would like to reserve the ${car.name} (${car.categoryLabel}). Please confirm availability.`
     );
-    reserveBtn.href = `https://wa.me/919876543210?text=${waText}`;
+    reserveBtn.href = `https://wa.me/917600030010?text=${waText}`;
   }
 }
 

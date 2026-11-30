@@ -77,9 +77,10 @@ app.use((req, res) => {
     metaDescription: "Page not found.",
     company: {
       name: "Madhav Tour & Travels",
-      phone: "+91 98765 43210",
-      whatsapp: "919876543210",
-      phoneRaw: "919876543210"
+      phone: "+91 76000 30010",
+      secondaryPhone: "+91 76000 30050",
+      whatsapp: "917600030010",
+      phoneRaw: "917600030010"
     },
     fleet: [],
     packages: [],

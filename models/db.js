@@ -92,9 +92,9 @@ async function seedInitialData() {
     const defaultSettings = [
       { key: "company_name", value: "Madhav Tour & Travels" },
       { key: "tagline", value: "Experience the Journey, Enjoy the Destination" },
-      { key: "phone", value: "+91 98765 43210" },
-      { key: "secondary_phone", value: "+91 98111 22334" },
-      { key: "whatsapp", value: "+91 98765 43210" },
+      { key: "phone", value: "+91 76000 30010" },
+      { key: "secondary_phone", value: "+91 76000 30050" },
+      { key: "whatsapp", value: "917600030010" },
       { key: "email", value: "booking@madhavtourtravels.com" },
       { key: "address", value: "Madhav Tour & Travels, Ring Road, Surat, Gujarat - 395002" },
       { key: "working_hours", value: "24 Hours / 7 Days a Week (365 Days)" },
@@ -107,6 +107,11 @@ async function seedInitialData() {
       const exists = await Setting.findOne({ key: setting.key });
       if (!exists) {
         await Setting.create(setting);
+      } else if (["phone", "secondary_phone", "whatsapp"].includes(setting.key)) {
+        if (exists.value.includes("98765") || exists.value.includes("98111")) {
+          exists.value = setting.value;
+          await exists.save();
+        }
       }
     }
 
