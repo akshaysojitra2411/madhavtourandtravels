@@ -35,7 +35,7 @@ const fleet = [
     features: ["Rear AC Vents", "Plush Ergonomic Seats", "Fastag Toll Enabled", "USB Phone Charging", "Large 402L Boot Space"],
     idealFor: "Couples, small family trips, city travel, business meetings",
     rating: 4.8,
-    image: "/images/cars/aura.png",
+    image: "/images/cars/aura.jpg",
     imageType: "sedan-aura"
   },
   {
@@ -125,7 +125,7 @@ const fleet = [
     features: ["Individual Pushback Recliner Seats", "High-Roof Easy Walk-in Cabin", "Individual Roof AC Vents", "Dedicated Rear Luggage Boot", "All-India Commercial Permit"],
     idealFor: "Group outstation tours, Extended family pilgrimages, Corporate teams",
     rating: 4.8,
-    image: "/images/cars/winger.png",
+    image: "/images/cars/winger.jpg",
     imageType: "van-winger"
   },
   {
