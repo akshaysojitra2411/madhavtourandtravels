@@ -407,7 +407,8 @@ async function submitHeroBookingInquiry(e) {
   const drop = dropInput ? dropInput.value.trim() : "Ahmedabad";
   const travelDate = dateInput ? dateInput.value : "";
   const travelTime = timeInput ? timeInput.value : "08:00";
-  const returnDate = returnDateInput && currentTripType === "round" ? returnDateInput.value : "";
+  const isRoundTrip = currentTripType === "round" || currentTripType === "round-trip";
+  const returnDate = returnDateInput && isRoundTrip ? returnDateInput.value : "";
   const carType = carSelect ? carSelect.options[carSelect.selectedIndex].text.split("•")[0].trim() : "Any Available";
 
   let estimatedFare = 0;
@@ -453,7 +454,7 @@ async function submitHeroBookingInquiry(e) {
   if (phoneInput) phoneInput.style.borderColor = "";
 
   let tripTypeLabel = "One-Way";
-  if (currentTripType === "round") tripTypeLabel = "Round-Trip" + (returnDate ? ` (Return: ${returnDate})` : "");
+  if (isRoundTrip) tripTypeLabel = "Round-Trip" + (returnDate ? ` (Return: ${returnDate})` : "");
   if (currentTripType === "airport") tripTypeLabel = "Airport Transfer";
   if (currentTripType === "local") tripTypeLabel = "Local City (8h/80km)";
 
@@ -517,6 +518,9 @@ async function submitHeroBookingInquiry(e) {
         lastEst.whatsappUrl = data.whatsappUrl;
         openFareResultModal(lastEst);
       }
+
+      // Clear all form fields cleanly after successful inquiry submission
+      resetHeroBookingForm(form);
     } else {
       if (alertBox) {
         alertBox.style.display = "block";
@@ -541,6 +545,52 @@ async function submitHeroBookingInquiry(e) {
       submitBtn.innerHTML = origBtnContent;
     }
   }
+}
+
+// Clear value for each element ID in the list
+function clearInputValuesById(ids) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+}
+
+// Reset Hero booking inputs and fare preview state after inquiry completion
+function resetHeroBookingForm(form) {
+  if (!form) return;
+  form.reset();
+
+  clearInputValuesById(["hero-name", "hero-phone", "hero-pickup", "hero-dropoff", "hero-return-date"]);
+
+  ["btn-clear-pickup", "btn-clear-dropoff"].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.style.display = "none";
+  });
+
+  selectedPickupLocation = null;
+  selectedDropoffLocation = null;
+  delete form.dataset.selectedRouteKey;
+  delete form.dataset.lastEstimate;
+
+  currentTripType = "one-way";
+  document.querySelectorAll(".booking-tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.tripType === "one-way");
+  });
+  const dropGroup = document.getElementById("dropoff-group");
+  const returnDateGroup = document.getElementById("return-date-group");
+  if (dropGroup) dropGroup.style.display = "block";
+  if (returnDateGroup) returnDateGroup.style.display = "none";
+
+  const fromSummary = document.getElementById("fare-summary-from");
+  const toSummary = document.getElementById("fare-summary-to");
+  const kmSummary = document.getElementById("fare-summary-km");
+  const timeSummary = document.getElementById("fare-summary-time");
+  const fareDisplay = document.getElementById("hero-fare-amount");
+  if (fromSummary) fromSummary.textContent = "Pickup City";
+  if (toSummary) toSummary.textContent = "Destination";
+  if (kmSummary) kmSummary.textContent = "Enter route";
+  if (timeSummary) timeSummary.textContent = "--";
+  if (fareDisplay) fareDisplay.textContent = "--";
 }
 
 function updateLiveHeroFare() {
@@ -834,6 +884,10 @@ async function submitModalQuickInquiry(e) {
         alertEl.style.color = "#047857";
         alertEl.innerHTML = `✓ Inquiry Saved! Ref: <code>${data.reference}</code><br>We will call you in 5 minutes. <a href="${data.whatsappUrl}" target="_blank" style="color:#047857; text-decoration:underline; font-weight:700;">Confirm on WhatsApp &rarr;</a>`;
       }
+      // Clear quick modal fields once booking inquiry succeeds
+      const modalForm = document.getElementById("modal-quick-form");
+      if (modalForm) modalForm.reset();
+      clearInputValuesById(["modal-quick-name", "modal-quick-phone", "modal-quick-pickup", "modal-quick-drop", "modal-quick-date"]);
       setTimeout(() => {
         window.open(data.whatsappUrl, "_blank");
       }, 1200);
