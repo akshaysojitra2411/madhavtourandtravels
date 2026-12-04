@@ -34,6 +34,14 @@
         </a>
       <% } %>
     </form>
+
+    <% if (inquiries && inquiries.length > 0) { %>
+      <form action="/admin/inquiries/delete-all" method="POST" onsubmit="return confirm('Delete ALL inquiries permanently from database? This cannot be undone.');">
+        <button type="submit" class="admin-btn admin-btn-outline admin-btn-sm" style="border-color: rgba(239, 68, 68, 0.5); color: #EF4444;">
+          Delete All
+        </button>
+      </form>
+    <% } %>
   </div>
 
   <!-- Inquiries Table -->

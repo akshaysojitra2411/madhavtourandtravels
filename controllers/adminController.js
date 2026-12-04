@@ -294,6 +294,17 @@ exports.deleteInquiry = async (req, res) => {
   }
 };
 
+// Delete All Inquiries from active database
+exports.deleteAllInquiries = async (req, res) => {
+  try {
+    await Inquiry.deleteMany({});
+    res.redirect("/admin/inquiries");
+  } catch (err) {
+    console.error("Delete all inquiries error:", err);
+    res.status(500).send("Error deleting all inquiries.");
+  }
+};
+
 // Render Fleet Management
 exports.renderFleet = async (req, res) => {
   try {
