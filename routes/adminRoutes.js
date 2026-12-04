@@ -90,6 +90,7 @@ router.post("/packages/:id/delete", adminController.deletePackage);
 router.get("/settings", adminController.renderSettings);
 router.post("/settings", adminController.updateSettings);
 router.post("/settings/test-telegram", adminController.testTelegramAlert);
+router.post("/settings/test-whatsapp", adminController.testWhatsAppAlert);
 router.post("/change-password", adminController.changePassword);
 
 module.exports = router;

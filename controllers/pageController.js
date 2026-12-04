@@ -4,10 +4,12 @@
  */
 
 const { Setting, Car, Package, Inquiry } = require("../models/db");
+const mongoose = require("mongoose");
 const reviewsData = require("../data/reviewsData");
 const fleetData = require("../data/fleetData");
 const packagesData = require("../data/packagesData");
 const telegramService = require("../services/telegramService");
+const whatsappService = require("../services/whatsappService");
 
 // Default fallback company info
 const defaultCompany = {
@@ -86,6 +88,9 @@ const routeDistances = {
 };
 
 async function getLiveCompanyInfo() {
+  if (mongoose.connection.readyState !== 1) {
+    return defaultCompany;
+  }
   try {
     const settingsRows = await Setting.find({});
     const info = { ...defaultCompany };
@@ -700,9 +705,7 @@ exports.submitInquiryApi = async (req, res) => {
     const inquiryRef = "MTT-" + Math.floor(100000 + Math.random() * 900000);
     const finalDate = travelDate ? (travelTime ? `${travelDate} at ${travelTime}` : travelDate) : "Immediate";
     const fareNumber = Number(estimatedFare) || 0;
-
-    // Save directly into MongoDB
-    const inquiry = await Inquiry.create({
+    const inquiryPayload = {
       reference: inquiryRef,
       name: name.trim(),
       phone: cleanPhone,
@@ -713,14 +716,20 @@ exports.submitInquiryApi = async (req, res) => {
       car_type: carType || "Any Available",
       trip_type: tripType || "Outstation",
       estimated_fare: fareNumber,
-      message: message ? message.trim() : (fareNumber > 0 ? `Estimated Fare: ₹${fareNumber.toLocaleString('en-IN')}` : ""),
+      message: message ? message.trim() : (fareNumber > 0 ? `Estimated Fare: ₹${fareNumber.toLocaleString("en-IN")}` : ""),
       status: "Pending",
       status_person1: "Pending",
       status_person2: "Pending"
-    });
+    };
 
-    // Send instant real-time Telegram alert asynchronously
-    telegramService.sendInquiryNotification({
+    // Save into MongoDB when database connection is active
+    let inquiry = inquiryPayload;
+    if (mongoose.connection.readyState === 1) {
+      inquiry = await Inquiry.create(inquiryPayload);
+    }
+
+    // Dispatch instant notifications to Telegram and both WhatsApp numbers before responding
+    const notificationData = {
       reference: inquiryRef,
       name: name.trim(),
       phone: cleanPhone,
@@ -731,9 +740,16 @@ exports.submitInquiryApi = async (req, res) => {
       tripType: tripType || "Outstation",
       estimatedFare: fareNumber,
       message: message ? message.trim() : ""
-    }).catch(err => {
-      console.warn("[Telegram Notification Warning]", err.message);
-    });
+    };
+
+    await Promise.allSettled([
+      telegramService.sendInquiryNotification(notificationData).catch(err => {
+        console.warn("[Telegram Notification Warning]", err.message);
+      }),
+      whatsappService.sendInquiryNotification(notificationData).catch(err => {
+        console.warn("[WhatsApp Notification Warning]", err.message);
+      })
+    ]);
 
     const company = await getLiveCompanyInfo();
     const waText = encodeURIComponent(

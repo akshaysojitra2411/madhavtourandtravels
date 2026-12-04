@@ -1,157 +1,260 @@
 <%- include('partials/header') %>
 
 <% if (message) { %>
-  <div class="login-alert <%= message.startsWith('Error') ? 'error' : 'success' %>" style="margin-bottom: 24px;">
+  <div class="login-alert <%= (message.startsWith('Error') || message.includes('Failed')) ? 'error' : 'success' %>" style="margin-bottom: 24px;">
     <%= message %>
   </div>
 <% } %>
 
 <div class="admin-settings-grid">
-  <!-- Left: Business & Contact Details -->
-  <div class="admin-card">
-    <h3 class="card-title" style="margin-bottom: 6px;">Company Contact &amp; Dispatch Settings</h3>
-    <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 22px;">
-      These contact numbers, WhatsApp links, and address details automatically update across the entire public website.
-    </p>
+  <!-- Left Column: Business Contact + Dual-Number WhatsApp Alerts -->
+  <div style="display: flex; flex-direction: column; gap: 24px;">
+    <div class="admin-card">
+      <h3 class="card-title" style="margin-bottom: 6px;">Company Contact &amp; Dispatch Settings</h3>
+      <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 22px;">
+        These contact numbers, WhatsApp links, and address details automatically update across the entire public website.
+      </p>
 
-    <form action="/admin/settings" method="POST">
-      <div class="admin-form-group">
-        <label class="admin-label">Business Name</label>
-        <input type="text" name="company_name" class="admin-input" value="<%= settings.company_name || 'Madhav Tour & Travels' %>" required>
-      </div>
-
-      <div class="admin-form-row">
+      <form action="/admin/settings" method="POST">
         <div class="admin-form-group">
-          <label class="admin-label">Primary Phone *</label>
-          <input type="text" name="phone" class="admin-input" value="<%= settings.phone || '+91 76000 30010' %>" required>
+          <label class="admin-label">Business Name</label>
+          <input type="text" name="company_name" class="admin-input" value="<%= settings.company_name || 'Madhav Tour & Travels' %>" required>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Primary Phone *</label>
+            <input type="text" name="phone" class="admin-input" value="<%= settings.phone || '+91 76000 30010' %>" required>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Secondary Helpline (Line 2)</label>
+            <input type="text" name="secondary_phone" class="admin-input" value="<%= settings.secondary_phone || '+91 76000 30050' %>">
+          </div>
+        </div>
+
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">WhatsApp Number (10-12 digits without +)</label>
+            <input type="text" name="whatsapp" class="admin-input" value="<%= settings.whatsapp || '917600030010' %>" required>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Official Email</label>
+            <input type="email" name="email" class="admin-input" value="<%= settings.email || 'booking@madhavtourtravels.com' %>" required>
+          </div>
         </div>
 
         <div class="admin-form-group">
-          <label class="admin-label">Secondary Helpline (Line 2)</label>
-          <input type="text" name="secondary_phone" class="admin-input" value="<%= settings.secondary_phone || '+91 76000 30050' %>">
-        </div>
-      </div>
-
-      <div class="admin-form-row">
-        <div class="admin-form-group">
-          <label class="admin-label">WhatsApp Number (10-12 digits without +)</label>
-          <input type="text" name="whatsapp" class="admin-input" value="<%= settings.whatsapp || '917600030010' %>" required>
+          <label class="admin-label">Fleet Hub &amp; Office Address</label>
+          <textarea name="address" class="admin-textarea" rows="2" required><%= settings.address || 'Madhav Tour & Travels, Ring Road, Surat, Gujarat - 395002' %></textarea>
         </div>
 
         <div class="admin-form-group">
-          <label class="admin-label">Official Email</label>
-          <input type="email" name="email" class="admin-input" value="<%= settings.email || 'booking@madhavtourtravels.com' %>" required>
+          <label class="admin-label">Tagline</label>
+          <input type="text" name="tagline" class="admin-input" value="<%= settings.tagline || 'Experience the Journey, Enjoy Every Mile' %>">
         </div>
-      </div>
 
-      <div class="admin-form-group">
-        <label class="admin-label">Fleet Hub &amp; Office Address</label>
-        <textarea name="address" class="admin-textarea" rows="2" required><%= settings.address || 'Madhav Tour & Travels, Ring Road, Surat, Gujarat - 395002' %></textarea>
-      </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-label">Assigned Staff 1 Name</label>
+            <input type="text" name="staff_person_1" class="admin-input" value="<%= settings.staff_person_1 || 'Person 1' %>">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Assigned Staff 2 Name</label>
+            <input type="text" name="staff_person_2" class="admin-input" value="<%= settings.staff_person_2 || 'Person 2' %>">
+          </div>
+        </div>
 
-      <div class="admin-form-group">
-        <label class="admin-label">Tagline</label>
-        <input type="text" name="tagline" class="admin-input" value="<%= settings.tagline || 'Experience the Journey, Enjoy Every Mile' %>">
-      </div>
-
-      <div class="admin-form-row">
         <div class="admin-form-group">
-          <label class="admin-label">Assigned Staff 1 Name</label>
-          <input type="text" name="staff_person_1" class="admin-input" value="<%= settings.staff_person_1 || 'Person 1' %>">
+          <label class="admin-label">Doorstep Dispatch Cancellation Fee (&#8377;)</label>
+          <input type="number" name="doorstep_cancellation_fee" class="admin-input" value="<%= settings.doorstep_cancellation_fee || '500' %>" placeholder="500">
+          <div style="font-size: 0.76rem; color: var(--admin-text-muted); margin-top: 4px;">Applied when cab reaches doorstep for pickup and trip is cancelled.</div>
         </div>
-        <div class="admin-form-group">
-          <label class="admin-label">Assigned Staff 2 Name</label>
-          <input type="text" name="staff_person_2" class="admin-input" value="<%= settings.staff_person_2 || 'Person 2' %>">
-        </div>
-      </div>
 
-      <div class="admin-form-group">
-        <label class="admin-label">Doorstep Dispatch Cancellation Fee (₹)</label>
-        <input type="number" name="doorstep_cancellation_fee" class="admin-input" value="<%= settings.doorstep_cancellation_fee || '500' %>" placeholder="500">
-        <div style="font-size: 0.76rem; color: var(--admin-text-muted); margin-top: 4px;">Applied when cab reaches doorstep for pickup and trip is cancelled.</div>
-      </div>
-
-      <button type="submit" class="admin-btn admin-btn-primary" style="margin-top: 10px;">
-        Save Contact Settings
-      </button>
-    </form>
-  </div>
-
-  <!-- Right: Security / Change Admin Password -->
-  <div class="admin-card">
-    <h3 class="card-title" style="margin-bottom: 6px;">Security &amp; Password</h3>
-    <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 22px;">
-      Change your admin panel credentials. Keep your login secure.
-    </p>
-
-    <form action="/admin/change-password" method="POST">
-      <div class="admin-form-group">
-        <label class="admin-label">Current Password *</label>
-        <input type="password" name="current_password" class="admin-input" placeholder="Current password" required>
-      </div>
-
-      <div class="admin-form-group">
-        <label class="admin-label">New Password *</label>
-        <input type="password" name="new_password" class="admin-input" placeholder="New password" required>
-      </div>
-
-      <div class="admin-form-group">
-        <label class="admin-label">Confirm New Password *</label>
-        <input type="password" name="confirm_password" class="admin-input" placeholder="Repeat new password" required>
-      </div>
-
-      <button type="submit" class="admin-btn admin-btn-outline" style="width: 100%; margin-top: 10px; border-color: var(--admin-primary); color: #FFFFFF;">
-        Update Password
-      </button>
-    </form>
-  </div>
-
-  <!-- Right: Telegram Bot Instant Inquiry Notifications -->
-  <div class="admin-card" style="margin-top: 24px;">
-    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-      <h3 class="card-title" style="margin-bottom: 0; display: flex; align-items: center; gap: 8px;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="#0088cc"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
-        Telegram Bot Alerts
-      </h3>
-      <span style="background: rgba(0, 136, 204, 0.15); color: #0088cc; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;">100% Free</span>
+        <button type="submit" class="admin-btn admin-btn-primary" style="margin-top: 10px;">
+          Save Contact Settings
+        </button>
+      </form>
     </div>
-    <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 16px;">
-      Receive real-time sound notifications on your phone whenever a customer submits an inquiry on the website.
-    </p>
 
-    <form action="/admin/settings" method="POST" style="margin-bottom: 14px;">
-      <div class="admin-form-group">
-        <label class="admin-label">Telegram Bot Token</label>
-        <input type="text" name="telegram_bot_token" class="admin-input" value="<%= settings.telegram_bot_token || '' %>" placeholder="e.g. 7123456789:AAFlkjhsdf897sdf_kjhsdf">
-        <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-top: 4px;">Get token by sending <code>/newbot</code> to @BotFather on Telegram.</div>
+    <!-- Dual-Number WhatsApp Instant Inquiry Alerts -->
+    <div class="admin-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+        <h3 class="card-title" style="margin-bottom: 0; display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/></svg>
+          WhatsApp Alerts (Both Numbers)
+        </h3>
+        <span style="background: rgba(37, 211, 102, 0.15); color: #25D366; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;">Auto-Forward 2 Numbers</span>
       </div>
+      <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 16px;">
+        Automatically delivers every new customer inquiry to both <strong>+91 76000 30010</strong> and <strong>+91 76000 30050</strong> on WhatsApp simultaneously.
+      </p>
 
-      <div class="admin-form-group">
-        <label class="admin-label">Telegram Chat ID / Channel ID</label>
-        <input type="text" name="telegram_chat_id" class="admin-input" value="<%= settings.telegram_chat_id || '' %>" placeholder="e.g. 987654321 or -100123456789">
-        <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-top: 4px;">Send <code>/start</code> to @userinfobot to see your Chat ID.</div>
+      <form action="/admin/settings" method="POST">
+        <div class="admin-form-group">
+          <label class="admin-label">WhatsApp Delivery Provider</label>
+          <select name="whatsapp_provider" id="wa-provider-select" class="admin-input" onchange="toggleWaProviderFields()">
+            <option value="greenapi" <%= (settings.whatsapp_provider || 'greenapi') === 'greenapi' ? 'selected' : '' %>>GREEN-API (Free Developer Plan - Up to 3 Chats)</option>
+            <option value="meta" <%= settings.whatsapp_provider === 'meta' ? 'selected' : '' %>>Meta Official WhatsApp Cloud API</option>
+          </select>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Alert Recipient Numbers (Comma-Separated)</label>
+          <input type="text" name="whatsapp_alert_recipients" class="admin-input" value="<%= settings.whatsapp_alert_recipients || '917600030010,917600030050' %>" placeholder="917600030010,917600030050">
+          <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-top: 4px;">Enter both WhatsApp numbers with country code (or a Group ID ending in <code>@g.us</code> for GREEN-API).</div>
+        </div>
+
+        <div id="wa-greenapi-fields">
+          <div class="admin-form-group">
+            <label class="admin-label">GREEN-API Instance URL (apiUrl)</label>
+            <input type="text" name="greenapi_api_url" class="admin-input" value="<%= settings.greenapi_api_url || 'https://7103.api.greenapi.com' %>" placeholder="https://7103.api.greenapi.com">
+          </div>
+
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">GREEN-API ID Instance</label>
+              <input type="text" name="greenapi_id_instance" class="admin-input" value="<%= settings.greenapi_id_instance || '' %>" placeholder="e.g. 7103123456">
+            </div>
+
+            <div class="admin-form-group">
+              <label class="admin-label">GREEN-API Token Instance</label>
+              <input type="text" name="greenapi_api_token" class="admin-input" value="<%= settings.greenapi_api_token || '' %>" placeholder="e.g. a1b2c3d4e5f6...">
+            </div>
+          </div>
+          <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-bottom: 12px;">
+            Create a free Developer account at <code>console.green-api.com</code>, scan WhatsApp QR once, and paste Instance ID &amp; Token above.
+          </div>
+        </div>
+
+        <div id="wa-meta-fields" style="display: none;">
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">Meta Phone Number ID</label>
+              <input type="text" name="meta_wa_phone_number_id" class="admin-input" value="<%= settings.meta_wa_phone_number_id || '' %>" placeholder="e.g. 123456789012345">
+            </div>
+
+            <div class="admin-form-group">
+              <label class="admin-label">Meta Template Name</label>
+              <input type="text" name="meta_wa_template_name" class="admin-input" value="<%= settings.meta_wa_template_name || 'hello_world' %>" placeholder="hello_world">
+            </div>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label">Meta Permanent Access Token</label>
+            <input type="text" name="meta_wa_access_token" class="admin-input" value="<%= settings.meta_wa_access_token || '' %>" placeholder="EAAG...">
+          </div>
+        </div>
+
+        <div class="admin-form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 8px;">
+          <input type="hidden" name="whatsapp_alerts_enabled" value="false">
+          <input type="checkbox" id="whatsapp_enabled" name="whatsapp_alerts_enabled" value="true" <%= settings.whatsapp_alerts_enabled !== 'false' ? 'checked' : '' %>>
+          <label for="whatsapp_enabled" style="font-size: 0.84rem; cursor: pointer; color: var(--admin-text);">Enable Automatic WhatsApp Alerts to Both Numbers</label>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+          <button type="submit" class="admin-btn admin-btn-primary">
+            Save WhatsApp Settings
+          </button>
+          <button type="submit" formaction="/admin/settings/test-whatsapp" formnovalidate class="admin-btn admin-btn-outline" style="border-color: #25D366; color: #25D366;">
+            &#9889; Test Both Numbers
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Column: Security + Telegram Bot Alerts -->
+  <div style="display: flex; flex-direction: column; gap: 24px;">
+    <div class="admin-card">
+      <h3 class="card-title" style="margin-bottom: 6px;">Security &amp; Password</h3>
+      <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 22px;">
+        Change your admin panel credentials. Keep your login secure.
+      </p>
+
+      <form action="/admin/change-password" method="POST">
+        <div class="admin-form-group">
+          <label class="admin-label">Current Password *</label>
+          <input type="password" name="current_password" class="admin-input" placeholder="Current password" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">New Password *</label>
+          <input type="password" name="new_password" class="admin-input" placeholder="New password" required>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-label">Confirm New Password *</label>
+          <input type="password" name="confirm_password" class="admin-input" placeholder="Repeat new password" required>
+        </div>
+
+        <button type="submit" class="admin-btn admin-btn-outline" style="width: 100%; margin-top: 10px; border-color: var(--admin-primary); color: #FFFFFF;">
+          Update Password
+        </button>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+        <h3 class="card-title" style="margin-bottom: 0; display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#0088cc"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/></svg>
+          Telegram Bot Alerts
+        </h3>
+        <span style="background: rgba(0, 136, 204, 0.15); color: #0088cc; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;">100% Free</span>
       </div>
+      <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 16px;">
+        Receive real-time sound notifications on one or multiple Telegram accounts whenever a customer submits an inquiry.
+      </p>
 
-      <div class="admin-form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
-        <input type="checkbox" id="telegram_enabled" name="telegram_notifications_enabled" value="true" <%= settings.telegram_notifications_enabled !== 'false' ? 'checked' : '' %>>
-        <label for="telegram_enabled" style="font-size: 0.84rem; cursor: pointer; color: var(--admin-text);">Enable Realtime Telegram Inquiry Alerts</label>
-      </div>
+      <form action="/admin/settings" method="POST">
+        <div class="admin-form-group">
+          <label class="admin-label">Telegram Bot Token</label>
+          <input type="text" name="telegram_bot_token" class="admin-input" value="<%= settings.telegram_bot_token || '' %>" placeholder="e.g. 7123456789:AAFlkjhsdf897sdf_kjhsdf">
+          <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-top: 4px;">Get token by sending <code>/newbot</code> to @BotFather on Telegram.</div>
+        </div>
 
-      <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%; margin-top: 8px;">
-        Save Telegram Settings
-      </button>
-    </form>
+        <div class="admin-form-group">
+          <label class="admin-label">Telegram Chat ID / Group ID (Comma-Separated Supported)</label>
+          <input type="text" name="telegram_chat_id" class="admin-input" value="<%= settings.telegram_chat_id || '' %>" placeholder="e.g. 987654321,123456789 or -100123456789">
+          <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin-top: 4px;">Send <code>/start</code> to @userinfobot to see your Chat ID. Use commas for multiple users.</div>
+        </div>
 
-    <!-- Test Notification Form -->
-    <form action="/admin/settings/test-telegram" method="POST">
-      <input type="hidden" name="telegram_bot_token" value="<%= settings.telegram_bot_token || '' %>">
-      <input type="hidden" name="telegram_chat_id" value="<%= settings.telegram_chat_id || '' %>">
-      <button type="submit" class="admin-btn admin-btn-outline" style="width: 100%; border-color: #0088cc; color: #0088cc;">
-        ⚡ Send Test Message to Phone
-      </button>
-    </form>
+        <div class="admin-form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 10px;">
+          <input type="hidden" name="telegram_notifications_enabled" value="false">
+          <input type="checkbox" id="telegram_enabled" name="telegram_notifications_enabled" value="true" <%= settings.telegram_notifications_enabled !== 'false' ? 'checked' : '' %>>
+          <label for="telegram_enabled" style="font-size: 0.84rem; cursor: pointer; color: var(--admin-text);">Enable Realtime Telegram Inquiry Alerts</label>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+          <button type="submit" class="admin-btn admin-btn-primary">
+            Save Telegram Settings
+          </button>
+          <button type="submit" formaction="/admin/settings/test-telegram" formnovalidate class="admin-btn admin-btn-outline" style="border-color: #0088cc; color: #0088cc;">
+            &#9889; Test Telegram Alert
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 </div>
 
-<%- include('partials/footer') %>
+<script>
+  // Toggle credential inputs based on selected WhatsApp provider
+  function toggleWaProviderFields() {
+    const select = document.getElementById("wa-provider-select");
+    const greenFields = document.getElementById("wa-greenapi-fields");
+    const metaFields = document.getElementById("wa-meta-fields");
+    if (!select || !greenFields || !metaFields) return;
+    if (select.value === "meta") {
+      greenFields.style.display = "none";
+      metaFields.style.display = "block";
+    } else {
+      greenFields.style.display = "block";
+      metaFields.style.display = "none";
+    }
+  }
+  toggleWaProviderFields();
+</script>
 
+<%- include('partials/footer') %>

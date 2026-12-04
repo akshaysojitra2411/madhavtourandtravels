@@ -6,6 +6,7 @@
 const { Admin, Inquiry, Car, Package, Setting } = require("../models/db");
 const bcrypt = require("bcryptjs");
 const telegramService = require("../services/telegramService");
+const whatsappService = require("../services/whatsappService");
 
 // Render Admin Login Page
 exports.renderLogin = (req, res) => {
@@ -542,11 +543,18 @@ exports.updateSettings = async (req, res) => {
     const keys = [
       "company_name", "phone", "secondary_phone", "whatsapp", "email", "address", "tagline",
       "staff_person_1", "staff_person_2", "doorstep_cancellation_fee",
-      "telegram_bot_token", "telegram_chat_id", "telegram_notifications_enabled"
+      "telegram_bot_token", "telegram_chat_id", "telegram_notifications_enabled",
+      "whatsapp_provider", "whatsapp_alerts_enabled", "whatsapp_alert_recipients",
+      "greenapi_api_url", "greenapi_id_instance", "greenapi_api_token",
+      "meta_wa_phone_number_id", "meta_wa_access_token", "meta_wa_template_name"
     ];
     for (const k of keys) {
       if (req.body[k] !== undefined) {
-        let val = req.body[k].trim();
+        let rawVal = req.body[k];
+        if (Array.isArray(rawVal)) {
+          rawVal = rawVal[rawVal.length - 1];
+        }
+        let val = String(rawVal).trim();
         if ((k === "phone" || k === "secondary_phone") && val) {
           if (!val.startsWith("+91")) {
             val = "+91 " + val.replace(/^\+?91\s*/, "");
@@ -570,17 +578,49 @@ exports.updateSettings = async (req, res) => {
 // Test Telegram Bot Alert
 exports.testTelegramAlert = async (req, res) => {
   try {
-    const botToken = req.body.telegram_bot_token ? req.body.telegram_bot_token.trim() : "";
-    const chatId = req.body.telegram_chat_id ? req.body.telegram_chat_id.trim() : "";
+    const botToken = req.body.telegram_bot_token ? String(req.body.telegram_bot_token).trim() : "";
+    const chatId = req.body.telegram_chat_id ? String(req.body.telegram_chat_id).trim() : "";
     const result = await telegramService.sendTestNotification(botToken, chatId);
     if (result.success) {
-      req.session.settingsMsg = "Success: Test alert sent to Telegram! Check your phone/app.";
+      req.session.settingsMsg = `Success: Test alert sent to ${result.sentCount || 1} Telegram chat(s)! Check your phone/app.`;
     } else {
       req.session.settingsMsg = "Telegram Test Failed: " + (result.reason || "Check your Bot Token and Chat ID.");
     }
     res.redirect("/admin/settings");
   } catch (err) {
     req.session.settingsMsg = "Error sending Telegram test alert: " + err.message;
+    res.redirect("/admin/settings");
+  }
+};
+
+// Test Dual-Number WhatsApp Alert
+exports.testWhatsAppAlert = async (req, res) => {
+  try {
+    const overrides = {
+      provider: req.body.whatsapp_provider || "",
+      recipientsRaw: req.body.whatsapp_alert_recipients || "",
+      greenApiUrl: req.body.greenapi_api_url || "",
+      greenIdInstance: req.body.greenapi_id_instance || "",
+      greenApiToken: req.body.greenapi_api_token || "",
+      metaPhoneNumberId: req.body.meta_wa_phone_number_id || "",
+      metaAccessToken: req.body.meta_wa_access_token || "",
+      metaTemplateName: req.body.meta_wa_template_name || ""
+    };
+
+    const result = await whatsappService.sendTestNotification(overrides);
+    if (result.success) {
+      const delivered = result.results
+        .filter(r => r.success)
+        .map(r => (r.recipient.includes("@") ? r.recipient : "+" + r.recipient))
+        .join(", ");
+      req.session.settingsMsg = `Success: WhatsApp test sent to ${result.sentCount}/${result.totalCount} numbers (${delivered}).`;
+    } else {
+      const firstErr = result.results?.find(r => !r.success)?.reason || result.reason || "Check your API credentials.";
+      req.session.settingsMsg = "WhatsApp Test Failed: " + firstErr;
+    }
+    res.redirect("/admin/settings");
+  } catch (err) {
+    req.session.settingsMsg = "Error sending WhatsApp test alert: " + err.message;
     res.redirect("/admin/settings");
   }
 };
