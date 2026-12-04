@@ -1,4 +1,6 @@
 // Dual-Number WhatsApp Notification Service for Madhav Tour & Travels
+const dns = require("dns");
+if (dns.setDefaultResultOrder) dns.setDefaultResultOrder("ipv4first");
 const https = require("https");
 const mongoose = require("mongoose");
 const Setting = require("../models/Setting");
