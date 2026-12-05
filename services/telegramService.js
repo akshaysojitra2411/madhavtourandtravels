@@ -119,6 +119,14 @@ async function sendRawTelegramMessage(botToken, chatId, text) {
   };
 }
 
+// Escape HTML special characters for Telegram HTML parse_mode
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 // Public function: Send formatted trip booking inquiry notification
 exports.sendInquiryNotification = async (inquiry) => {
   try {
@@ -130,21 +138,23 @@ exports.sendInquiryNotification = async (inquiry) => {
     const digits = (inquiry.phone || "").replace(/\D/g, "");
     const tenDigits = digits.length > 10 ? digits.slice(-10) : digits;
     const fareNum = Number(inquiry.estimated_fare || inquiry.estimatedFare) || 0;
-    const ref = inquiry.reference || "MTT-" + Math.floor(100000 + Math.random() * 900000);
-    const pickupLoc = inquiry.pickup || "Not specified";
-    const dropLoc = inquiry.drop_location || inquiry.drop || "Not specified";
-    const travelTime = inquiry.travel_date || inquiry.travelDate || "Immediate";
-    const car = inquiry.car_type || inquiry.carType || "Any Available";
-    const trip = inquiry.trip_type || inquiry.tripType || "Outstation";
-    const customerName = inquiry.name || "Customer";
-    const notes = inquiry.message ? inquiry.message.trim() : "";
+    const ref = escapeHtml(inquiry.reference || "MTT-" + Math.floor(100000 + Math.random() * 900000));
+    const pickupLoc = escapeHtml(inquiry.pickup || "Not specified");
+    const dropLoc = escapeHtml(inquiry.drop_location || inquiry.drop || "Not specified");
+    const travelTime = escapeHtml(inquiry.travel_date || inquiry.travelDate || "Immediate");
+    const rawCar = inquiry.car_type || inquiry.carType || "Any Available";
+    const car = escapeHtml(rawCar);
+    const trip = escapeHtml(inquiry.trip_type || inquiry.tripType || "Outstation");
+    const rawCustomerName = inquiry.name || "Customer";
+    const customerName = escapeHtml(rawCustomerName);
+    const notes = inquiry.message ? escapeHtml(inquiry.message.trim()) : "";
 
     const message =
-      `🚨 <b>NEW BOOKING INQUIRY - MADHAV TOUR & TRAVELS</b>\n` +
+      `🚨 <b>NEW BOOKING INQUIRY - MADHAV TOUR &amp; TRAVELS</b>\n` +
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
       `🆔 <b>Reference ID:</b> <code>${ref}</code>\n` +
       `👤 <b>Customer Name:</b> <b>${customerName}</b>\n` +
-      `📞 <b>Mobile Number:</b> <code>+91 ${tenDigits}</code>\n` +
+      `📞 <b>Mobile Number:</b> +91${tenDigits}\n` +
       `📍 <b>Pickup Location:</b> ${pickupLoc}\n` +
       `🎯 <b>Drop Location:</b> ${dropLoc}\n` +
       `🚗 <b>Vehicle Requested:</b> ${car}\n` +
@@ -154,8 +164,8 @@ exports.sendInquiryNotification = async (inquiry) => {
       (notes ? `📝 <b>Special Notes:</b> ${notes}\n` : "") +
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
       `⚡ <b>Quick Actions:</b>\n` +
-      `👉 <a href="tel:+91${tenDigits}">📞 Call Customer Now</a>\n` +
-      `👉 <a href="https://wa.me/91${tenDigits}?text=Hello%20${encodeURIComponent(customerName)}%2C%20we%20received%20your%20booking%20inquiry%20at%20Madhav%20Tour%20and%20Travels%20for%20${encodeURIComponent(car)}.%20Please%20let%20us%20know%20your%20timing.">💬 Chat on WhatsApp</a>`;
+      `📞 <b>Tap to Call:</b> +91${tenDigits}\n` +
+      `👉 <a href="https://wa.me/91${tenDigits}?text=Hello%20${encodeURIComponent(rawCustomerName)}%2C%20we%20received%20your%20booking%20inquiry%20at%20Madhav%20Tour%20and%20Travels%20for%20${encodeURIComponent(rawCar)}.%20Please%20let%20us%20know%20your%20timing.">💬 Chat on WhatsApp</a>`;
 
     return await sendRawTelegramMessage(config.botToken, config.chatId, message);
   } catch (err) {

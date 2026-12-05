@@ -80,19 +80,29 @@ function initHeroBookingTabs() {
       currentTripType = tab.dataset.tripType || "one-way";
 
       if (currentTripType === "airport") {
-        if (dropInput) dropInput.placeholder = "Airport Terminal (e.g., IGI T3 / T1 / T2)";
+        if (dropInput) {
+          dropInput.placeholder = "Airport Terminal (e.g., IGI T3 / T1 / T2)";
+          dropInput.required = true;
+        }
         if (dropGroup) dropGroup.style.display = "block";
         if (returnDateGroup) returnDateGroup.style.display = "none";
       } else if (currentTripType === "local") {
         if (dropGroup) dropGroup.style.display = "none";
+        if (dropInput) dropInput.required = false;
         if (returnDateGroup) returnDateGroup.style.display = "none";
       } else if (currentTripType === "round-trip") {
         if (dropGroup) dropGroup.style.display = "block";
-        if (dropInput) dropInput.placeholder = "Destination City (e.g., Jaipur, Agra)";
+        if (dropInput) {
+          dropInput.placeholder = "Destination City (e.g., Jaipur, Agra)";
+          dropInput.required = true;
+        }
         if (returnDateGroup) returnDateGroup.style.display = "block";
       } else {
         if (dropGroup) dropGroup.style.display = "block";
-        if (dropInput) dropInput.placeholder = "Destination City (e.g., Agra, Jaipur)";
+        if (dropInput) {
+          dropInput.placeholder = "Destination City (e.g., Agra, Jaipur)";
+          dropInput.required = true;
+        }
         if (returnDateGroup) returnDateGroup.style.display = "none";
       }
 
@@ -577,8 +587,10 @@ function resetHeroBookingForm(form) {
     tab.classList.toggle("active", tab.dataset.tripType === "one-way");
   });
   const dropGroup = document.getElementById("dropoff-group");
+  const dropInput = document.getElementById("hero-dropoff");
   const returnDateGroup = document.getElementById("return-date-group");
   if (dropGroup) dropGroup.style.display = "block";
+  if (dropInput) dropInput.required = true;
   if (returnDateGroup) returnDateGroup.style.display = "none";
 
   const fromSummary = document.getElementById("fare-summary-from");
